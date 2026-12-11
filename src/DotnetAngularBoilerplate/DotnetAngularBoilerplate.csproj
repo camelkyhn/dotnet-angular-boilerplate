@@ -13,6 +13,13 @@
     <Version>1.0.0</Version>
     <Description>Creates ASP.NET Core and Angular projects from the boilerplate and adds entities to them.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Authors>Kemal Kayahan</Authors>
+    <Copyright>Copyright (c) 2026 Kemal Kayahan</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/camelkyhn/dotnet-angular-boilerplate</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/camelkyhn/dotnet-angular-boilerplate</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>dotnet-tool;aspnetcore;angular;boilerplate;template;scaffolding</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
