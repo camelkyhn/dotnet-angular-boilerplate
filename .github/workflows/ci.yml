@@ -72,3 +72,91 @@ jobs:
     - name: Build the frontend
       working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
       run: npm run build
+
+  entity:
+
+    runs-on: ubuntu-latest
+
+    services:
+      postgresql:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: mysecretpassword
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8.12.0
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Setup Node.js
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: 24.22.3
+    - name: Install the Entity Framework Core tools
+      run: dotnet tool install --global dotnet-ef --version 11.0.1
+    - name: Create the project
+      run: dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ${{ runner.temp }} --no-git
+    - name: Install the frontend dependencies
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm ci
+    - name: Add an entity
+      run: dotnet run --project src/DotnetAngularBoilerplate -- add-entity Product --area Catalog -p Name:string -p "Description:string?:max=2048" -p Price:decimal -p "Stock:int?" -p IsActive:bool --icon ti-package --path ${{ runner.temp }}/qa-shop
+    - name: Add the migration
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: |
+        dotnet restore
+        dotnet ef migrations add AddProduct --project QaShop.Storage --startup-project QaShop.WebAPI
+    - name: Build the backend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: dotnet build -warnaserror
+    - name: Test the backend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: dotnet test --no-build
+    - name: Apply the migrations
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: sh commands/Unix/UpdateDatabase.sh
+    - name: Start the API
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      env:
+        ASPNETCORE_ENVIRONMENT: Development
+        ASPNETCORE_URLS: http://localhost:5000
+      run: |
+        nohup dotnet run --project QaShop.WebAPI --no-build --no-launch-profile > "${{ runner.temp }}/api.log" 2>&1 &
+        for attempt in $(seq 1 60); do
+          if curl --silent --fail --output /dev/null http://localhost:5000/swagger/v1/swagger.json; then
+            exit 0
+          fi
+          sleep 2
+        done
+        cat "${{ runner.temp }}/api.log"
+        exit 1
+    - name: Generate the controller proxies
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm run nswag -- /variables:ApiUrl=http://localhost:5000
+    - name: Check the icon subset
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: node scripts/tabler-icons.mjs --check
+    - name: Test the frontend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm test
+    - name: Build the frontend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm run build

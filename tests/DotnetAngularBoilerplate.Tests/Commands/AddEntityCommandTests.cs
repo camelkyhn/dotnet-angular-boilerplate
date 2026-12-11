@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -103,6 +104,67 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             StringAssert.Contains(invalidName.Error, "is not a valid entity name");
             StringAssert.Contains(outsideProject.Error, "is not the root folder of a project");
             Assert.IsFalse(Directory.Exists(Path.Combine(BackendPath, "QaShop.Middleware", "Entities", "Catalog")));
+        }
+
+        [TestMethod]
+        [DataRow("Role", "Catalog", "Name:string", "already exists as a type")]
+        [DataRow("Account", "Catalog", "Name:string", "already exists in the project")]
+        [DataRow("Task", "Catalog", "Name:string", "would hide a namespace or a framework type")]
+        [DataRow("Identity", "Catalog", "Name:string", "would hide a namespace or a framework type")]
+        [DataRow("QaShop", "Catalog", "Name:string", "would hide a namespace or a framework type")]
+        [DataRow("Catalog", "Catalog", "Name:string", "can not have the name of its area")]
+        [DataRow("Product", "Role", "Name:string", "The area 'Role' would hide")]
+        [DataRow("Tag", "Catalog", "Tag:string", "can not have the name of its entity")]
+        [DataRow("Product", "Catalog", "MaxLengths:string", "would hide a name")]
+        public void AConflictingNameIsRefusedWithoutChanges(string name, string area, string property, string message)
+        {
+            var before = Snapshot();
+
+            var result = Run("add-entity", name, "--area", area, "-p", property, "--path", ProjectPath);
+
+            Assert.AreEqual(1, result.ExitCode);
+            StringAssert.Contains(result.Error, message);
+            CollectionAssert.AreEquivalent(before, Snapshot());
+        }
+
+        [TestMethod]
+        public void AConflictingPluralIsRefused()
+        {
+            var frontendModule = Run("add-entity", "Routing", "--area", "Catalog", "--plural", "Router", "--path", ProjectPath);
+            var databaseSet = Run("add-entity", "Parcel", "--area", "Catalog", "--plural", "OutboxMails", "--path", ProjectPath);
+
+            StringAssert.Contains(frontendModule.Error, "The plural name 'Router' would hide");
+            StringAssert.Contains(databaseSet.Error, "already has a 'OutboxMails' set");
+        }
+
+        [TestMethod]
+        public void AFailureLeavesTheProjectUnchanged()
+        {
+            var proxyModulePath = Path.Combine(FrontendPath, "src", "shared", "controller-proxies", "controller-proxy.module.ts");
+            File.WriteAllText(proxyModulePath, File.ReadAllText(proxyModulePath).Replace("ApiControllerProxies.", "Proxies.", StringComparison.Ordinal));
+            var before = Snapshot();
+
+            var result = Run("add-entity", "Product", "--area", "Catalog", "--path", ProjectPath);
+
+            Assert.AreEqual(1, result.ExitCode);
+            StringAssert.Contains(result.Error, "could not be changed");
+            CollectionAssert.AreEquivalent(before, Snapshot());
+        }
+
+        [TestMethod]
+        public void TheTextsToTranslateAndTheCrossPlatformStepsAreListed()
+        {
+            var result = Run("add-entity", "Product", "--area", "Catalog", "-p", "Name:string", "--path", ProjectPath);
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            StringAssert.Contains(result.Output, "Translate in tr.json: Products, DeleteProductWarning, Catalog");
+            Assert.DoesNotContain("Translate in en.json", result.Output);
+            StringAssert.Contains(result.Output, "dotnet ef migrations add AddProduct --project QaShop.Storage --startup-project QaShop.WebAPI");
+        }
+
+        private string[] Snapshot()
+        {
+            return [.. Directory.EnumerateFiles(ProjectPath, "*", SearchOption.AllDirectories).Select(x => x + "\n" + File.ReadAllText(x))];
         }
     }
 }

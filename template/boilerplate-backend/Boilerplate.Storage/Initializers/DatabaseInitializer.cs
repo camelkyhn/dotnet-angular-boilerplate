@@ -13,7 +13,7 @@ namespace Boilerplate.Storage.Initializers
     {
         private const long MigrationLockKey = 4_360_000;
         private const long SeedLockKey = 4_360_001;
-        private const string UpdateDatabaseCommand = "commands/Windows/UpdateDatabase.bat";
+        private const string UpdateDatabaseCommand = "commands/Windows/UpdateDatabase.bat or commands/Unix/UpdateDatabase.sh";
 
         public static void InitializeDatabase(IServiceProvider services, IHostEnvironment environment)
         {

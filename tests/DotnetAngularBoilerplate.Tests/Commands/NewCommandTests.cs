@@ -109,6 +109,41 @@ namespace DotnetAngularBoilerplate.Tests.Commands
         }
 
         [TestMethod]
+        public void AFailureRemovesTheCreatedFolders()
+        {
+            var templatePath = Path.Combine(_outputPath, "template");
+            Directory.CreateDirectory(templatePath);
+            File.WriteAllText(Path.Combine(templatePath, TemplateModuleCatalog.FileName), "[{\"name\": \"geo\", \"symbol\": \"GEO\"}]");
+            File.WriteAllText(Path.Combine(templatePath, "a.txt"), "a");
+            File.WriteAllText(Path.Combine(templatePath, "b.txt"), "#if GEO\nb\n");
+            var projectParentPath = Path.Combine(_outputPath, "parent", "child");
+            using var output = new StringWriter();
+            using var error = new StringWriter();
+
+            Assert.ThrowsExactly<InvalidOperationException>(() => Program.Run(["new", "QaShop", "-o", projectParentPath, "--no-git"], templatePath, output, error));
+
+            Assert.IsFalse(Directory.Exists(Path.Combine(_outputPath, "parent")));
+        }
+
+        [TestMethod]
+        public void AFailureEmptiesAnEmptyFolderAgain()
+        {
+            var templatePath = Path.Combine(_outputPath, "template");
+            Directory.CreateDirectory(templatePath);
+            File.WriteAllText(Path.Combine(templatePath, TemplateModuleCatalog.FileName), "[]");
+            File.WriteAllText(Path.Combine(templatePath, "a.txt"), "a");
+            Directory.CreateDirectory(ProjectPath);
+            using var output = new StringWriter();
+            using var error = new StringWriter();
+
+            var exitCode = Program.Run(["new", "QaShop", "-o", _outputPath, "--no-git"], templatePath, output, error);
+
+            Assert.AreEqual(1, exitCode);
+            Assert.IsTrue(Directory.Exists(ProjectPath));
+            Assert.IsEmpty(Directory.EnumerateFileSystemEntries(ProjectPath));
+        }
+
+        [TestMethod]
         public void TheModulesAreListed()
         {
             var result = Run("modules");

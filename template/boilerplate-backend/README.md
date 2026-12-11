@@ -2,7 +2,7 @@
 
 ## Database migrations and seed data
 
-- In the Development environment the API does not apply migrations. It checks for pending migrations at startup and stops with their names until they are applied with `commands/Windows/UpdateDatabase.bat`. The API started from the IDE and the Docker container share the same database, so one run covers both.
+- In the Development environment the API does not apply migrations. It checks for pending migrations at startup and stops with their names until they are applied with `commands/Windows/UpdateDatabase.bat`, or with `sh commands/Unix/UpdateDatabase.sh` on Linux and macOS. The API started from the IDE and the Docker container share the same database, so one run covers both.
 - Outside the Development environment the API applies pending migrations at startup. The database must already exist.
 - The seed data is applied at startup in every environment after the migrations and only adds missing rows.
 - Instances starting at the same time take turns through PostgreSQL advisory locks, so the migrations and the seed data run once and the seed data is applied in a single transaction.
@@ -15,7 +15,7 @@ The `DatabaseContext` instances are pooled too. `AddDatabase` takes a context fr
 
 Work that must not run before the data is committed, such as a SignalR message about a new notification, goes through `RunAfterCommitAsync` of a repository. Inside a transaction it waits for the commit, which `CommittedActionInterceptor` reports, and is dropped with a rollback; without a transaction it runs at once.
 
-The other scripts in `commands/Windows` add, remove and unapply migrations.
+The other scripts in `commands/Windows` and `commands/Unix` add, remove and unapply migrations.
 
 ## Responses
 

@@ -1,0 +1,20 @@
+<Project>
+
+  <PropertyGroup>
+    <TemplateSourcePath>$([MSBuild]::NormalizeDirectory($(MSBuildThisFileDirectory)..\template))</TemplateSourcePath>
+    <TemplateIgnorePatterns>$(TemplateSourcePath)**\bin\**;$(TemplateSourcePath)**\obj\**;$(TemplateSourcePath)**\node_modules\**;$(TemplateSourcePath)**\.angular\**;$(TemplateSourcePath)**\.vs\**;$(TemplateSourcePath)**\.idea\**;$(TemplateSourcePath)**\TestResults\**;$(TemplateSourcePath)**\dist\**;$(TemplateSourcePath)**\out-tsc\**;$(TemplateSourcePath)**\coverage\**;$(TemplateSourcePath)**\test-results\**;$(TemplateSourcePath)**\playwright-report\**;$(TemplateSourcePath)**\blob-report\**;$(TemplateSourcePath)**\e2e\screenshots\**;$(TemplateSourcePath).containers\**;$(TemplateSourcePath).claude\settings.local.json;$(TemplateSourcePath).env;$(TemplateSourcePath)**\*.user;$(TemplateSourcePath)**\*.suo;$(TemplateSourcePath)**\*.log;$(TemplateSourcePath)**\.DS_Store;$(TemplateSourcePath)**\Thumbs.db</TemplateIgnorePatterns>
+  </PropertyGroup>
+
+  <Target Name="RemoveStaleTemplateFiles" AfterTargets="Build">
+    <PropertyGroup>
+      <_TemplateOutputPath>$([MSBuild]::NormalizeDirectory($(TargetDir)template))</_TemplateOutputPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <_TemplateSourceFile Include="$(TemplateSourcePath)**\*" Exclude="$(TemplateIgnorePatterns)" />
+      <_TemplateExpectedFile Include="@(_TemplateSourceFile->'$(_TemplateOutputPath)%(RecursiveDir)%(Filename)%(Extension)')" />
+      <_TemplateStaleFile Include="$(_TemplateOutputPath)**\*" Exclude="@(_TemplateExpectedFile)" />
+    </ItemGroup>
+    <Delete Files="@(_TemplateStaleFile)" />
+  </Target>
+
+</Project>

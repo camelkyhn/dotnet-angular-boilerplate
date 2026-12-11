@@ -1,9 +1,9 @@
 {
   "runtime": "Net110",
-  "defaultVariables": null,
+  "defaultVariables": "ApiUrl=https://localhost:5001",
   "documentGenerator": {
     "fromDocument": {
-      "url": "https://localhost:5001/swagger/v1/swagger.json",
+      "url": "$(ApiUrl)/swagger/v1/swagger.json",
       "output": null,
       "newLineBehavior": "Auto"
     }

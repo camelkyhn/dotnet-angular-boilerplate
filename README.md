@@ -67,11 +67,13 @@ dotnet-angular-boilerplate add-entity Product --area Catalog -p Name:string -p D
 | `--icon <class>` | The Tabler icon of the menu item. `ti-table` by default. |
 | `--path <path>` | The root folder of the project. The current folder by default. |
 
-The command adds the entity, its DTOs, filter, repository, service, controller and controller tests, the permissions, the SignalR group, the database set, the mapping, the list page with its form and details dialogs, the route, the menu item and the localization texts. A new area also gets its constant, Angular area module and root route. Then:
+The command adds the entity, its DTOs, filter, repository, service, controller and controller tests, the permissions, the SignalR group, the database set, the mapping, the list page with its form and details dialogs, the route, the menu item and the localization texts. A new area also gets its constant, Angular area module and root route.
 
-1. Create and apply the migration with `commands\Windows\AddMigration.bat` and `commands\Windows\UpdateDatabase.bat` in the backend folder.
+The command first checks every name against the project. It refuses an entity, a plural or a new area whose name is already a type, a namespace, a database set, a controller or permission constant, or a framework type that the generated code uses, and a property with the name of its entity. It prepares every change in memory and writes the files only when all of them succeeded, so a refused or failed command leaves the project unchanged. Then:
+
+1. Create and apply the migration in the backend folder with `dotnet ef migrations add Add<Name> --project <Project>.Storage --startup-project <Project>.WebAPI` and `dotnet ef database update --project <Project>.Storage --startup-project <Project>.WebAPI`, or with the scripts in `commands/Windows` or `commands/Unix`.
 2. Start the API and run `npm run nswag` in the frontend folder to generate the controller proxy of the entity.
-3. Translate the new texts of the localization files other than English.
+3. Translate the new texts that the command lists for the localization files other than English.
 
 ## Developing the template
 
@@ -94,7 +96,11 @@ The code of a module is marked with its symbol from `template/modules.json`, and
 | HTML, Markdown, XML | `<!-- #if GEO -->`, `<!-- #else -->`, `<!-- #endif -->` |
 | YAML | `# #if GEO`, `# #else`, `# #endif` |
 
-`template/boilerplate-backend/Directory.Build.props` defines the symbols of every module inside a `TEMPLATE` block that the tool always removes, so the template builds with every module in an IDE. `template/modules.json` lists the files of each module and the JSON properties and lines that leave with it, because JSON files can not hold markers. `template/root.gitignore` becomes the `.gitignore` of the root repository.
+A module symbol can only be combined with `||` and `!`. The tool refuses `&&`, parentheses and `#elif` with a module symbol, so an expression it can not evaluate never reaches the created project.
+
+`template/boilerplate-backend/Directory.Build.props` defines the symbols of every module inside a `TEMPLATE` block that the tool always removes, so the template builds with every module in an IDE. `template/modules.json` lists the files of each module and the JSON properties and lines that leave with it, because JSON files can not hold markers. `template/root.gitignore` becomes the `.gitignore` of the root repository. The tests check that every file pattern, JSON property and line of `template/modules.json` still exists in the template.
+
+`build/Template.targets` copies the template to the output of the tool without the build output, dependencies and local files such as `bin`, `obj`, `node_modules`, `.angular` and `.env`, and removes the files that were deleted from the template, so building or running the template in place never leaks into the package or the created projects. A test compares the copied files with the files that Git keeps in `template`.
 
 After changing the template, create a project with every module and one without any module, then build both and run their tests:
 
@@ -105,4 +111,4 @@ dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ../qa-none --
 
 ## Tests
 
-`dotnet test` runs the tests of the tool, which also create projects from the template and add entities to them. The workflow of the repository additionally creates both projects above and builds and tests their backends and frontends.
+`dotnet test` runs the tests of the tool, which also create projects from the template and add entities to them. The workflow of the repository additionally creates both projects above and builds and tests their backends and frontends. It also adds an entity to a project with every module, creates its migration, builds and tests the backend, starts the API with PostgreSQL and Redis to generate the controller proxies, and builds and tests the frontend.

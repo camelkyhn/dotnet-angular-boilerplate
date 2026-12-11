@@ -57,6 +57,7 @@ namespace Boilerplate.Tests.Storage.Initializers
             var exception = Assert.ThrowsExactly<InvalidOperationException>(() => DatabaseInitializer.InitializeDatabase(instance, CreateEnvironment(Environments.Development)));
 
             StringAssert.Contains(exception.Message, "UpdateDatabase.bat");
+            StringAssert.Contains(exception.Message, "UpdateDatabase.sh");
             using var scope = instance.CreateScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
             StringAssert.Contains(exception.Message, dbContext.Database.GetMigrations().Last());

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 using DotnetAngularBoilerplate.Commands;
+using DotnetAngularBoilerplate.Generation;
 
 namespace DotnetAngularBoilerplate.Scaffolding
 {
@@ -29,6 +29,11 @@ namespace DotnetAngularBoilerplate.Scaffolding
                 throw new CommandException($"'{plural}' is not a valid plural name for '{name}'.");
             }
 
+            if (name == area || plural == area)
+            {
+                throw new CommandException($"The entity '{name}' can not have the name of its area '{area}'. Choose another name or area.");
+            }
+
             if (!SupportedKeyTypes.Contains(keyType))
             {
                 throw new CommandException($"The key type '{keyType}' is not supported. Use one of these types: {string.Join(", ", SupportedKeyTypes)}.");
@@ -38,6 +43,12 @@ namespace DotnetAngularBoilerplate.Scaffolding
             if (duplicateName != null)
             {
                 throw new CommandException($"The property '{duplicateName}' is given more than once.");
+            }
+
+            var conflictingProperty = propertyList.FirstOrDefault(x => x.Name == name || x.Name == plural);
+            if (conflictingProperty != null)
+            {
+                throw new CommandException($"The property '{conflictingProperty.Name}' can not have the name of its entity. Choose another property name.");
             }
 
             if (!IconRegex().IsMatch(iconClassName ?? string.Empty))
@@ -68,41 +79,19 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         public string IconClassName { get; }
 
-        public string CamelName => ToCamel(Name);
+        public string CamelName => NameCasing.ToCamel(Name);
 
-        public string KebabName => ToKebab(Name);
+        public string KebabName => NameCasing.ToKebab(Name);
 
-        public string PluralCamelName => ToCamel(Plural);
+        public string PluralCamelName => NameCasing.ToCamel(Plural);
 
-        public string PluralKebabName => ToKebab(Plural);
+        public string PluralKebabName => NameCasing.ToKebab(Plural);
 
-        public string AreaKebabName => ToKebab(Area);
+        public string AreaKebabName => NameCasing.ToKebab(Area);
 
         public string PermissionName => Area + Name;
 
         public EntityProperty DisplayProperty => PropertyList.FirstOrDefault(x => x.IsString && !x.IsNullable) ?? PropertyList.FirstOrDefault(x => x.IsString);
-
-        public static string ToKebab(string value)
-        {
-            var builder = new StringBuilder();
-            for (var index = 0; index < value.Length; index++)
-            {
-                var character = value[index];
-                if (index > 0 && char.IsUpper(character) && (char.IsLower(value[index - 1]) || (index + 1 < value.Length && char.IsLower(value[index + 1]))))
-                {
-                    builder.Append('-');
-                }
-
-                builder.Append(char.ToLowerInvariant(character));
-            }
-
-            return builder.ToString();
-        }
-
-        private static string ToCamel(string value)
-        {
-            return char.ToLowerInvariant(value[0]) + value[1..];
-        }
 
         private static string ToPlural(string value)
         {

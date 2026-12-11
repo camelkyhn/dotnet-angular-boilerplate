@@ -10,7 +10,7 @@
 		"test": "ng test --watch=false",
 		"e2e": "playwright test",
 		"e2e-report": "playwright test --reporter=html",
-		"nswag": "cd nswag/ && refresh.bat",
+		"nswag": "nswag run nswag/service.config.nswag",
 		"icons": "node scripts/tabler-icons.mjs"
 	},
 	"private": true,
