@@ -14,14 +14,14 @@ namespace DotnetAngularBoilerplate.Generation
         private static readonly Encoding ByteEncoding = Encoding.Latin1;
         private static readonly string ByteOrderMark = ByteEncoding.GetString(Encoding.UTF8.Preamble);
 
-        private readonly string _templatePath;
+        private readonly TemplateSource _templateSource;
         private readonly IReadOnlyCollection<TemplateModule> _excludedModuleList;
         private readonly TemplateTokens _tokens;
         private readonly MarkerProcessor _markerProcessor;
 
-        public TemplateWriter(string templatePath, TemplateModuleCatalog moduleCatalog, IReadOnlyCollection<TemplateModule> excludedModuleList, TemplateTokens tokens)
+        public TemplateWriter(TemplateSource templateSource, TemplateModuleCatalog moduleCatalog, IReadOnlyCollection<TemplateModule> excludedModuleList, TemplateTokens tokens)
         {
-            _templatePath = templatePath;
+            _templateSource = templateSource;
             _excludedModuleList = excludedModuleList;
             _tokens = tokens;
             var knownSymbols = moduleCatalog.ModuleList.Select(x => x.Symbol);
@@ -32,9 +32,8 @@ namespace DotnetAngularBoilerplate.Generation
         public int Write(string outputPath)
         {
             var fileCount = 0;
-            foreach (var filePath in Directory.EnumerateFiles(_templatePath, "*", SearchOption.AllDirectories))
+            foreach (var relativePath in _templateSource.RelativePathList)
             {
-                var relativePath = Path.GetRelativePath(_templatePath, filePath).Replace('\\', '/');
                 if (relativePath == TemplateModuleCatalog.FileName || IsExcluded(relativePath))
                 {
                     continue;
@@ -43,8 +42,13 @@ namespace DotnetAngularBoilerplate.Generation
                 var targetRelativePath = relativePath == RootGitIgnoreFileName ? ".gitignore" : _tokens.Replace(relativePath);
                 var targetPath = Path.Combine(outputPath, targetRelativePath);
                 Directory.CreateDirectory(Path.GetDirectoryName(targetPath));
-                var bytes = File.ReadAllBytes(filePath);
+                var bytes = _templateSource.ReadAllBytes(relativePath);
                 File.WriteAllBytes(targetPath, IsBinary(bytes) ? bytes : ProcessText(relativePath, bytes));
+                if (relativePath.EndsWith(".sh", StringComparison.Ordinal) && !OperatingSystem.IsWindows())
+                {
+                    File.SetUnixFileMode(targetPath, File.GetUnixFileMode(targetPath) | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
+                }
+
                 fileCount++;
             }
 

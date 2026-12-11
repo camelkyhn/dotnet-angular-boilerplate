@@ -3,18 +3,55 @@
   <PropertyGroup>
     <TemplateSourcePath>$([MSBuild]::NormalizeDirectory($(MSBuildThisFileDirectory)..\template))</TemplateSourcePath>
     <TemplateIgnorePatterns>$(TemplateSourcePath)**\bin\**;$(TemplateSourcePath)**\obj\**;$(TemplateSourcePath)**\node_modules\**;$(TemplateSourcePath)**\.angular\**;$(TemplateSourcePath)**\.vs\**;$(TemplateSourcePath)**\.idea\**;$(TemplateSourcePath)**\TestResults\**;$(TemplateSourcePath)**\dist\**;$(TemplateSourcePath)**\out-tsc\**;$(TemplateSourcePath)**\coverage\**;$(TemplateSourcePath)**\test-results\**;$(TemplateSourcePath)**\playwright-report\**;$(TemplateSourcePath)**\blob-report\**;$(TemplateSourcePath)**\e2e\screenshots\**;$(TemplateSourcePath).containers\**;$(TemplateSourcePath).claude\settings.local.json;$(TemplateSourcePath).env;$(TemplateSourcePath)**\*.user;$(TemplateSourcePath)**\*.suo;$(TemplateSourcePath)**\*.log;$(TemplateSourcePath)**\.DS_Store;$(TemplateSourcePath)**\Thumbs.db</TemplateIgnorePatterns>
+    <TemplateArchivePath>$(BaseIntermediateOutputPath)template.zip</TemplateArchivePath>
+    <TemplateFileListPath>$(BaseIntermediateOutputPath)template.files</TemplateFileListPath>
   </PropertyGroup>
 
-  <Target Name="RemoveStaleTemplateFiles" AfterTargets="Build">
-    <PropertyGroup>
-      <_TemplateOutputPath>$([MSBuild]::NormalizeDirectory($(TargetDir)template))</_TemplateOutputPath>
-    </PropertyGroup>
-    <ItemGroup>
-      <_TemplateSourceFile Include="$(TemplateSourcePath)**\*" Exclude="$(TemplateIgnorePatterns)" />
-      <_TemplateExpectedFile Include="@(_TemplateSourceFile->'$(_TemplateOutputPath)%(RecursiveDir)%(Filename)%(Extension)')" />
-      <_TemplateStaleFile Include="$(_TemplateOutputPath)**\*" Exclude="@(_TemplateExpectedFile)" />
-    </ItemGroup>
-    <Delete Files="@(_TemplateStaleFile)" />
+  <ItemGroup>
+    <TemplateFile Include="$(TemplateSourcePath)**\*" Exclude="$(TemplateIgnorePatterns)" />
+    <None Include="$(TemplateArchivePath)" Link="template.zip" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="false" />
+  </ItemGroup>
+
+  <UsingTask TaskName="ZipTemplate" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <ArchivePath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+var lastWriteTime = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
+var fileList = Files
+    .Select(x => new { Path = x.GetMetadata("FullPath"), EntryName = (x.GetMetadata("RecursiveDir") + x.GetMetadata("Filename") + x.GetMetadata("Extension")).Replace('\\', '/') })
+    .OrderBy(x => x.EntryName, StringComparer.Ordinal)
+    .ToList();
+Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(ArchivePath)));
+using (var stream = File.Create(ArchivePath))
+using (var archive = new ZipArchive(stream, ZipArchiveMode.Create))
+{
+    foreach (var file in fileList)
+    {
+        var entry = archive.CreateEntry(file.EntryName, CompressionLevel.Optimal);
+        entry.LastWriteTime = lastWriteTime;
+        using (var entryStream = entry.Open())
+        using (var fileStream = File.OpenRead(file.Path))
+        {
+            fileStream.CopyTo(entryStream);
+        }
+    }
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="WriteTemplateFileList" BeforeTargets="BeforeBuild">
+    <WriteLinesToFile File="$(TemplateFileListPath)" Lines="@(TemplateFile->'%(RecursiveDir)%(Filename)%(Extension)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="CreateTemplateArchive" AfterTargets="WriteTemplateFileList" BeforeTargets="BeforeBuild" Inputs="@(TemplateFile);$(TemplateFileListPath);$(MSBuildThisFileFullPath)" Outputs="$(TemplateArchivePath)">
+    <ZipTemplate Files="@(TemplateFile)" ArchivePath="$(TemplateArchivePath)" />
   </Target>
 
 </Project>
