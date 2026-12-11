@@ -9,7 +9,7 @@ npm ci
 npm run start-dev
 ```
 
-`scripts/serve.mjs` serves the client on `https://localhost:4200` with the ASP.NET Core development certificate, which it exports to `%APPDATA%\ASP.NET\Https` again when it is missing or expired. `npm run start-prod` serves the production build the same way.
+`scripts/serve.mjs` serves the client on `https://localhost:4200` with the ASP.NET Core development certificate, which it exports to `%APPDATA%\ASP.NET\Https`, or to `~/.aspnet/https` on Linux and macOS, again when it is missing or expired. `npm run start-prod` serves the production build the same way.
 
 The client reads the address of the API from `src/assets/app-config.json`. The Docker image writes this file at startup from the `API_ORIGIN` environment variable.
 
@@ -65,7 +65,7 @@ The login page asks the API which external login providers are enabled and shows
 <!-- #endif -->
 ## Controller proxies
 
-Start the API and run `npm run nswag` to regenerate the controller proxies from `https://localhost:5001/swagger/v1/swagger.json` with the templates in `nswag/templates`. `npm run nswag -- /variables:ApiUrl=http://localhost:5000` reads the API from another address. Do not edit the generated files by hand.
+Start the API and run `npm run nswag` to regenerate the controller proxies from `https://localhost:5001/swagger/v1/swagger.json` with the templates in `nswag/templates`. `npm run nswag -- /variables:ApiUrl=http://localhost:5002` reads the API from another address. Do not edit the generated files by hand.
 
 ## Unit tests
 

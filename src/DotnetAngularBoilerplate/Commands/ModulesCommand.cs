@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using DotnetAngularBoilerplate.Generation;
 using DotnetAngularBoilerplate.Modules;
 
 namespace DotnetAngularBoilerplate.Commands
@@ -19,7 +20,7 @@ namespace DotnetAngularBoilerplate.Commands
 
         public int Run()
         {
-            var moduleCatalog = TemplateModuleCatalog.Load(_templatePath);
+            var moduleCatalog = TemplateModuleCatalog.Load(TemplateSource.Load(_templatePath));
             var width = moduleCatalog.ModuleList.Max(x => x.Name.Length) + 2;
             _output.WriteLine("Modules that 'new --without' can leave out:");
             foreach (var module in moduleCatalog.ModuleList)

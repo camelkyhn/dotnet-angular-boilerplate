@@ -86,6 +86,7 @@ The `template` folder is a working copy of the boilerplate with `Boilerplate` as
 | `BOILERPLATE` | The upper case kebab-case name, for mixed-case test data |
 | `boilerplate.com` | The domain |
 | `boilerplate-owner` | The GitHub account |
+| `5cc020d9-d2d4-4570-b818-9c37729178bd` | A new user secrets id, so that the projects do not share their user secrets |
 
 The code of a module is marked with its symbol from `template/modules.json`, and the tool removes the markers, keeping or dropping the code between them:
 
@@ -100,7 +101,7 @@ A module symbol can only be combined with `||` and `!`. The tool refuses `&&`, p
 
 `template/boilerplate-backend/Directory.Build.props` defines the symbols of every module inside a `TEMPLATE` block that the tool always removes, so the template builds with every module in an IDE. `template/modules.json` lists the files of each module and the JSON properties and lines that leave with it, because JSON files can not hold markers. `template/root.gitignore` becomes the `.gitignore` of the root repository. The tests check that every file pattern, JSON property and line of `template/modules.json` still exists in the template.
 
-`build/Template.targets` copies the template to the output of the tool without the build output, dependencies and local files such as `bin`, `obj`, `node_modules`, `.angular` and `.env`, and removes the files that were deleted from the template, so building or running the template in place never leaks into the package or the created projects. A test compares the copied files with the files that Git keeps in `template`.
+`build/Template.targets` packs the template into `template.zip` in the output of the tool without the build output, dependencies and local files such as `bin`, `obj`, `node_modules`, `.angular` and `.env`, so building or running the template in place never leaks into the package or the created projects. The archive keeps the long paths of the template out of the tool folder, which Windows could not install without long path support. A test compares the archived files with the files that Git keeps in `template`.
 
 After changing the template, create a project with every module and one without any module, then build both and run their tests:
 
@@ -111,4 +112,4 @@ dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ../qa-none --
 
 ## Tests
 
-`dotnet test` runs the tests of the tool, which also create projects from the template and add entities to them. The workflow of the repository additionally creates both projects above and builds and tests their backends and frontends. It also adds an entity to a project with every module, creates its migration, builds and tests the backend, starts the API with PostgreSQL and Redis to generate the controller proxies, and builds and tests the frontend.
+`dotnet test` runs the tests of the tool, which also create projects from the template and add entities to them. The workflow of the repository additionally creates both projects above and builds and tests their backends and frontends. It also adds an entity to a project with every module, creates its migration, builds and tests the backend, starts the API with PostgreSQL and Redis to generate the controller proxies, and builds and tests the frontend. On macOS it tests the tool, installs it from its package, creates a project with every module, builds the backend, and tests and builds the frontend. The backend tests need Docker, which the macOS runners do not have.

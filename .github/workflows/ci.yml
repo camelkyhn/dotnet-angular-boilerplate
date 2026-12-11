@@ -25,6 +25,48 @@ jobs:
     - name: Test
       run: dotnet test --no-build
 
+  macos:
+
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Setup Node.js
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: 24.22.3
+    - name: Build the tool
+      run: dotnet build -warnaserror
+    - name: Test the tool
+      run: dotnet test --no-build
+    - name: Install the tool from its package
+      run: |
+        dotnet pack src/DotnetAngularBoilerplate --configuration Release --output "${{ runner.temp }}/packages"
+        dotnet tool install DotnetAngularBoilerplate --tool-path "${{ runner.temp }}/tools" --add-source "${{ runner.temp }}/packages"
+    - name: Create the project
+      run: |
+        "${{ runner.temp }}/tools/dotnet-angular-boilerplate" new QaShop -o "${{ runner.temp }}" --no-git
+        test -x "${{ runner.temp }}/qa-shop/qa-shop-backend/commands/Unix/UpdateDatabase.sh"
+    - name: Build the backend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: dotnet build -warnaserror
+    - name: Install the frontend dependencies
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm ci
+    - name: Check the icon subset
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: node scripts/tabler-icons.mjs --check
+    - name: Test the frontend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm test
+    - name: Build the frontend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm run build
+
   project:
 
     runs-on: ubuntu-latest

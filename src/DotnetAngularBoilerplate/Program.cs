@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using DotnetAngularBoilerplate.Commands;
+using DotnetAngularBoilerplate.Generation;
 
 namespace DotnetAngularBoilerplate
 {
@@ -9,7 +10,7 @@ namespace DotnetAngularBoilerplate
     {
         public static int Main(string[] args)
         {
-            return Run(args, Path.Combine(AppContext.BaseDirectory, "template"), Console.Out, Console.Error);
+            return Run(args, Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName), Console.Out, Console.Error);
         }
 
         public static int Run(string[] args, string templatePath, TextWriter output, TextWriter error)
