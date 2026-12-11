@@ -18,6 +18,11 @@ namespace DotnetAngularBoilerplate.Generation
             return content;
         }
 
+        public static bool Contains(string content, string propertyPath)
+        {
+            return FindProperty(content, propertyPath.Split('.')) != null;
+        }
+
         private static string RemoveOne(string content, string propertyPath)
         {
             var span = FindProperty(content, propertyPath.Split('.'));
@@ -68,14 +73,13 @@ namespace DotnetAngularBoilerplate.Generation
             var reader = new Utf8JsonReader(bytes, new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
             var currentPath = new List<string>();
             var pendingName = (string)null;
-            var pendingStart = 0L;
             while (reader.Read())
             {
                 switch (reader.TokenType)
                 {
                     case JsonTokenType.PropertyName:
                         pendingName = reader.GetString();
-                        pendingStart = reader.TokenStartIndex;
+                        var pendingStart = reader.TokenStartIndex;
                         if (currentPath.Count == path.Length - 1 && pendingName == path[^1] && currentPath.SequenceEqual(path[..^1]))
                         {
                             reader.Read();

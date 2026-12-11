@@ -10,12 +10,14 @@ namespace DotnetAngularBoilerplate.Scaffolding
     {
         private readonly EntityDefinition _entity;
         private readonly string _frontendPath;
+        private readonly FileChangeSet _changeSet;
         private readonly string _newLine;
 
-        public FrontendScaffolder(EntityDefinition entity, string frontendPath)
+        public FrontendScaffolder(EntityDefinition entity, string frontendPath, FileChangeSet changeSet)
         {
             _entity = entity;
             _frontendPath = frontendPath;
+            _changeSet = changeSet;
             _newLine = SourceFile.DetectNewLine(SourcePath("shared", "components", "sidebar", "menu.ts"));
         }
 
@@ -33,13 +35,11 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private string ImportBase => $"@app/{_entity.AreaKebabName}/{_entity.PluralKebabName}";
 
-        public IReadOnlyList<string> Write()
+        public void Write()
         {
-            var writtenList = new List<string>();
             void WriteFile(string path, string content)
             {
-                SourceFile.WriteNew(path, content, _newLine);
-                writtenList.Add(path);
+                _changeSet.WriteNew(path, content, _newLine);
             }
 
             var createOrUpdateFolder = Path.Combine(EntityFolder, "components", "create-or-update-" + _entity.KebabName);
@@ -57,7 +57,6 @@ namespace DotnetAngularBoilerplate.Scaffolding
             AddPermissionConsts();
             AddRealtimeConst();
             AddControllerProxyProvider();
-            return writtenList;
         }
 
         private string SourcePath(params string[] pathList)
@@ -577,7 +576,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
                 return;
             }
 
-            var file = SourceFile.Read(routingPath);
+            var file = _changeSet.Read(routingPath);
             var childrenIndex = file.Content.IndexOf("children: [", StringComparison.Ordinal);
             if (childrenIndex < 0)
             {
@@ -707,7 +706,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
                 export class {{areaClass}}RoutingModule {
                 }
                 """);
-            var rootRouting = SourceFile.Read(SourcePath("root-routing.module.ts"));
+            var rootRouting = _changeSet.Read(SourcePath("root-routing.module.ts"));
             var rootRoute = $"\t{{\n\t\tpath: \"{A}\",\n\t\tloadChildren: () => import(\"@app/{area}/{area}-area.module\").then(m => m.{areaClass}Module)\n\t}},\n";
             rootRouting.InsertBefore("\t{\n\t\tpath: \"Home\",", rootRoute);
             rootRouting.Save();
@@ -715,7 +714,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddMenuItem()
         {
-            var file = SourceFile.Read(SourcePath("shared", "components", "sidebar", "menu.ts"));
+            var file = _changeSet.Read(SourcePath("shared", "components", "sidebar", "menu.ts"));
             var item = $"{{name: \"{_entity.Plural}\", iconClassName: \"ti {_entity.IconClassName}\", route: \"/{A}/{E}\", permission: {Permission}}}";
             var groupIndex = file.Content.IndexOf($"name: \"{A}\",", StringComparison.Ordinal);
             if (groupIndex >= 0)
@@ -744,7 +743,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddPermissionConsts()
         {
-            var file = SourceFile.Read(SourcePath("shared", "constants", "PermissionConsts.ts"));
+            var file = _changeSet.Read(SourcePath("shared", "constants", "PermissionConsts.ts"));
             var name = _entity.PermissionName;
             var value = $"{A}.{E}";
             var lineList = new List<string> { string.Empty, $"\tpublic static {name}: string = \"{value}\";" };
@@ -755,14 +754,14 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddControllerProxyProvider()
         {
-            var file = SourceFile.Read(SourcePath("shared", "controller-proxies", "controller-proxy.module.ts"));
+            var file = _changeSet.Read(SourcePath("shared", "controller-proxies", "controller-proxy.module.ts"));
             file.InsertAfterLastLineContaining("ApiControllerProxies.", $"\t\tApiControllerProxies.{E}ControllerProxy,");
             file.Save();
         }
 
         private void AddRealtimeConst()
         {
-            var file = SourceFile.Read(SourcePath("shared", "constants", "RealtimeConsts.ts"));
+            var file = _changeSet.Read(SourcePath("shared", "constants", "RealtimeConsts.ts"));
             file.InsertAfterLastLineContaining("Entity: string = ", $"\tpublic static {E}Entity: string = \"{E}\";");
             file.Save();
         }

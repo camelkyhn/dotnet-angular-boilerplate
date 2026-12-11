@@ -65,7 +65,7 @@ The login page asks the API which external login providers are enabled and shows
 <!-- #endif -->
 ## Controller proxies
 
-Start the API and run `npm run nswag` to regenerate the controller proxies from `https://localhost:5001/swagger/v1/swagger.json` with the templates in `nswag/templates`. Do not edit the generated files by hand.
+Start the API and run `npm run nswag` to regenerate the controller proxies from `https://localhost:5001/swagger/v1/swagger.json` with the templates in `nswag/templates`. `npm run nswag -- /variables:ApiUrl=http://localhost:5000` reads the API from another address. Do not edit the generated files by hand.
 
 ## Unit tests
 

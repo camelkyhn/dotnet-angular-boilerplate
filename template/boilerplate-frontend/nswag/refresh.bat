@@ -1,1 +1,0 @@
-"..\node_modules\.bin\nswag" run service.config.nswag

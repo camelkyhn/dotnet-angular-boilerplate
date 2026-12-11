@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -11,7 +12,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
     {
         private static readonly JsonSerializerOptions SerializerOptions = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
-        public static IReadOnlyList<string> Write(EntityDefinition entity, string localizationPath, bool isNewArea)
+        public static IReadOnlyList<LocalizationText> Write(EntityDefinition entity, string localizationPath, bool isNewArea, FileChangeSet changeSet)
         {
             var textDictionary = new Dictionary<string, string>
             {
@@ -28,10 +29,10 @@ namespace DotnetAngularBoilerplate.Scaffolding
                 textDictionary.TryAdd(entity.Area, Humanize(entity.Area));
             }
 
-            var addedList = new List<string>();
-            foreach (var filePath in Directory.EnumerateFiles(localizationPath, "*.json"))
+            var addedList = new List<LocalizationText>();
+            foreach (var filePath in Directory.EnumerateFiles(localizationPath, "*.json").Order(StringComparer.Ordinal))
             {
-                var file = SourceFile.Read(filePath);
+                var file = changeSet.Read(filePath);
                 using var document = JsonDocument.Parse(file.Content);
                 var missingList = textDictionary.Where(x => !document.RootElement.TryGetProperty(x.Key, out _)).ToList();
                 if (missingList.Count == 0)
@@ -49,7 +50,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
                 file.Content = builder.Append('\n').Append(file.Content[closingIndex..]).ToString();
                 file.Save();
-                addedList.AddRange(missingList.Select(x => $"{Path.GetFileName(filePath)}: {x.Key}"));
+                addedList.AddRange(missingList.Select(x => new LocalizationText(Path.GetFileName(filePath), x.Key)));
             }
 
             return addedList;

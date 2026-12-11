@@ -8,12 +8,14 @@ namespace DotnetAngularBoilerplate.Scaffolding
 {
     public sealed class SourceFile
     {
+        private readonly FileChangeSet _changeSet;
         private readonly string _path;
         private readonly bool _hasByteOrderMark;
         private readonly string _newLine;
 
-        private SourceFile(string path, string content, bool hasByteOrderMark, string newLine)
+        private SourceFile(FileChangeSet changeSet, string path, string content, bool hasByteOrderMark, string newLine)
         {
+            _changeSet = changeSet;
             _path = path;
             Content = content;
             _hasByteOrderMark = hasByteOrderMark;
@@ -22,34 +24,17 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         public string Content { get; set; }
 
-        public static SourceFile Read(string path)
+        public static SourceFile Create(FileChangeSet changeSet, string path, byte[] bytes)
         {
-            if (!File.Exists(path))
-            {
-                throw new CommandException($"'{path}' was not found. Run the command in the root folder of a project created by the new command.");
-            }
-
-            var bytes = File.ReadAllBytes(path);
             var hasByteOrderMark = bytes.AsSpan().StartsWith(Encoding.UTF8.Preamble);
-            var text = new UTF8Encoding(false).GetString(bytes).TrimStart('﻿');
+            var text = new UTF8Encoding(false).GetString(bytes).TrimStart('\uFEFF');
             var newLine = text.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
-            return new SourceFile(path, text.Replace("\r\n", "\n", StringComparison.Ordinal), hasByteOrderMark, newLine);
+            return new SourceFile(changeSet, path, text.Replace("\r\n", "\n", StringComparison.Ordinal), hasByteOrderMark, newLine);
         }
 
         public static string DetectNewLine(string path)
         {
             return File.Exists(path) && File.ReadAllText(path).Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
-        }
-
-        public static void WriteNew(string path, string content, string newLine)
-        {
-            if (File.Exists(path))
-            {
-                throw new CommandException($"'{path}' already exists.");
-            }
-
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
-            File.WriteAllText(path, content.Replace("\r\n", "\n", StringComparison.Ordinal).TrimEnd('\n').Replace("\n", newLine, StringComparison.Ordinal), new UTF8Encoding(false));
         }
 
         public bool Contains(string text)
@@ -112,7 +97,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
         public void Save()
         {
             var bytes = new UTF8Encoding(_hasByteOrderMark).GetPreamble().Concat(new UTF8Encoding(false).GetBytes(Content.Replace("\n", _newLine, StringComparison.Ordinal))).ToArray();
-            File.WriteAllBytes(_path, bytes);
+            _changeSet.Stage(_path, bytes);
         }
 
         private static int CompareUsings(string first, string second)

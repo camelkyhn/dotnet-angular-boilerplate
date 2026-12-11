@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using DotnetAngularBoilerplate.Commands;
+using DotnetAngularBoilerplate.Generation;
 
 namespace DotnetAngularBoilerplate.Scaffolding
 {
@@ -34,7 +35,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         public bool IsRequired => !IsNullable && !IsBoolean;
 
-        public string CamelName => char.ToLowerInvariant(Name[0]) + Name[1..];
+        public string CamelName => NameCasing.ToCamel(Name);
 
         public string ClrType => IsNullable && !IsString ? Type + "?" : Type;
 
@@ -56,6 +57,11 @@ namespace DotnetAngularBoilerplate.Scaffolding
             if (name is "Id" or "CreationTime" or "CreatorUserId" or "LastModificationTime" or "LastModifierUserId" or "IsDeleted" or "DeletionTime" or "DeleterUserId")
             {
                 throw new CommandException($"The property '{name}' is already defined by the base entity.");
+            }
+
+            if (name is "MaxLengths" or "MinLengths" or "Constructor")
+            {
+                throw new CommandException($"The property '{name}' would hide a name that the generated code uses. Choose another property name.");
             }
 
             int? maxLength = null;
