@@ -183,4 +183,4 @@ $certificate = $request.CreateSelfSigned([DateTimeOffset]::UtcNow, [DateTimeOffs
 [Convert]::ToBase64String($certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Pkcs12)) | Set-Clipboard
 ```
 
-To store it as a GitHub Actions secret instead, replace `Set-Clipboard` with `gh secret set DATA_PROTECTION_CERTIFICATE`.
+To store it as a GitHub Actions secret instead, replace `Set-Clipboard` with `gh secret set DATA_PROTECTION_CERTIFICATE`. On Linux and macOS, run the same lines in PowerShell 7 (`pwsh`).

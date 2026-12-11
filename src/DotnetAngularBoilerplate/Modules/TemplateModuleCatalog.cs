@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using DotnetAngularBoilerplate.Generation;
 
 namespace DotnetAngularBoilerplate.Modules
 {
@@ -20,10 +20,9 @@ namespace DotnetAngularBoilerplate.Modules
 
         public IReadOnlyList<TemplateModule> ModuleList { get; }
 
-        public static TemplateModuleCatalog Load(string templatePath)
+        public static TemplateModuleCatalog Load(TemplateSource templateSource)
         {
-            var filePath = Path.Combine(templatePath, FileName);
-            var moduleList = JsonSerializer.Deserialize<List<TemplateModule>>(File.ReadAllText(filePath), SerializerOptions);
+            var moduleList = JsonSerializer.Deserialize<List<TemplateModule>>(templateSource.ReadAllText(FileName), SerializerOptions);
             return new TemplateModuleCatalog(moduleList);
         }
 

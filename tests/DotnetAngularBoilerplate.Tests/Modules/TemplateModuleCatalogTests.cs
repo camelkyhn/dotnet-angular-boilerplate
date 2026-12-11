@@ -12,13 +12,11 @@ namespace DotnetAngularBoilerplate.Tests.Modules
     [TestClass]
     public sealed class TemplateModuleCatalogTests
     {
-        private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, "template");
+        private static readonly TemplateSource Template = TemplateSource.Load(Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName));
 
-        private static readonly TemplateModuleCatalog Catalog = TemplateModuleCatalog.Load(TemplatePath);
+        private static readonly TemplateModuleCatalog Catalog = TemplateModuleCatalog.Load(Template);
 
-        private static readonly List<string> RelativePathList = Directory.EnumerateFiles(TemplatePath, "*", SearchOption.AllDirectories)
-            .Select(x => Path.GetRelativePath(TemplatePath, x).Replace('\\', '/'))
-            .ToList();
+        private static readonly List<string> RelativePathList = Template.RelativePathList.ToList();
 
         [TestMethod]
         public void EveryPathPatternMatchesAFile()
@@ -37,7 +35,7 @@ namespace DotnetAngularBoilerplate.Tests.Modules
         {
             var missingList = Catalog.ModuleList
                 .SelectMany(module => module.JsonPropertyDictionary.SelectMany(file => file.Value.Select(property => (module.Name, File: file.Key, Property: property))))
-                .Where(x => !File.Exists(Path.Combine(TemplatePath, x.File)) || !JsonPropertyRemover.Contains(File.ReadAllText(Path.Combine(TemplatePath, x.File)), x.Property))
+                .Where(x => !Template.Contains(x.File) || !JsonPropertyRemover.Contains(Template.ReadAllText(x.File), x.Property))
                 .Select(x => $"{x.Name}: {x.File} {x.Property}")
                 .ToList();
 
@@ -49,7 +47,7 @@ namespace DotnetAngularBoilerplate.Tests.Modules
         {
             var missingList = Catalog.ModuleList
                 .SelectMany(module => module.LineDictionary.SelectMany(file => file.Value.Select(line => (module.Name, File: file.Key, Line: line))))
-                .Where(x => !File.Exists(Path.Combine(TemplatePath, x.File)) || !File.ReadAllLines(Path.Combine(TemplatePath, x.File)).Any(line => line.Trim() == x.Line))
+                .Where(x => !Template.Contains(x.File) || !Template.ReadAllText(x.File).Split('\n').Any(line => line.Trim() == x.Line))
                 .Select(x => $"{x.Name}: {x.File} {x.Line}")
                 .ToList();
 
@@ -61,7 +59,7 @@ namespace DotnetAngularBoilerplate.Tests.Modules
         {
             Assert.HasCount(Catalog.ModuleList.Count, Catalog.ModuleList.Select(x => x.Name).Distinct(StringComparer.OrdinalIgnoreCase));
             Assert.HasCount(Catalog.ModuleList.Count, Catalog.ModuleList.Select(x => x.Symbol).Distinct(StringComparer.Ordinal));
-            var content = string.Join('\n', RelativePathList.Select(x => File.ReadAllText(Path.Combine(TemplatePath, x))));
+            var content = string.Join('\n', RelativePathList.Select(Template.ReadAllText));
             foreach (var module in Catalog.ModuleList)
             {
                 StringAssert.Matches(content, new Regex($@"#if !?{module.Symbol}\b"), module.Name);

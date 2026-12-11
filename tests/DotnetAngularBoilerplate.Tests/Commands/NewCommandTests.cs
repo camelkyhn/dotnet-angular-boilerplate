@@ -1,8 +1,11 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
+using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using DotnetAngularBoilerplate.Generation;
 using DotnetAngularBoilerplate.Modules;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -11,7 +14,7 @@ namespace DotnetAngularBoilerplate.Tests.Commands
     [TestClass]
     public sealed class NewCommandTests
     {
-        private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, "template");
+        private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName);
         private static readonly Regex MarkerRegex = new(@"^\s*(//\s*|<!--\s*|#\s*)?#(if|else|endif)\b", RegexOptions.Multiline);
         private static readonly Regex TemplateNameRegex = new("(?i)boilerplate");
 
@@ -71,11 +74,24 @@ namespace DotnetAngularBoilerplate.Tests.Commands
         {
             Run("new", "QaShop", "-o", _outputPath, "--no-git");
             var settingsPath = Path.Combine("qa-shop-backend", "QaShop.WebAPI", "appsettings.Development.json");
-            var key = ReadJwtKey(Path.Combine(ProjectPath, settingsPath));
-            var templateKey = ReadJwtKey(Path.Combine(TemplatePath, "boilerplate-backend", "Boilerplate.WebAPI", "appsettings.Development.json"));
+            var key = ReadJwtKey(File.ReadAllText(Path.Combine(ProjectPath, settingsPath)));
+            var templateKey = ReadJwtKey(TemplateSource.Load(TemplatePath).ReadAllText("boilerplate-backend/Boilerplate.WebAPI/appsettings.Development.json"));
 
             Assert.AreNotEqual(templateKey, key);
             Assert.AreEqual(128, key.Length);
+        }
+
+        [TestMethod]
+        public void TheDataProtectionCertificateLoadsWithItsPrivateKey()
+        {
+            Run("new", "QaShop", "-o", _outputPath, "--no-git");
+            using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.WebAPI", "appsettings.Development.json")));
+            var content = Convert.FromBase64String(document.RootElement.GetProperty("DataProtection").GetProperty("Certificate").GetString());
+
+            using var certificate = X509CertificateLoader.LoadPkcs12(content, null);
+
+            Assert.IsTrue(certificate.HasPrivateKey);
+            Assert.AreEqual("CN=QaShop Data Protection", certificate.Subject);
         }
 
         [TestMethod]
@@ -144,6 +160,22 @@ namespace DotnetAngularBoilerplate.Tests.Commands
         }
 
         [TestMethod]
+        [OSCondition(OperatingSystems.Linux | OperatingSystems.OSX)]
+        [UnsupportedOSPlatform("windows")]
+        public void TheShellScriptsAreExecutable()
+        {
+            var result = Run("new", "QaShop", "-o", _outputPath, "--no-git");
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            var scriptList = Directory.EnumerateFiles(ProjectPath, "*.sh", SearchOption.AllDirectories).ToList();
+            Assert.IsNotEmpty(scriptList);
+            foreach (var scriptPath in scriptList)
+            {
+                Assert.IsTrue(File.GetUnixFileMode(scriptPath).HasFlag(UnixFileMode.UserExecute), scriptPath);
+            }
+        }
+
+        [TestMethod]
         public void TheModulesAreListed()
         {
             var result = Run("modules");
@@ -155,9 +187,9 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             }
         }
 
-        private static string ReadJwtKey(string path)
+        private static string ReadJwtKey(string settings)
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            using var document = JsonDocument.Parse(settings);
             return document.RootElement.GetProperty("Authorization").GetProperty("Jwt").GetProperty("Key").GetString();
         }
     }
