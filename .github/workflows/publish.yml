@@ -1,0 +1,39 @@
+name: Publish
+
+on:
+  push:
+    tags: [ "v*" ]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Read the version
+      id: version
+      run: |
+        version="${GITHUB_REF_NAME#v}"
+        if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+          echo "The tag '$GITHUB_REF_NAME' is not a version such as v1.2.0." >&2
+          exit 1
+        fi
+        echo "value=$version" >> "$GITHUB_OUTPUT"
+    - name: Build
+      run: dotnet build -warnaserror
+    - name: Test
+      run: dotnet test --no-build
+    - name: Pack
+      run: dotnet pack src/DotnetAngularBoilerplate --configuration Release --output "${{ runner.temp }}/packages" -p:Version=${{ steps.version.outputs.value }}
+    - name: Push
+      env:
+        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      run: dotnet nuget push "${{ runner.temp }}/packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
