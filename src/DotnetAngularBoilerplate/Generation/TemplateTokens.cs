@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -11,6 +12,7 @@ namespace DotnetAngularBoilerplate.Generation
         public const string PascalName = "Boilerplate";
         public const string KebabName = "boilerplate";
         public const string UpperKebabName = "BOILERPLATE";
+        public const string UserSecretsId = "5cc020d9-d2d4-4570-b818-9c37729178bd";
 
         private readonly Dictionary<string, string> _replacementDictionary;
         private readonly Regex _tokenRegex;
@@ -23,7 +25,8 @@ namespace DotnetAngularBoilerplate.Generation
                 [Domain] = domain,
                 [PascalName] = projectName.PascalName,
                 [KebabName] = projectName.KebabName,
-                [UpperKebabName] = projectName.KebabName.ToUpperInvariant()
+                [UpperKebabName] = projectName.KebabName.ToUpperInvariant(),
+                [UserSecretsId] = Guid.NewGuid().ToString()
             };
             var pattern = string.Join("|", _replacementDictionary.Keys.OrderByDescending(x => x.Length).Select(Regex.Escape));
             _tokenRegex = new Regex(pattern, RegexOptions.CultureInvariant);
