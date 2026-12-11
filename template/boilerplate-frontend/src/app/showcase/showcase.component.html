@@ -1,0 +1,333 @@
+<div class="container my-1">
+	<ng-template #ratingTemplate let-columnValue="columnValue" let-rowData="rowData">
+		<div class="d-flex align-items-center justify-content-center gap-1" [attr.data-testid]="'rating-' + rowData.id">
+			@for (star of [1, 2, 3, 4, 5]; track star) {
+				<i class="ti ti-star fs-7" [class.text-warning]="star <= columnValue" [class.opacity-50]="star > columnValue" aria-hidden="true"></i>
+			}
+			<span class="visually-hidden">{{ columnValue }} / 5</span>
+		</div>
+	</ng-template>
+
+	<ng-template #modalTemplate let-modalRef="modalRef" let-data="data">
+		<ul class="list-group text-start" data-testid="modal-template-list">
+			@for (item of data.items; track item) {
+				<li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+					<span>{{ item }}</span>
+					<button type="button" class="btn btn-sm btn-outline-primary" [attr.data-testid]="'modal-template-pick-' + $index" (click)="modalRef.confirm(item)">Pick</button>
+				</li>
+			}
+		</ul>
+	</ng-template>
+
+	<div class="py-3 d-flex flex-column gap-4">
+		<section data-testid="section-all-types">
+			<h5 class="fs-6 fw-bold">1 - All column types</h5>
+			<div class="fs-7 text-muted">Missing key sample: <span data-testid="missing-key-sample">{{ l("ThisKeyIsMissing") }}</span></div>
+			<app-data-table [dataTable]="allTypesTable" tableLabel="All column types"></app-data-table>
+		</section>
+
+		<section data-testid="section-local">
+			<h5 class="fs-6 fw-bold">2 - Local sorting and pagination, sticky header, sticky first column</h5>
+			<app-data-table [dataTable]="localTable" [isStickyHeader]="true" [isStickyFirstColumn]="true" maxHeight="260px" tableLabel="Local table"></app-data-table>
+		</section>
+
+		<section data-testid="section-loading">
+			<h5 class="fs-6 fw-bold">3 - Loading state</h5>
+			<app-data-table [dataTable]="loadingTable" tableLabel="Loading table"></app-data-table>
+		</section>
+
+		<section data-testid="section-empty">
+			<h5 class="fs-6 fw-bold">4 - Empty state</h5>
+			<app-data-table [dataTable]="emptyTable" tableLabel="Empty table"></app-data-table>
+		</section>
+
+		<section data-testid="section-selection">
+			<h5 class="fs-6 fw-bold">5 - Selection across pages</h5>
+			<div class="fs-7 text-muted" data-testid="selection-output">Selected: {{ lastSelectedNames }}</div>
+			<app-data-table [dataTable]="selectionTable" (onSelectionChange)="onSelectionChange($event)" tableLabel="Selection table"></app-data-table>
+		</section>
+
+		<section data-testid="section-hidden">
+			<h5 class="fs-6 fw-bold">6 - Hidden headers (Number, Progress), hidden second row and column selection</h5>
+			<app-data-table [dataTable]="hiddenTable" tableLabel="Hidden table"></app-data-table>
+		</section>
+
+		<section data-testid="section-stacked">
+			<h5 class="fs-6 fw-bold">7 - Stacked on small screen with column selection</h5>
+			<app-data-table [dataTable]="stackedTable" [isStackedOnSmallScreen]="true" tableLabel="Stacked table"></app-data-table>
+		</section>
+
+		<section data-testid="section-toasts">
+			<h5 class="fs-6 fw-bold">8 - Toasts</h5>
+			<div class="d-flex flex-wrap gap-2">
+				<button type="button" class="btn btn-sm btn-info" data-testid="toast-info" (click)="onToastClick(toastType.Info)">Info</button>
+				<button type="button" class="btn btn-sm btn-success" data-testid="toast-success" (click)="onToastClick(toastType.Success)">Success</button>
+				<button type="button" class="btn btn-sm btn-warning" data-testid="toast-warning" (click)="onToastClick(toastType.Warning)">Warning</button>
+				<button type="button" class="btn btn-sm btn-danger" data-testid="toast-error" (click)="onToastClick(toastType.Error)">Error</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-with-title" (click)="onToastWithTitleClick()">With title</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-burst" (click)="onToastBurstClick()">Three at once</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-long" (click)="onToastLongClick()">Long body</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-top-left" (click)="onToastTopLeftClick()">Mixed positions</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-markup" (click)="onToastMarkupClick()">Markup body</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-validation-error" (click)="onToastValidationErrorClick()">Validation error</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-html" (click)="onToastHtmlClick()">HTML body</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-unsafe-html" (click)="onToastUnsafeHtmlClick()">Unsafe HTML body</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-flood" (click)="onToastFloodClick()">Ten at once</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="toast-clear" (click)="onToastClearClick()">Clear all</button>
+			</div>
+		</section>
+
+		<section data-testid="section-modals">
+			<h5 class="fs-6 fw-bold">9 - Modals</h5>
+			<div class="fs-7 text-muted">Result: <span data-testid="modal-output">{{ lastModalResult }}</span></div>
+			<div class="d-flex flex-wrap gap-2">
+				<button type="button" class="btn btn-sm btn-info" data-testid="modal-info" (click)="onModalClick(modalType.Info)">Info</button>
+				<button type="button" class="btn btn-sm btn-success" data-testid="modal-success" (click)="onModalClick(modalType.Success)">Success</button>
+				<button type="button" class="btn btn-sm btn-warning" data-testid="modal-warning" (click)="onModalClick(modalType.Warning)">Warning</button>
+				<button type="button" class="btn btn-sm btn-danger" data-testid="modal-error" (click)="onModalClick(modalType.Error)">Error</button>
+				<button type="button" class="btn btn-sm btn-primary" data-testid="modal-question" (click)="onModalClick(modalType.Question)">Question</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-confirm" (click)="onModalConfirmClick()">Confirm</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-deny" (click)="onModalDenyClick()">Confirm, deny, cancel</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-static" (click)="onModalStaticClick()">Static</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-prompt" (click)="onModalPromptClick()">Prompt</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-select" (click)="onModalSelectClick()">Select</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-pre-confirm" (click)="onModalPreConfirmClick()">Async pre confirm</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-template" (click)="onModalTemplateClick()">Template content</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-component" (click)="onModalComponentClick()">Component content</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-timer" (click)="onModalTimerClick()">Timer</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-queue" (click)="onModalQueueClick()">Two at once</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-close" (click)="onModalCloseClick()">Closed by code</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-clear" (click)="onModalClearClick()">Cleared by code</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-markup" (click)="onModalMarkupClick()">Markup body</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-html" (click)="onModalHtmlClick()">HTML body</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="modal-unsafe-html" (click)="onModalUnsafeHtmlClick()">Unsafe HTML body</button>
+			</div>
+		</section>
+
+		<section data-testid="section-list-plain">
+			<h5 class="fs-6 fw-bold">10 - Plain list, the children are ignored</h5>
+			<app-list [items]="plainListItems" listLabel="Plain list"></app-list>
+		</section>
+
+		<section data-testid="section-list-tree">
+			<h5 class="fs-6 fw-bold">11 - Tree</h5>
+			<app-list [items]="treeListItems" [isTree]="true" listLabel="Tree list"></app-list>
+		</section>
+
+		<section data-testid="section-list-expanded">
+			<h5 class="fs-6 fw-bold">12 - Tree expanded by default</h5>
+			<app-list [items]="expandedListItems" [isTree]="true" [isExpandedByDefault]="true" listLabel="Expanded list"></app-list>
+		</section>
+
+		<section data-testid="section-list-fixed">
+			<h5 class="fs-6 fw-bold">13 - Tree which can not be collapsed</h5>
+			<app-list [items]="fixedListItems" [isTree]="true" [isCollapsible]="false" listLabel="Fixed list"></app-list>
+		</section>
+
+		<section data-testid="section-list-single">
+			<h5 class="fs-6 fw-bold">14 - Single selection</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-single-output">{{ lastListSelections["single"] }}</span></div>
+			<app-list [items]="singleListItems" [isTree]="true" [isSingleSelection]="true" (onSelectionChange)="onListSelectionChange('single', $event)" listLabel="Single selection list"></app-list>
+		</section>
+
+		<section data-testid="section-list-multiple">
+			<h5 class="fs-6 fw-bold">15 - Multiple selection</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-multiple-output">{{ lastListSelections["multiple"] }}</span></div>
+			<div class="d-flex flex-wrap gap-2 mb-2">
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="list-multiple-reload" (click)="onMultipleListReloadClick()">Reload the items</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="list-multiple-clear" (click)="multipleList.clearSelection()">Clear the selection</button>
+			</div>
+			<app-list #multipleList [items]="multipleListItems" [isTree]="true" [isMultipleSelection]="true" (onSelectionChange)="onListSelectionChange('multiple', $event)" listLabel="Multiple selection list"></app-list>
+		</section>
+
+		<section data-testid="section-list-single-parent">
+			<h5 class="fs-6 fw-bold">16 - Single selection with selectable parents</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-single-parent-output">{{ lastListSelections["singleParent"] }}</span></div>
+			<app-list [items]="singleParentListItems" [isTree]="true" [isSingleSelection]="true" [isParentSelectable]="true" (onSelectionChange)="onListSelectionChange('singleParent', $event)" listLabel="Single selection list with selectable parents"></app-list>
+		</section>
+
+		<section data-testid="section-list-multiple-parent">
+			<h5 class="fs-6 fw-bold">17 - Multiple selection with selectable parents</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-multiple-parent-output">{{ lastListSelections["multipleParent"] }}</span></div>
+			<app-list [items]="multipleParentListItems" [isTree]="true" [isMultipleSelection]="true" [isParentSelectable]="true" (onSelectionChange)="onListSelectionChange('multipleParent', $event)" listLabel="Multiple selection list with selectable parents"></app-list>
+		</section>
+
+		<section data-testid="section-list-plain-single">
+			<h5 class="fs-6 fw-bold">18 - Single selection on a plain list</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-plain-single-output">{{ lastListSelections["plainSingle"] }}</span></div>
+			<app-list [items]="plainSingleListItems" [isSingleSelection]="true" (onSelectionChange)="onListSelectionChange('plainSingle', $event)" listLabel="Single selection plain list"></app-list>
+		</section>
+
+		<section data-testid="section-list-template">
+			<h5 class="fs-6 fw-bold">19 - Custom item template</h5>
+			<ng-template #listItemTemplate let-item="item" let-data="data">
+				<span class="badge text-bg-secondary" [attr.data-testid]="'list-template-' + data.id">{{ data.id }}</span>
+				<span class="fs-7">{{ item.label }}</span>
+			</ng-template>
+			<app-list [items]="templateListItems" [isTree]="true" [isExpandedByDefault]="true" [itemTemplate]="listItemTemplate" listLabel="Custom template list"></app-list>
+		</section>
+
+		<section data-testid="section-list-empty">
+			<h5 class="fs-6 fw-bold">20 - Empty list</h5>
+			<app-list [items]="[]" listLabel="Empty list"></app-list>
+		</section>
+
+		<section data-testid="section-list-preset">
+			<h5 class="fs-6 fw-bold">21 - Single selection with preset items</h5>
+			<app-list [items]="presetListItems" [isTree]="true" [isSingleSelection]="true" listLabel="Preset list"></app-list>
+		</section>
+
+		<section data-testid="section-list-children-linked">
+			<h5 class="fs-6 fw-bold">22 - A parent selects its children</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-children-linked-output">{{ lastListSelections["childrenLinked"] }}</span></div>
+			<div class="d-flex flex-wrap gap-2 mb-2">
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="list-children-linked-reload" (click)="onChildrenLinkedListReloadClick()">Reload the items</button>
+			</div>
+			<app-list [items]="childrenLinkedListItems" [isTree]="true" [isMultipleSelection]="true" [isParentSelectable]="true" [isChildrenSelectedWithParent]="true" (onSelectionChange)="onListSelectionChange('childrenLinked', $event)" listLabel="Children linked list"></app-list>
+		</section>
+
+		<section data-testid="section-list-parent-required">
+			<h5 class="fs-6 fw-bold">23 - A child requires its parents</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-parent-required-output">{{ lastListSelections["parentRequired"] }}</span></div>
+			<app-list [items]="parentRequiredListItems" [isTree]="true" [isMultipleSelection]="true" [isParentSelectable]="true" [isParentRequiredByChild]="true" (onSelectionChange)="onListSelectionChange('parentRequired', $event)" listLabel="Parent required list"></app-list>
+		</section>
+
+		<section data-testid="section-list-both-links">
+			<h5 class="fs-6 fw-bold">24 - A parent selects its children and a child requires its parents</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-both-links-output">{{ lastListSelections["bothLinks"] }}</span></div>
+			<div class="fs-7 text-muted">Events: <span data-testid="list-both-links-events">{{ listSelectionChangeCounts["bothLinks"] }}</span></div>
+			<app-list [items]="bothLinksListItems" [isTree]="true" [isMultipleSelection]="true" [isParentSelectable]="true" [isChildrenSelectedWithParent]="true" [isParentRequiredByChild]="true" (onSelectionChange)="onListSelectionChange('bothLinks', $event)" listLabel="Both links list"></app-list>
+		</section>
+
+		<section data-testid="section-list-preset-links">
+			<h5 class="fs-6 fw-bold">25 - Both links with preset items</h5>
+			<app-list [items]="presetLinksListItems" [isTree]="true" [isMultipleSelection]="true" [isParentSelectable]="true" [isChildrenSelectedWithParent]="true" [isParentRequiredByChild]="true" listLabel="Preset links list"></app-list>
+		</section>
+
+		<section data-testid="section-list-single-links">
+			<h5 class="fs-6 fw-bold">26 - Both links are ignored by single selection</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-single-links-output">{{ lastListSelections["singleLinks"] }}</span></div>
+			<app-list [items]="singleLinksListItems" [isTree]="true" [isSingleSelection]="true" [isParentSelectable]="true" [isChildrenSelectedWithParent]="true" [isParentRequiredByChild]="true" (onSelectionChange)="onListSelectionChange('singleLinks', $event)" listLabel="Single selection list with links"></app-list>
+		</section>
+
+		<section data-testid="section-list-leaf-links">
+			<h5 class="fs-6 fw-bold">27 - Both links are ignored without selectable parents</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-leaf-links-output">{{ lastListSelections["leafLinks"] }}</span></div>
+			<div class="fs-7 text-muted">Flags on the items: <span data-testid="list-leaf-links-flags">{{ getSelectedFlagNames(leafLinksListItems) }}</span></div>
+			<app-list [items]="leafLinksListItems" [isTree]="true" [isMultipleSelection]="true" [isChildrenSelectedWithParent]="true" [isParentRequiredByChild]="true" (onSelectionChange)="onListSelectionChange('leafLinks', $event)" listLabel="Leaf selection list with links"></app-list>
+		</section>
+
+		<section data-testid="section-list-plain-links">
+			<h5 class="fs-6 fw-bold">28 - Both links are ignored by a plain list</h5>
+			<div class="fs-7 text-muted">Selected: <span data-testid="list-plain-links-output">{{ lastListSelections["plainLinks"] }}</span></div>
+			<div class="fs-7 text-muted">Flags on the items: <span data-testid="list-plain-links-flags">{{ getSelectedFlagNames(plainLinksListItems) }}</span></div>
+			<app-list [items]="plainLinksListItems" [isMultipleSelection]="true" [isParentSelectable]="true" [isChildrenSelectedWithParent]="true" [isParentRequiredByChild]="true" (onSelectionChange)="onListSelectionChange('plainLinks', $event)" listLabel="Plain list with links"></app-list>
+		</section>
+
+		<section data-testid="section-select-single">
+			<h5 class="fs-6 fw-bold">29 - Single select with icons, descriptions, html and a disabled option</h5>
+			<div class="fs-7 text-muted">Value: <span data-testid="select-single-output">{{ selectSingleValue }}</span>, changes: <span data-testid="select-single-changes">{{ selectChangeCount }}</span></div>
+			<label for="selectSingle" class="form-label">Class</label>
+			<app-select [items]="selectClassItems" [(ngModel)]="selectSingleValue" inputId="selectSingle" (onSelectionChange)="onSelectChange()"></app-select>
+		</section>
+
+		<section data-testid="section-select-multiple">
+			<h5 class="fs-6 fw-bold">30 - Multiple select</h5>
+			<div class="fs-7 text-muted">Values: <span data-testid="select-multiple-output">{{ selectMultipleValues.join(",") }}</span></div>
+			<label for="selectMultiple" class="form-label">Languages</label>
+			<app-select [items]="selectLanguageItems" [(ngModel)]="selectMultipleValues" [isMultiple]="true" inputId="selectMultiple" placeholder="Pick the languages"></app-select>
+		</section>
+
+		<section data-testid="section-select-form">
+			<h5 class="fs-6 fw-bold">31 - Required selects in a form</h5>
+			<form #selectForm="ngForm" (ngSubmit)="onSelectFormSubmit()" class="d-flex flex-column gap-2">
+				<div>
+					<label for="selectFormClass" class="form-label">Class</label>
+					<app-select [items]="selectClassItems" [(ngModel)]="selectFormClass" name="selectFormClass" #selectFormClassModel="ngModel" required [isClearable]="true" inputId="selectFormClass" [class.is-invalid]="FH.areErrorsVisible(selectFormClassModel)"></app-select>
+					<app-validation-message [control]="selectFormClassModel"></app-validation-message>
+				</div>
+				<div>
+					<label for="selectFormLanguages" class="form-label">Languages</label>
+					<app-select [items]="selectLanguageItems" [(ngModel)]="selectFormLanguages" name="selectFormLanguages" #selectFormLanguagesModel="ngModel" required [isMultiple]="true" inputId="selectFormLanguages" [class.is-invalid]="FH.areErrorsVisible(selectFormLanguagesModel)"></app-select>
+					<app-validation-message [control]="selectFormLanguagesModel"></app-validation-message>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<button type="submit" class="btn btn-primary btn-sm" data-testid="select-form-submit" [disabled]="!selectForm.valid">Save</button>
+					<span class="fs-7 text-muted" data-testid="select-form-output">{{ selectFormSubmitted }}</span>
+				</div>
+			</form>
+		</section>
+
+		<section data-testid="section-select-disabled">
+			<h5 class="fs-6 fw-bold">32 - Disabled select</h5>
+			<label for="selectDisabled" class="form-label">Class</label>
+			<app-select [items]="selectClassItems" [(ngModel)]="selectDisabledValue" disabled inputId="selectDisabled"></app-select>
+		</section>
+
+		<section data-testid="section-select-sizes">
+			<h5 class="fs-6 fw-bold">33 - Sizes and object values</h5>
+			<div class="fs-7 text-muted">Value: <span data-testid="select-object-output">{{ selectObjectValue?.name }}</span></div>
+			<div class="d-flex flex-column gap-2">
+				<app-select [items]="selectObjectItems" [(ngModel)]="selectObjectValue" [compareWith]="compareShowcaseItems" size="sm" ariaLabel="Small select"></app-select>
+				<app-select [items]="selectObjectItems" [(ngModel)]="selectObjectValue" [compareWith]="compareShowcaseItems" size="lg" ariaLabel="Large select"></app-select>
+			</div>
+		</section>
+
+		<section data-testid="section-select-empty">
+			<h5 class="fs-6 fw-bold">34 - Select without options</h5>
+			<app-select [items]="[]" ariaLabel="Empty select"></app-select>
+		</section>
+
+		<section data-testid="section-select-long">
+			<h5 class="fs-6 fw-bold">35 - Long select with typeahead</h5>
+			<div class="fs-7 text-muted">Value: <span data-testid="select-long-output">{{ selectLongValue }}</span></div>
+			<app-select [items]="selectLongItems" [(ngModel)]="selectLongValue" ariaLabel="Long select"></app-select>
+		</section>
+
+		<section data-testid="section-select-search">
+			<h5 class="fs-6 fw-bold">36 - Searchable and clearable select</h5>
+			<div class="fs-7 text-muted">Value: <span data-testid="select-search-output">{{ selectSearchValue ?? "null" }}</span></div>
+			<app-select [items]="selectLongItems" [(ngModel)]="selectSearchValue" [isSearchable]="true" [isClearable]="true" ariaLabel="Searchable select"></app-select>
+		</section>
+
+		<section data-testid="section-select-search-multiple">
+			<h5 class="fs-6 fw-bold">37 - Searchable and clearable multiple select</h5>
+			<div class="fs-7 text-muted">Values: <span data-testid="select-search-multiple-output">{{ selectSearchMultipleValues.join(",") }}</span></div>
+			<app-select [items]="selectClassItems" [(ngModel)]="selectSearchMultipleValues" [isMultiple]="true" [isSearchable]="true" [isClearable]="true" searchPlaceholder="Find a class" ariaLabel="Searchable multiple select"></app-select>
+		</section>
+
+		<section data-testid="section-spinner">
+			<h5 class="fs-6 fw-bold">38 - Spinner</h5>
+			<div class="d-flex flex-wrap gap-2 mb-3">
+				<button type="button" class="btn btn-sm btn-primary" data-testid="spinner-page" (click)="onPageSpinnerClick()">Page overlay with two operations</button>
+				<button type="button" class="btn btn-sm btn-outline-primary" data-testid="spinner-local" (click)="onLocalSpinnerClick()">Card overlay</button>
+			</div>
+			<div class="card" data-testid="spinner-card" [appSpinner]="isLocalSpinnerVisible" spinnerMessage="Saving the card...">
+				<div class="card-body">
+					<h6 class="card-title">Local operation</h6>
+					<p class="card-text">Only this card is covered while its operation is running.</p>
+					<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="spinner-card-action">Card action</button>
+				</div>
+			</div>
+		</section>
+
+		<section data-testid="section-tooltip">
+			<h5 class="fs-6 fw-bold">39 - Tooltip</h5>
+			<div class="d-flex flex-wrap gap-2">
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-auto" appTooltip="Shown where it fits">Auto</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-top" appTooltip="Always on top" tooltipPlacement="top">Top</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-bottom" appTooltip="Always at the bottom" tooltipPlacement="bottom">Bottom</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-left" appTooltip="Always on the left" tooltipPlacement="left">Left</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-right" appTooltip="Always on the right" tooltipPlacement="right">Right</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-colors" appTooltip="Custom colors" tooltipBackgroundColor="var(--bs-success)" tooltipTextColor="var(--bs-white)">Colors</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-html" [appTooltip]="tooltipHtml" [tooltipIsHtml]="true">HTML</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-text" [appTooltip]="tooltipHtml">Text</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-long" [appTooltip]="tooltipLongText">Long</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-sanitized" [appTooltip]="tooltipUnsafeHtml" [tooltipIsHtml]="true">Sanitized</button>
+			</div>
+			<div class="d-flex justify-content-end mt-2">
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-testid="tooltip-edge" appTooltip="An element at the right edge keeps its tooltip on the screen">Edge</button>
+			</div>
+		</section>
+	</div>
+</div>

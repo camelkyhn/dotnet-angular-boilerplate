@@ -1,0 +1,12 @@
+<div class="mx-auto text-center" style="max-width: 420px;">
+	<h3 class="mb-4">{{l("ConfirmEmail")}}</h3>
+
+	@if (isConfirming) {
+		<p>{{l("ConfirmingEmail")}}</p>
+	} @else {
+		<div>
+			<div class="alert" [ngClass]="isConfirmed ? 'alert-success' : 'alert-danger'">{{message}}</div>
+			<a routerLink="/Home/Login" class="btn btn-primary">{{l("BackToLogin")}}</a>
+		</div>
+	}
+</div>

@@ -1,0 +1,21 @@
+.navbar-notifications-menu {
+	width: min(24rem, calc(100vw - 1rem));
+	overflow: hidden;
+}
+
+.navbar-notifications-list {
+	max-height: min(26rem, 60vh);
+	overflow-y: auto;
+}
+
+@media (max-width: 575.98px) {
+	.navbar-notifications-dropdown {
+		position: static;
+	}
+
+	.navbar-notifications-menu[data-bs-popper] {
+		right: 0.5rem;
+		left: 0.5rem;
+		width: auto;
+	}
+}

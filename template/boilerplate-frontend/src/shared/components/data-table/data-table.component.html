@@ -1,0 +1,273 @@
+<div #wrapper class="data-table-wrapper" [class.data-table-stacked]="isStackedOnSmallScreen" [class.rounded]="isRounded" [class.border]="isBordered">
+	<div #content class="data-table-content">
+		<div class="table-responsive" [class.data-table-sticky]="isStickyHeader" [class.data-table-sticky-first-column]="isStickyFirstColumn" [style.max-height]="maxHeight" (scroll)="onColumnMenuAnchorMove()">
+			<table [attr.aria-label]="tableLabel" [attr.aria-busy]="isLoading() ? 'true' : undefined" [class.table-sm]="isSmall" [class.table-hover]="isHoverable" class="table data-table mb-0">
+				<thead [class]="dataTable?.theadClass" class="data-table-thead">
+					<tr class="data-table-thead-row">
+						@if (dataTable?.isSelectionEnabled) {
+							<th scope="col" class="data-table-thead-row-header text-center">
+								<input type="checkbox" class="form-check-input" [attr.aria-label]="l('SelectAll')" [disabled]="isLoading()" [checked]="areAllVisibleRowsSelected()" [indeterminate]="isSelectionIndeterminate()" (change)="toggleAllRowsSelection($event)" />
+							</th>
+						}
+						@for (header of dataTable?.headers; track $index) {
+							@if (!header.isHidden) {
+								<th scope="col" [attr.aria-sort]="getHeaderAriaSort(header)" [class]="'data-table-thead-row-header ' + (header.class ?? 'text-center') + (header.isSortable ? '' : ' pe-none cursor-default')">
+									@if (header.isSortable) {
+										<button type="button" class="data-table-thead-row-header-button btn border-0 bg-transparent p-0 text-reset d-inline-flex align-items-center gap-1 cursor-pointer" [disabled]="isLoading()" (click)="onSortClick(header.sortingPropertyName)">
+											<i [class]="'ti ' + getHeaderSortIconClassName(header)" aria-hidden="true"></i>
+											<span [class]="header.textClass ?? 'fw-bold fs-6'">{{ header.name }}</span>
+										</button>
+									} @else {
+										<span class="d-inline-flex align-items-center gap-1 opacity-50">
+											<i [class]="'ti ' + getHeaderSortIconClassName(header)" aria-hidden="true"></i>
+											<span [class]="header.textClass ?? 'fw-bold fs-6'">{{ header.name }}</span>
+										</span>
+									}
+								</th>
+							}
+						}
+						@if (isTrailingColumnVisible()) {
+							<th scope="col" class="data-table-thead-row-header data-table-thead-row-trailing-header text-end">
+								<span class="d-inline-flex align-items-center gap-1">
+									@if (dataTable.isActionsEnabled) {
+										<span class="data-table-thead-row-actions-label">{{ dataTable.actionsLabel }}</span>
+									}
+									@if (isExportEnabled()) {
+										<button type="button" class="data-table-export-button icon-container rounded border-0 bg-transparent p-1 lh-1" [appTooltip]="l('ExportCsv')" [attr.aria-label]="l('ExportCsv')" [attr.aria-busy]="isExporting ? 'true' : undefined" [disabled]="isLoading() || isExporting" (click)="exportCsv()">
+											@if (isExporting) {
+												<span class="spinner-border spinner-border-sm align-middle" aria-hidden="true"></span>
+											} @else {
+												<i class="ti ti-file-export" aria-hidden="true"></i>
+											}
+										</button>
+									}
+									@if (isColumnSelectionEnabled()) {
+										<button #columnMenuButton type="button" class="data-table-column-menu-button icon-container rounded border-0 bg-transparent p-1 lh-1" [appTooltip]="l('Columns')" [attr.aria-label]="l('Columns')" [attr.aria-expanded]="isColumnMenuOpen" [attr.aria-controls]="columnMenuId" (click)="toggleColumnMenu()" (keydown.escape)="closeColumnMenu(true)">
+											<i class="ti ti-columns-3" aria-hidden="true"></i>
+										</button>
+									}
+								</span>
+							</th>
+						}
+					</tr>
+				</thead>
+				<tbody #tbody [class]="dataTable?.tbodyClass" class="data-table-tbody">
+					@if (isLoading()) {
+						@for (loadingRowIndex of getLoadingRowIndexes(); track loadingRowIndex) {
+							<tr class="data-table-tbody-loading-row placeholder-glow" [style.height.px]="getLoadingRowHeight()">
+								@for (loadingColumnIndex of getVisibleColumnIndexes(); track loadingColumnIndex) {
+									<td class="align-middle" [class.py-3]="OH.isNil(getLoadingRowHeight())">
+										<span class="placeholder col-8 rounded" aria-hidden="true"></span>
+									</td>
+								}
+							</tr>
+						}
+					} @else {
+						@let visibleRows = getVisibleRows();
+						@for (row of visibleRows; track getRowTrackingKey($index, row)) {
+							<tr [class]="'data-table-tbody-row ' + (row.class ?? '')">
+								@if (dataTable?.isSelectionEnabled) {
+									<td class="align-middle text-center">
+										<input type="checkbox" class="form-check-input" [attr.aria-label]="l('SelectRow')" [disabled]="isLoading()" [checked]="row?.isSelected === true" (change)="toggleRowSelection(row, $event)" />
+									</td>
+								}
+								@for (column of row.columns; track $index) {
+									@if (isColumnVisible($index)) {
+										<td [class]="'align-middle cursor-default ' + (column.class ?? 'text-center')" [attr.data-label]="getColumnHeaderName($index)">
+											<div class="data-table-cell-content" [appTooltip]="column.tooltip">
+												@switch (column.type) {
+													@case (DataTableColumnType.AvatarAndName) {
+														<div class="d-flex align-items-center gap-2">
+															<app-avatar [imageUrl]="column.imageUrl" [name]="column.avatarName" [iconClassName]="column.imageFallbackIconClassName"></app-avatar>
+															<div [class]="column.textClass ?? 'fs-7'">{{column.value}}</div>
+														</div>
+													}
+													@case (DataTableColumnType.Progress) {
+														<div class="d-flex align-items-center gap-1">
+															<div [class]="'progress h-6px w-100 bg-' + (column.progressColorClass ?? 'primary') + '-subtle'">
+																<div [class]="'progress-bar h-6px bg-' + (column.progressColorClass ?? 'primary')"
+																     [style.width]="(column.progressPercentage ?? 0) + '%'"
+																     [attr.aria-valuenow]="column.progressPercentage ?? 0"
+																     role="progressbar"
+																     aria-valuemin="0"
+																     aria-valuemax="100">
+																</div>
+															</div>
+															<span [class]="column.textClass ?? 'fs-7'">{{!OH.isNil(column.value) ? (column.precisionSize ? (column.value | number : '1.' + column.precisionSize + '-' + column.precisionSize) : column.value) : "-"}}</span>
+														</div>
+													}
+													@case (DataTableColumnType.Number) {
+														<span [class]="column.textClass ?? 'fs-7'">{{!OH.isNil(column.value) ? (column.precisionSize ? (column.value | number : '1.' + column.precisionSize + '-' + column.precisionSize) : column.value) : "-"}}</span>
+													}
+													@case (DataTableColumnType.Boolean) {
+														<div class="d-flex align-items-center justify-content-center gap-1">
+															@if (column?.value === true) {
+																<i class="ti ti-check fs-6 text-success" aria-hidden="true"></i>
+															} @else {
+																<i class="ti ti-x fs-6 text-danger" aria-hidden="true"></i>
+															}
+															<span class="visually-hidden">{{ column?.value === true ? l("Yes") : l("No") }}</span>
+														</div>
+													}
+													@case (DataTableColumnType.Badge) {
+														<span [class]="'badge text-bg-' + (column.badgeColorClass ?? 'secondary') + ' ' + (column.textClass ?? 'fs-8')">
+															@if (!SH.isNilOrEmpty(column.badgeIconClassName)) {
+																<i [class]="'ti ' + column.badgeIconClassName" aria-hidden="true"></i>
+															}
+															{{ column.value }}
+														</span>
+													}
+													@case (DataTableColumnType.Link) {
+														@if (!OH.isNil(column.linkRouterLink)) {
+															<a [routerLink]="column.linkRouterLink" [class]="column.textClass ?? 'fs-7'">{{ column.value }}</a>
+														} @else if (!SH.isNilOrEmpty(column.linkUrl)) {
+															<a [href]="column.linkUrl" [attr.target]="column.linkTarget" [attr.rel]="column.linkTarget === '_blank' ? 'noopener noreferrer' : undefined" [class]="column.textClass ?? 'fs-7'">{{ column.value }}</a>
+														} @else {
+															<span [class]="column.textClass ?? 'fs-7'">{{ column.value }}</span>
+														}
+													}
+													@case (DataTableColumnType.Currency) {
+														<span [class]="column.textClass ?? 'fs-7'">
+															<i [class]="'ti ' + column.currencyIcon" aria-hidden="true"></i>
+															{{ !OH.isNil(column.value) ? (column.precisionSize ? (column.value | number : '1.' + column.precisionSize + '-' + column.precisionSize) : column.value) : "-" }}
+														</span>
+													}
+													@case (DataTableColumnType.Custom) {
+														@if (!OH.isNil(column.template)) {
+															<ng-container [ngTemplateOutlet]="column.template" [ngTemplateOutletContext]="getColumnTemplateContext(column, row)"></ng-container>
+														} @else {
+															<span [class]="column.textClass ?? 'fs-7'">{{ column.value }}</span>
+														}
+													}
+													@case (DataTableColumnType.Text) {
+														<span [class]="column.textClass ?? 'fs-7'">{{column.value}}</span>
+													}
+													@case (DataTableColumnType.Date) {
+														<div class="d-flex align-items-center justify-content-center cursor-default gap-1">
+															<i class="ti ti-calendar-event fs-6" aria-hidden="true"></i>
+															<span [class]="column.textClass ?? 'fs-7'">{{ column.value | date: 'yyyy-MM-dd' }}</span>
+														</div>
+													}
+													@case (DataTableColumnType.DateTime) {
+														<div class="d-block text-center cursor-default">
+															<span [class]="column.textClass ?? 'fs-7'">{{ column.value | date: 'yyyy-MM-dd' }}</span>
+															<div class="d-flex align-items-center justify-content-center gap-1">
+																<i class="ti ti-clock fs-7" aria-hidden="true"></i>
+																<span [class]="column.textClass ?? 'text-center fs-8'">{{ column.value | date: 'HH:mm' }}</span>
+															</div>
+														</div>
+													}
+													@case (DataTableColumnType.Time) {
+														<div class="d-flex align-items-center justify-content-center cursor-default gap-1">
+															<i class="ti ti-clock fs-6" aria-hidden="true"></i>
+															<span [class]="column.textClass ?? 'fs-7'">{{ column.value | date: 'HH:mm' }}</span>
+														</div>
+													}
+												}
+											</div>
+										</td>
+									}
+								}
+
+								@if (isTrailingColumnVisible()) {
+									<td class="align-middle">
+										<div class="d-flex align-items-center justify-content-end gap-1">
+											@for (action of row.actions ?? []; track $index) {
+												@let isDisabled = isActionDisabled(action, row.data);
+												<button type="button" class="data-table-tbody-row-action icon-container rounded border-0 bg-transparent p-1 lh-1" (click)="action.actionFunction(row.data)" [appTooltip]="action.tooltip" [attr.aria-label]="action.tooltip" [disabled]="isDisabled" [class]="isDisabled ? 'pe-none opacity-50' : ''">
+													<i [class]="'p-1 ti ' + (action.iconClassName ?? '')" aria-hidden="true"></i>
+												</button>
+											}
+										</div>
+									</td>
+								}
+							</tr>
+						}
+						@if (!visibleRows.length) {
+							<tr class="data-table-tbody-empty-row">
+								<td [attr.colspan]="getVisibleColumnCount()" [class]="'data-table-tbody-empty text-center py-4 ' + (dataTable?.emptyStateClass ?? '')">
+									<div class="d-flex flex-column align-items-center justify-content-center gap-2">
+										<i [class]="'ti ti-30px opacity-50 ' + (dataTable?.emptyStateIconClassName ?? 'ti-database-off')" aria-hidden="true"></i>
+										<span class="fs-7 text-muted">{{ dataTable?.emptyStateText ?? l("NoData") }}</span>
+									</div>
+								</td>
+							</tr>
+						}
+					}
+				</tbody>
+			</table>
+		</div>
+		@if (isPaginationVisible()) {
+			<div [class]="dataTable?.tfootClass" class="data-table-tfoot p-2">
+				@let pagination = dataTable.pagination;
+				@let totalCount = getTotalCount();
+				@let pageCount = getPageCount();
+				<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+					@if (totalCount > 0) {
+						<span class="data-table-tfoot-summary fs-7 text-muted">{{ getFirstItemNumber() }}-{{ getLastItemNumber() }} / {{ totalCount }}</span>
+					} @else {
+						<span class="data-table-tfoot-summary fs-7 text-muted">{{ totalCount }}</span>
+					}
+					<nav [attr.aria-label]="l('Pagination')">
+						<ul class="pagination pagination-sm mb-0">
+							<li class="page-item" [class.disabled]="pagination.pageNumber <= 1">
+								<button type="button" class="page-link" [attr.aria-label]="l('FirstPage')" [disabled]="isLoading() || pagination.pageNumber <= 1" (click)="goToPage(1)">
+									<i class="ti ti-chevron-left-pipe" aria-hidden="true"></i>
+								</button>
+							</li>
+							@if (pagination.pageNumber > 1) {
+								<li class="page-item">
+									<button type="button" class="page-link" [attr.aria-label]="l('Page') + ' ' + (pagination.pageNumber - 1)" [disabled]="isLoading()" (click)="goToPage(pagination.pageNumber - 1)">
+										{{ pagination.pageNumber - 1 }}
+									</button>
+								</li>
+							}
+							<li class="page-item active" aria-current="page">
+								<button type="button" class="page-link" [attr.aria-label]="l('Page') + ' ' + pagination.pageNumber" [disabled]="isLoading()">{{ pagination.pageNumber }}</button>
+							</li>
+							@if (pagination.pageNumber + 1 <= pageCount) {
+								<li class="page-item">
+									<button type="button" class="page-link" [attr.aria-label]="l('Page') + ' ' + (pagination.pageNumber + 1)" [disabled]="isLoading()" (click)="goToPage(pagination.pageNumber + 1)">
+										{{ pagination.pageNumber + 1 }}
+									</button>
+								</li>
+							}
+							<li class="page-item" [class.disabled]="pagination.pageNumber >= pageCount">
+								<button type="button" class="page-link" [attr.aria-label]="l('LastPage')" [disabled]="isLoading() || pagination.pageNumber >= pageCount" (click)="goToPage(pageCount)">
+									<i class="ti ti-chevron-right-pipe" aria-hidden="true"></i>
+								</button>
+							</li>
+						</ul>
+					</nav>
+					@if (pagination.pageSizeOptions?.length) {
+						<div class="d-flex align-items-center gap-1">
+							<span class="fs-7 text-muted">{{ l("Rows") }}</span>
+							<select class="form-select form-select-sm w-auto fs-7" [attr.aria-label]="l('Rows')" [disabled]="isLoading()" [ngModel]="pagination.pageSize" (ngModelChange)="changePageSize($event)">
+								@for (size of pagination.pageSizeOptions; track size) {
+									<option [ngValue]="size">{{ size }}</option>
+								}
+							</select>
+						</div>
+					}
+				</div>
+			</div>
+		}
+	</div>
+</div>
+
+@if (isColumnMenuOpen) {
+	<div #columnMenu [id]="columnMenuId" role="group" [attr.aria-label]="l('Columns')" class="data-table-column-menu ui-menu shadow p-0" [style.top.px]="columnMenuTop" [style.right.px]="columnMenuRight" (keydown.escape)="closeColumnMenu(true)" (focusout)="onColumnMenuFocusOut($event)" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">
+		<div class="data-table-column-menu-list py-1">
+			@for (header of getSelectableHeaders(); track header.key) {
+				@let isToggleDisabled = isColumnToggleDisabled(header);
+				<label class="data-table-column-menu-item dropdown-item d-flex align-items-center gap-2" [class.cursor-pointer]="!isToggleDisabled">
+					<input type="checkbox" class="form-check-input flex-shrink-0 m-0" [checked]="!header.isHidden" [disabled]="isToggleDisabled" (change)="toggleColumn(header, $event)" />
+					<span class="text-break" [class.opacity-50]="isToggleDisabled">{{ header.name }}</span>
+				</label>
+			}
+		</div>
+		<div class="border-top p-2">
+			<button type="button" class="data-table-column-menu-reset btn btn-sm btn-outline-secondary w-100" [disabled]="areColumnsDefault()" (click)="resetColumns()">{{ l("ResetToDefault") }}</button>
+		</div>
+	</div>
+}

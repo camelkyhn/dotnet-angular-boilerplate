@@ -1,0 +1,112 @@
+<div class="ui-select position-relative" (focusout)="onFocusOut($event)">
+	<button #trigger type="button" [id]="triggerId" role="combobox" aria-haspopup="listbox"
+			[class]="'ui-select-trigger form-select d-flex align-items-center gap-2 text-start' + (size ? ' form-select-' + size : '') + (isClearButtonVisible() ? ' ui-select-trigger-clearable' : '')"
+			[disabled]="isDisabled()"
+			[attr.aria-expanded]="isOpen"
+			[attr.aria-controls]="listboxId"
+			[attr.aria-activedescendant]="isSearchable ? null : getActiveDescendant()"
+			[attr.aria-required]="isRequired() || null"
+			[attr.aria-label]="ariaLabel"
+			[appTooltip]="isMultiple && getSelectedItems().length > 1 ? getSelectedText() : null"
+			(click)="toggle()" (keydown)="onKeydown($event)">
+		@let selectedItems = getSelectedItems();
+		@if (selectedItems.length === 0) {
+			<span class="ui-select-placeholder text-truncate">{{ placeholder ?? l("SelectPlaceholder") }}</span>
+		} @else if (isMultiple) {
+			<span class="ui-select-value text-truncate">{{ getSelectedText() }}</span>
+			@if (selectedItems.length > 1) {
+				<span class="ui-select-count badge text-bg-secondary ms-auto">{{ selectedItems.length }}</span>
+			}
+		} @else {
+			@let selectedItem = selectedItems[0];
+			@if (selectedItem.avatarName || selectedItem.avatarImageUrl) {
+				<app-avatar [imageUrl]="selectedItem.avatarImageUrl" [name]="selectedItem.avatarName"></app-avatar>
+			} @else if (selectedItem.iconClassName && getIconPosition(selectedItem) === "start") {
+				<i [class]="'ti flex-shrink-0 ' + selectedItem.iconClassName" aria-hidden="true"></i>
+			}
+			<span class="ui-select-value text-truncate">{{ selectedItem.label }}</span>
+			@if (selectedItem.iconClassName && getIconPosition(selectedItem) === "end") {
+				<i [class]="'ti flex-shrink-0 ms-auto ' + selectedItem.iconClassName" aria-hidden="true"></i>
+			}
+		}
+	</button>
+
+	@if (isClearButtonVisible()) {
+		<button type="button" class="ui-select-clear btn btn-link d-flex align-items-center justify-content-center p-0 lh-1"
+				[attr.aria-label]="l('Clear')" [appTooltip]="l('Clear')"
+				animate.enter="ui-fade-enter" animate.leave="ui-fade-leave"
+				(mousedown)="$event.preventDefault()" (click)="clear()">
+			<i class="ti ti-x" aria-hidden="true"></i>
+		</button>
+	}
+
+	@if (isOpen) {
+		<div class="ui-select-menu ui-menu m-0 p-0"
+			 [class.ui-select-menu-up]="isOpenUpward"
+			 [class.ui-select-menu-end]="isAlignedToEnd"
+			 [style.max-width.px]="menuMaxWidth"
+			 animate.enter="ui-fade-enter" animate.leave="ui-fade-leave"
+			 (mousedown)="onMenuMouseDown($event)">
+			@if (isSearchable) {
+				<div class="ui-select-search p-2 border-bottom">
+					<div class="position-relative">
+						<i class="ti ti-search position-absolute top-50 start-0 translate-middle-y ms-2 text-body-secondary pe-none" aria-hidden="true"></i>
+						<input #searchInput type="search" [id]="searchInputId" class="ui-select-search-input form-control form-control-sm" role="combobox"
+							   aria-autocomplete="list" aria-expanded="true"
+							   [attr.aria-controls]="listboxId"
+							   [attr.aria-activedescendant]="getActiveDescendant()"
+							   [attr.aria-label]="searchPlaceholder ?? l('Search')"
+							   [placeholder]="searchPlaceholder ?? l('Search')"
+							   autocomplete="off"
+							   [(ngModel)]="searchText" (ngModelChange)="onSearchTextChange()" [ngModelOptions]="{standalone: true}"
+							   (keydown)="onKeydown($event)">
+					</div>
+				</div>
+			}
+			<ul [id]="listboxId" role="listbox" tabindex="-1" class="ui-select-options list-unstyled m-0 py-1"
+				[attr.aria-multiselectable]="isMultiple || null"
+				[attr.aria-labelledby]="triggerId">
+				@for (item of visibleItems; track $index) {
+					@let isItemSelected = isSelected(item);
+					<li [id]="getOptionId($index)" role="option"
+						class="ui-select-option dropdown-item d-flex align-items-center gap-2"
+						[class.ui-select-option-active]="$index === activeIndex"
+						[class.ui-select-option-selected]="isItemSelected"
+						[class.disabled]="item.isDisabled"
+						[attr.aria-selected]="isItemSelected"
+						[attr.aria-disabled]="item.isDisabled || null"
+						(mouseenter)="setActive($index)" (click)="select(item, $index)">
+						@if (isMultiple) {
+							<span [class]="'ui-select-check form-check-input flex-shrink-0 m-0' + (isItemSelected ? ' ui-select-check-checked' : '')" aria-hidden="true"></span>
+						}
+						@if (item.avatarName || item.avatarImageUrl) {
+							<app-avatar [imageUrl]="item.avatarImageUrl" [name]="item.avatarName"></app-avatar>
+						} @else if (item.iconClassName && getIconPosition(item) === "start") {
+							<i [class]="'ti flex-shrink-0 ' + item.iconClassName" aria-hidden="true"></i>
+						} @else if (hasStartIcons()) {
+							<i class="ui-select-icon-placeholder ti ti-point flex-shrink-0 invisible" aria-hidden="true"></i>
+						}
+						<span class="d-flex flex-column flex-grow-1 text-break">
+							@if (item.html) {
+								<span class="ui-select-option-html" [innerHTML]="item.html"></span>
+							} @else {
+								<span class="ui-select-option-label">{{ item.label }}</span>
+							}
+							@if (item.description) {
+								<span class="ui-select-option-description fs-7">{{ item.description }}</span>
+							}
+						</span>
+						@if (item.iconClassName && getIconPosition(item) === "end") {
+							<i [class]="'ti flex-shrink-0 ' + item.iconClassName" aria-hidden="true"></i>
+						}
+						@if (!isMultiple) {
+							<i class="ui-select-option-mark ti ti-check flex-shrink-0" [class.invisible]="!isItemSelected" aria-hidden="true"></i>
+						}
+					</li>
+				} @empty {
+					<li class="dropdown-item-text text-body-secondary fs-7" role="presentation">{{ isLoading ? l("Loading") : l("NoData") }}</li>
+				}
+			</ul>
+		</div>
+	}
+</div>

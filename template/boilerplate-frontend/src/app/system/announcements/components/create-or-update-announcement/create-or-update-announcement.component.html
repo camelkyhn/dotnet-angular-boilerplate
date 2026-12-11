@@ -1,0 +1,152 @@
+<form (ngSubmit)="save(announcementForm, false)" #announcementForm="ngForm" class="text-start" novalidate>
+	<fieldset [disabled]="isSaving">
+		<div class="row g-3 mb-3">
+			<div class="col-12 col-md-8">
+				<label for="title" class="form-label">{{l("Title")}}</label>
+				<input [(ngModel)]="dto.title" type="text" class="form-control" id="title" name="title" #title="ngModel" [class.is-invalid]="FH.areErrorsVisible(title)" required [minlength]="MinLengths.MediumText" [maxlength]="MaxLengths.MediumText" data-testid="announcement-title">
+				<app-validation-message [control]="title"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-4">
+				<label for="severity" class="form-label">{{l("Severity")}}</label>
+				<app-select [(ngModel)]="dto.severity" name="severity" inputId="severity" [items]="severityItems" required data-testid="announcement-severity"></app-select>
+			</div>
+			<div class="col-12">
+				<label for="content" class="form-label">{{l("Content")}}</label>
+				<app-rich-text-editor [(ngModel)]="dto.content" name="content" #content="ngModel" inputId="content" [ariaLabel]="l('Content')" [placeholder]="l('AnnouncementContentPlaceholder')" [uploadImage]="uploadImage" [isInvalid]="FH.areErrorsVisible(content)" required [maxlength]="MaxLengths.RichText" data-testid="announcement-content-editor"></app-rich-text-editor>
+				<app-validation-message [control]="content"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-8">
+				<label for="linkUrl" class="form-label">{{l("Link")}} <span class="text-body-secondary fw-normal">({{l("Optional")}})</span></label>
+				<input [(ngModel)]="dto.linkUrl" type="text" class="form-control" id="linkUrl" name="linkUrl" #linkUrl="ngModel" [class.is-invalid]="FH.areErrorsVisible(linkUrl)" [maxlength]="MaxLengths.ColossalText" placeholder="https://" aria-describedby="linkUrlHint" data-testid="announcement-link-url">
+				<div id="linkUrlHint" class="form-text">{{l("AnnouncementLinkHint")}}</div>
+				<app-validation-message [control]="linkUrl"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-4">
+				<label for="linkText" class="form-label">{{l("LinkText")}}</label>
+				<input [(ngModel)]="dto.linkText" type="text" class="form-control" id="linkText" name="linkText" #linkText="ngModel" [class.is-invalid]="FH.areErrorsVisible(linkText)" [maxlength]="MaxLengths.SmallText" [disabled]="SH.isNilOrEmpty(dto.linkUrl)" [placeholder]="l('AnnouncementNotificationLink')">
+				<app-validation-message [control]="linkText"></app-validation-message>
+			</div>
+		</div>
+
+		<fieldset class="border rounded px-3 pt-2 pb-3 mb-3">
+			<legend class="float-none w-auto fs-6 fw-bold px-1 mb-1">{{l("Attachments")}}</legend>
+			@if (attachments.length > 0) {
+				<ul class="list-group mb-2" data-testid="announcement-attachments">
+					@for (attachment of attachments; track attachment.fileRecordId) {
+						<li class="list-group-item d-flex align-items-center gap-2 py-2" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">
+							<i class="ti fs-4 text-body-secondary" [class]="getAttachmentIconClassName(attachment)" aria-hidden="true"></i>
+							<a class="flex-grow-1 min-w-0 text-break" [href]="getAttachmentUrl(attachment)" target="_blank" rel="noopener noreferrer">{{attachment.name}}</a>
+							<span class="small text-body-secondary text-nowrap">{{getAttachmentSize(attachment)}}</span>
+							<button type="button" class="btn btn-sm btn-link text-danger p-1" (click)="removeAttachment(attachment)" [attr.aria-label]="l('Remove')" [appTooltip]="l('Remove')"><i class="ti ti-x" aria-hidden="true"></i></button>
+						</li>
+					}
+				</ul>
+			}
+			<div class="d-flex flex-wrap align-items-center gap-2">
+				<button type="button" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" [disabled]="isUploadingAttachment" (click)="selectAttachment()" data-testid="announcement-attach">
+					@if (isUploadingAttachment) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					} @else {
+						<i class="ti ti-paperclip" aria-hidden="true"></i>
+					}
+					<span>{{l("AttachFile")}}</span>
+				</button>
+				<span class="form-text m-0">{{l("AnnouncementAttachmentHint")}}</span>
+			</div>
+			<input #attachmentInput type="file" class="d-none" [accept]="attachmentContentTypes" (change)="onAttachmentSelected()" tabindex="-1" aria-hidden="true" data-testid="announcement-attachment-input">
+		</fieldset>
+
+		<div class="row g-3 mb-3">
+			<div class="col-12 col-lg-6">
+				<fieldset class="border rounded px-3 pt-2 pb-3 h-100">
+					<legend class="float-none w-auto fs-6 fw-bold px-1 mb-1">{{l("Audience")}}</legend>
+					<div class="btn-group btn-group-sm w-100 mb-3" role="radiogroup" [attr.aria-label]="l('Audience')">
+						<input type="radio" class="btn-check" name="audienceType" id="audienceAllUsers" [checked]="dto.audienceType === AnnouncementAudienceType.AllUsers" (change)="onAudienceTypeChange(AnnouncementAudienceType.AllUsers)" data-testid="announcement-audience-all">
+						<label class="btn btn-outline-primary d-flex align-items-center justify-content-center gap-1" for="audienceAllUsers"><i class="ti ti-world" aria-hidden="true"></i>{{l("AllUsers")}}</label>
+						<input type="radio" class="btn-check" name="audienceType" id="audienceRoles" [checked]="dto.audienceType === AnnouncementAudienceType.Roles" (change)="onAudienceTypeChange(AnnouncementAudienceType.Roles)" data-testid="announcement-audience-roles">
+						<label class="btn btn-outline-primary d-flex align-items-center justify-content-center gap-1" for="audienceRoles"><i class="ti ti-shield" aria-hidden="true"></i>{{l("Roles")}}</label>
+						<input type="radio" class="btn-check" name="audienceType" id="audienceUsers" [checked]="dto.audienceType === AnnouncementAudienceType.Users" (change)="onAudienceTypeChange(AnnouncementAudienceType.Users)" data-testid="announcement-audience-users">
+						<label class="btn btn-outline-primary d-flex align-items-center justify-content-center gap-1" for="audienceUsers"><i class="ti ti-users" aria-hidden="true"></i>{{l("Users")}}</label>
+					</div>
+					@if (dto.audienceType === AnnouncementAudienceType.Roles) {
+						<div class="mb-3" animate.enter="ui-fade-enter">
+							<label for="roleIdList" class="form-label">{{l("Roles")}}</label>
+							<app-select [(ngModel)]="dto.roleIdList" name="roleIdList" #roleIdList="ngModel" inputId="roleIdList" [items]="roleItems" [isMultiple]="true" [isSearchable]="true" [isLoading]="isRoleListLoading" [placeholder]="l('SelectRoles')" required [class.is-invalid]="FH.areErrorsVisible(roleIdList)" (onSelectionChange)="onAudienceChange()" data-testid="announcement-roles"></app-select>
+							<app-validation-message [control]="roleIdList"></app-validation-message>
+						</div>
+					} @else if (dto.audienceType === AnnouncementAudienceType.Users) {
+						<div class="mb-3" animate.enter="ui-fade-enter">
+							<label for="userIdList" class="form-label">{{l("Users")}}</label>
+							<app-select [(ngModel)]="dto.userIdList" name="userIdList" #userIdList="ngModel" inputId="userIdList" [items]="userItems" [isMultiple]="true" [isSearchable]="true" [isRemoteSearch]="true" [isLoading]="isUserListLoading" [placeholder]="l('SelectUsers')" required [class.is-invalid]="FH.areErrorsVisible(userIdList)" (onSearch)="onUserSearch($event)" (onSelectionChange)="onUserSelectionChange()" data-testid="announcement-users"></app-select>
+							<app-validation-message [control]="userIdList"></app-validation-message>
+						</div>
+					}
+					<p class="d-flex align-items-center gap-2 mb-0 small" aria-live="polite" data-testid="announcement-recipient-count">
+						<i class="ti ti-users-group text-body-secondary" aria-hidden="true"></i>
+						@if (isRecipientCountLoading || OH.isNil(recipientCount)) {
+							<span class="spinner-border spinner-border-sm text-secondary" aria-hidden="true"></span>
+							<span class="text-body-secondary">{{l("CountingRecipients")}}</span>
+						} @else {
+							<span>{{l("RecipientCountPreview", recipientCount)}}</span>
+						}
+					</p>
+				</fieldset>
+			</div>
+			<div class="col-12 col-lg-6">
+				<fieldset class="border rounded px-3 pt-2 pb-3 h-100">
+					<legend class="float-none w-auto fs-6 fw-bold px-1 mb-1">{{l("Delivery")}}</legend>
+					<div class="d-flex flex-wrap gap-3 mb-1">
+						<div class="form-check form-switch">
+							<input [(ngModel)]="dto.isInAppEnabled" class="form-check-input" type="checkbox" role="switch" id="isInAppEnabled" name="isInAppEnabled" data-testid="announcement-in-app">
+							<label class="form-check-label" for="isInAppEnabled">{{l("InApp")}}</label>
+						</div>
+						<div class="form-check form-switch">
+							<input [(ngModel)]="dto.isEmailEnabled" class="form-check-input" type="checkbox" role="switch" id="isEmailEnabled" name="isEmailEnabled" data-testid="announcement-email">
+							<label class="form-check-label" for="isEmailEnabled">{{l("Email")}}</label>
+						</div>
+					</div>
+					@if (!hasChannel) {
+						<div class="invalid-feedback d-block mt-0 mb-2" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">{{l("AnnouncementChannelRequired")}}</div>
+					}
+					<div class="form-check form-switch mb-3">
+						<input [(ngModel)]="dto.isMandatory" class="form-check-input" type="checkbox" role="switch" id="isMandatory" name="isMandatory" aria-describedby="isMandatoryHint" data-testid="announcement-mandatory">
+						<label class="form-check-label" for="isMandatory">{{l("Mandatory")}}</label>
+						<div id="isMandatoryHint" class="form-text mt-0">{{l("AnnouncementMandatoryHint")}}</div>
+					</div>
+					<div class="row g-2">
+						<div class="col-12 col-sm-6">
+							<label for="scheduledTime" class="form-label">{{l("ScheduledTime")}}</label>
+							<input [(ngModel)]="scheduledTimeText" type="datetime-local" class="form-control" id="scheduledTime" name="scheduledTime" #scheduledTime="ngModel" [class.is-invalid]="FH.areErrorsVisible(scheduledTime)" aria-describedby="scheduledTimeHint" data-testid="announcement-scheduled-time">
+							<div id="scheduledTimeHint" class="form-text">{{l("AnnouncementScheduleHint")}}</div>
+							<app-validation-message [control]="scheduledTime"></app-validation-message>
+						</div>
+						<div class="col-12 col-sm-6">
+							<label for="expirationTime" class="form-label">{{l("ExpirationTime")}}</label>
+							<input [(ngModel)]="expirationTimeText" type="datetime-local" class="form-control" id="expirationTime" name="expirationTime" #expirationTime="ngModel" [class.is-invalid]="FH.areErrorsVisible(expirationTime)" aria-describedby="expirationTimeHint" data-testid="announcement-expiration-time">
+							<div id="expirationTimeHint" class="form-text">{{l("AnnouncementExpirationHint")}}</div>
+							<app-validation-message [control]="expirationTime"></app-validation-message>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+		</div>
+
+		<div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+			<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+			<button type="submit" class="btn btn-outline-primary d-flex align-items-center gap-2" [disabled]="!announcementForm.valid || !hasChannel" data-testid="announcement-save">
+				@if (isSaving) {
+					<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+				} @else {
+					<i class="ti ti-device-floppy" aria-hidden="true"></i>
+				}
+				{{l(isNew || !canSend ? "Save" : "SaveDraft")}}
+			</button>
+			@if (canSend) {
+				<button type="button" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!announcementForm.valid || !hasChannel" (click)="save(announcementForm, true)" data-testid="announcement-save-and-send">
+					<i class="ti" [class.ti-send]="!isScheduled" [class.ti-clock]="isScheduled" aria-hidden="true"></i>
+					{{l(isScheduled ? "SaveAndSchedule" : "SaveAndSend")}}
+				</button>
+			}
+		</div>
+	</fieldset>
+</form>

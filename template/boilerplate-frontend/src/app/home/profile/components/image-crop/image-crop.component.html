@@ -1,0 +1,29 @@
+<div class="d-flex flex-column gap-3">
+	<p class="text-body-secondary fs-7 mb-0" id="image-crop-hint">{{l("CropImageHint")}}</p>
+	<div #viewport class="image-crop-viewport mx-auto rounded" tabindex="0" role="application"
+		 [attr.aria-label]="l('CropImage')" aria-describedby="image-crop-hint"
+		 (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)" (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)"
+		 (wheel)="onWheel($event)" (keydown)="onKeydown($event)">
+		<img class="image-crop-image" [src]="imageUrl" [style.transform]="imageTransform" [class.invisible]="!isImageLoaded" (load)="onImageLoad($event)" alt="" draggable="false" />
+		<div class="image-crop-mask" aria-hidden="true"></div>
+		@if (!isImageLoaded) {
+			<div class="position-absolute top-50 start-50 translate-middle">
+				<span class="spinner-border text-secondary" aria-hidden="true"></span>
+			</div>
+		}
+	</div>
+	<div class="d-flex align-items-center gap-2 mx-auto image-crop-zoom">
+		<i class="ti ti-zoom-out text-body-secondary" aria-hidden="true"></i>
+		<input type="range" class="form-range" [min]="minimumZoom" [max]="maximumZoom" step="0.01" [value]="zoom" [attr.aria-label]="l('Zoom')" [disabled]="!isImageLoaded || isSaving" (input)="onZoomInput($any($event.target).value)" />
+		<i class="ti ti-zoom-in text-body-secondary" aria-hidden="true"></i>
+	</div>
+	<div class="d-flex justify-content-end align-items-center gap-2">
+		<button type="button" class="btn btn-secondary" (click)="close()" [disabled]="isSaving">{{l("Cancel")}}</button>
+		<button type="button" class="btn btn-primary d-flex align-items-center gap-2" (click)="save()" [disabled]="!isImageLoaded || isSaving">
+			@if (isSaving) {
+				<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+			}
+			{{l("Save")}}
+		</button>
+	</div>
+</div>

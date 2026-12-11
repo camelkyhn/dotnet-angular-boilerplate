@@ -1,0 +1,5 @@
+<div class="bot-check" data-testid="bot-check">
+	@if (isLoaded) {
+		<altcha-widget #widget animate.enter="ui-fade-enter" [attr.challenge]="challengeUrl" [attr.language]="language" [attr.configuration]="configuration" auto="onload" type="checkbox" (statechange)="onStateChange($event)"></altcha-widget>
+	}
+</div>

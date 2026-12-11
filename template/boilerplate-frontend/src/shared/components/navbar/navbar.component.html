@@ -1,0 +1,71 @@
+<nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom">
+	<div class="container d-flex align-items-center">
+		<a (click)="onLogoClick()" class="navbar-brand cursor-pointer d-flex align-items-center gap-2">
+			<img src="/assets/common/icons/dungeon-white.svg" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+			<span class="text-white fs-5">Boilerplate</span>
+		</a>
+		<div class="ms-auto d-flex align-items-center gap-2">
+			@if (isNotificationBellVisible()) {
+				<div class="dropdown navbar-notifications-dropdown d-flex align-self-stretch">
+					<button type="button" class="navbar-notifications btn btn-sm btn-outline-light position-relative d-flex align-items-center justify-content-center" data-bs-toggle="dropdown" aria-expanded="false" [attr.aria-label]="getNotificationsLabel()" (show.bs.dropdown)="onNotificationsShow()" (hidden.bs.dropdown)="onNotificationsHidden()" data-testid="navbar-notifications">
+						<i class="ti ti-bell" aria-hidden="true"></i>
+						@if (getUnreadCount() > 0) {
+							<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave" aria-hidden="true" data-testid="navbar-notifications-count">{{ getUnreadCountText() }}</span>
+						}
+					</button>
+					<div class="dropdown-menu dropdown-menu-end p-0 shadow navbar-notifications-menu" data-testid="navbar-notifications-menu">
+						<div class="d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-bottom">
+							<h2 class="fs-6 fw-semibold mb-0">{{ l("Notifications") }}</h2>
+							@if (getUnreadCount() > 0) {
+								<button type="button" class="btn btn-link btn-sm p-0 text-decoration-none d-flex align-items-center gap-1" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave" [disabled]="isMarkingAll" (click)="markAllAsRead()" data-testid="navbar-notifications-mark-all">
+									<i class="ti ti-checks" aria-hidden="true"></i>
+									<span>{{ l("MarkAllAsRead") }}</span>
+								</button>
+							}
+						</div>
+						<div class="navbar-notifications-list">
+							@if (isNotificationListLoading && notifications.length === 0) {
+								<div class="d-flex justify-content-center py-4">
+									<span class="spinner-border spinner-border-sm text-secondary" role="status" [attr.aria-label]="l('Loading')"></span>
+								</div>
+							} @else if (notifications.length === 0) {
+								<p class="text-body-secondary text-center small mb-0 px-3 py-4" animate.enter="ui-fade-enter" data-testid="navbar-notifications-none">{{ l("NoNotifications") }}</p>
+							} @else {
+								<div class="list-group list-group-flush">
+									@for (notification of notifications; track notification.notification.id) {
+										<button type="button" class="list-group-item list-group-item-action px-3 py-2" [class.bg-body-tertiary]="isUnread(notification)" animate.enter="ui-fade-enter" (click)="openNotification(notification)" data-testid="navbar-notification">
+											<app-notification-item [notification]="notification" [isCompact]="true"></app-notification-item>
+										</button>
+									}
+								</div>
+							}
+						</div>
+						<a routerLink="/Home/Notifications" class="dropdown-item text-center small fw-semibold py-2 border-top rounded-bottom" data-testid="navbar-notifications-all">{{ l("SeeAllNotifications") }}</a>
+					</div>
+				</div>
+			}
+			<button type="button" class="navbar-theme-toggle btn btn-sm btn-outline-light d-flex align-items-center justify-content-center align-self-stretch" (click)="onThemeClick()" [attr.aria-label]="getThemeToggleLabel()" [appTooltip]="getThemeToggleLabel()">
+				@if (isDarkTheme()) {
+					<i class="ti ti-sun" animate.enter="ui-turn-enter" aria-hidden="true"></i>
+				} @else {
+					<i class="ti ti-moon" animate.enter="ui-turn-enter" aria-hidden="true"></i>
+				}
+			</button>
+			<div class="dropdown">
+				<button type="button" class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-1" data-bs-toggle="dropdown" [attr.aria-label]="l('Language')">
+					<i class="ti ti-language" aria-hidden="true"></i>
+					<span class="text-uppercase">{{ currentCulture }}</span>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-end">
+					@for (culture of supportedCultures; track culture) {
+						<li>
+							<button type="button" class="dropdown-item" [class.active]="culture === currentCulture" (click)="onCultureClick(culture)">
+								{{ l(getCultureNameKey(culture)) }}
+							</button>
+						</li>
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</nav>

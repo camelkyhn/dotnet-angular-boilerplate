@@ -1,0 +1,9 @@
+@if (isImageVisible) {
+	<img [src]="imageUrl" (error)="onImageError()" class="app-avatar app-avatar-image rounded-circle" [style.width.px]="size" [style.height.px]="size" alt="" />
+} @else if (initials) {
+	<span [class]="'app-avatar app-avatar-initials rounded-circle d-inline-flex align-items-center justify-content-center fw-semibold ' + colorClass" [style.width.px]="size" [style.height.px]="size" [style.font-size.px]="fontSize" [attr.data-initials]="initials" aria-hidden="true"></span>
+} @else {
+	<span class="app-avatar app-avatar-fallback d-inline-flex align-items-center justify-content-center rounded-circle bg-secondary-subtle text-secondary-emphasis" [style.width.px]="size" [style.height.px]="size" [style.font-size.px]="fontSize" aria-hidden="true">
+		<i [class]="'ti lh-1 ' + (iconClassName ?? 'ti-user')"></i>
+	</span>
+}

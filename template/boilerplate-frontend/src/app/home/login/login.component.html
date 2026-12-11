@@ -1,0 +1,80 @@
+﻿@if (twoFactorToken) {
+	<form (ngSubmit)="verifyTwoFactor(twoFactorForm)" #twoFactorForm="ngForm" class="mx-auto" style="max-width: 420px;" animate.enter="ui-fade-enter" data-testid="two-factor-login">
+		<h3 class="mb-2">{{l("TwoFactorAuthentication")}}</h3>
+		<p class="text-body-secondary mb-4">{{isRecoveryCodeUsed ? l("EnterRecoveryCode") : l("EnterAuthenticationCode")}}</p>
+
+		<div class="mb-3">
+			@if (isRecoveryCodeUsed) {
+				<label for="recoveryCode" class="form-label">{{l("RecoveryCode")}}</label>
+				<input #twoFactorCodeInput [(ngModel)]="twoFactorCode" type="text" class="form-control font-monospace" id="recoveryCode" name="recoveryCode" #recoveryCode="ngModel" [class.is-invalid]="FH.areErrorsVisible(recoveryCode)" required [minlength]="10" [maxlength]="11" autocomplete="off" autocapitalize="characters" spellcheck="false">
+				<app-validation-message [control]="recoveryCode"></app-validation-message>
+			} @else {
+				<label for="authenticationCode" class="form-label">{{l("AuthenticationCode")}}</label>
+				<input #twoFactorCodeInput [(ngModel)]="twoFactorCode" type="text" class="form-control font-monospace" id="authenticationCode" name="authenticationCode" #authenticationCode="ngModel" [class.is-invalid]="FH.areErrorsVisible(authenticationCode)" required [minlength]="6" [maxlength]="6" inputmode="numeric" autocomplete="one-time-code">
+				<app-validation-message [control]="authenticationCode"></app-validation-message>
+			}
+		</div>
+
+		<div class="form-check mb-3">
+			<input [(ngModel)]="isDeviceRemembered" type="checkbox" class="form-check-input" id="isDeviceRemembered" name="isDeviceRemembered">
+			<label class="form-check-label" for="isDeviceRemembered">{{l("RememberThisDevice")}}</label>
+		</div>
+
+		<button type="submit" class="btn btn-primary w-100" [disabled]="!twoFactorForm.valid">{{l("Verify")}}</button>
+
+		<div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+			<button type="button" class="btn btn-link p-0" (click)="toggleRecoveryCode()">{{isRecoveryCodeUsed ? l("UseAuthenticationCode") : l("UseRecoveryCode")}}</button>
+			<button type="button" class="btn btn-link p-0" (click)="backToLogin()">{{l("BackToLogin")}}</button>
+		</div>
+	</form>
+} @else {
+	<form (ngSubmit)="login(loginForm)" #loginForm="ngForm" class="mx-auto" style="max-width: 420px;" animate.enter="ui-fade-enter">
+		<h3 class="mb-4">{{l("Login")}}</h3>
+
+		<div class="mb-3">
+			<label for="email" class="form-label">{{l("Email")}}</label>
+			<input [(ngModel)]="loginDto.email" type="email" class="form-control" id="email" name="email" #email="ngModel" [class.is-invalid]="FH.areErrorsVisible(email)" required email [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText">
+			<app-validation-message [control]="email"></app-validation-message>
+		</div>
+
+		<div class="mb-3">
+			<label for="password" class="form-label">{{l("Password")}}</label>
+			<input [(ngModel)]="loginDto.password" type="password" class="form-control" id="password" name="password" #password="ngModel" [class.is-invalid]="FH.areErrorsVisible(password)" required [minlength]="MinLengths.PasswordText" [maxlength]="MaxLengths.PasswordText">
+			<app-validation-message [control]="password"></app-validation-message>
+		</div>
+
+		<div class="mb-3 form-check">
+			<input [(ngModel)]="loginDto.rememberMe" type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+			<label class="form-check-label" for="rememberMe">{{l("RememberMe")}}</label>
+		</div>
+
+		<button type="submit" class="btn btn-primary w-100" [disabled]="!loginForm.valid">{{l("Login")}}</button>
+
+		<div class="d-flex justify-content-between mt-3">
+			@if (applicationVariableService.isRegistrationEnabled()) {
+				<a routerLink="/Home/Register" data-testid="login-register">{{l("Register")}}</a>
+			}
+			<a routerLink="/Home/ForgotPassword" class="ms-auto">{{l("ForgotPassword")}}</a>
+		</div>
+
+		<!-- #if EXTERNAL_LOGIN -->
+		@if (externalLoginProviders.length > 0) {
+			<div class="mb-3" animate.enter="ui-expand-block-enter" data-testid="external-logins">
+				<div class="d-flex align-items-center gap-2 my-3 text-body-secondary">
+					<hr class="flex-grow-1 my-0">
+					<span class="fs-7">{{l("OrContinueWith")}}</span>
+					<hr class="flex-grow-1 my-0">
+				</div>
+				<div class="d-grid gap-2">
+					@for (provider of externalLoginProviders; track provider) {
+						<button type="button" class="btn btn-outline-secondary d-flex align-items-center justify-content-center gap-2" (click)="startExternalLogin(provider)" [attr.data-testid]="'external-login-' + provider">
+							<i [class]="'ti ' + getExternalLoginIconClassName(provider)" aria-hidden="true"></i>
+							<span>{{l("ContinueWith" + provider)}}</span>
+						</button>
+					}
+				</div>
+			</div>
+		}
+		<!-- #endif -->
+	</form>
+}

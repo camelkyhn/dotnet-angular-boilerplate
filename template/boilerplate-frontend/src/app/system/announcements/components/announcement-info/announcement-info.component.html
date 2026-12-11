@@ -1,0 +1,105 @@
+<div class="text-start">
+	@if (isLoading) {
+		<div class="announcement-info-loading d-flex align-items-center justify-content-center">
+			<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+		</div>
+	} @else {
+		@let announcement = viewDto.announcement;
+		<div class="d-flex flex-column gap-3" animate.enter="ui-fade-enter" data-testid="announcement-info">
+			<div class="d-flex flex-wrap align-items-center gap-2">
+				<span class="badge d-flex align-items-center gap-1" [class]="'text-bg-' + statusStyle.color" data-testid="announcement-info-status"><i class="ti" [class]="statusStyle.iconClassName" aria-hidden="true"></i>{{l(statusStyle.textKey)}}</span>
+				@if (announcement.isMandatory) {
+					<span class="badge text-bg-dark d-flex align-items-center gap-1"><i class="ti ti-lock" aria-hidden="true"></i>{{l("Mandatory")}}</span>
+				}
+				@if (viewDto.isCreatedByCurrentUser) {
+					<span class="badge text-bg-primary">{{l("CreatedByYou")}}</span>
+				}
+			</div>
+
+			@if (isSent) {
+				<div class="row g-2 text-center">
+					<div class="col-4">
+						<div class="border rounded p-2 h-100">
+							<div class="fs-4 fw-semibold" data-testid="announcement-info-recipients">{{announcement.recipientCount}}</div>
+							<div class="small text-body-secondary">{{l("Recipients")}}</div>
+						</div>
+					</div>
+					<div class="col-4">
+						<div class="border rounded p-2 h-100">
+							<div class="fs-4 fw-semibold">{{announcement.emailCount}}</div>
+							<div class="small text-body-secondary">{{l("EmailsQueued")}}</div>
+						</div>
+					</div>
+					<div class="col-4">
+						<div class="border rounded p-2 h-100">
+							<div class="fs-4 fw-semibold">{{announcement.isInAppEnabled ? readPercentage + "%" : "-"}}</div>
+							<div class="small text-body-secondary">{{l("ReadRate")}}</div>
+						</div>
+					</div>
+				</div>
+			}
+
+			<section class="card">
+				<div class="card-header small fw-semibold text-body-secondary">{{l("Preview")}}</div>
+				<div class="card-body">
+					<h3 class="fs-5 fw-bold text-break">{{announcement.title}}</h3>
+					<app-announcement-view [severity]="announcement.severity" [content]="announcement.content" [linkUrl]="announcement.linkUrl" [linkText]="announcement.linkText" [attachments]="attachments" (onLinkClick)="close()"></app-announcement-view>
+				</div>
+			</section>
+
+			<dl class="row g-2 mb-0">
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Audience")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					@switch (announcement.audienceType) {
+						@case (AnnouncementAudienceType.Roles) {
+							<span class="d-flex flex-wrap gap-1">
+								@for (roleName of viewDto.roleNameList ?? []; track roleName) {
+									<span class="badge text-bg-secondary">{{roleName}}</span>
+								}
+							</span>
+						}
+						@case (AnnouncementAudienceType.Users) {
+							<ul class="list-unstyled d-flex flex-column gap-1 mb-0 announcement-info-users">
+								@for (user of viewDto.userList ?? []; track user.id) {
+									<li class="d-flex align-items-center gap-2">
+										<app-avatar [imageUrl]="getImageUrl(user.imageFileRecordId)" [name]="user.fullName"></app-avatar>
+										<span class="text-break">{{user.fullName}}</span>
+									</li>
+								}
+							</ul>
+						}
+						@default {
+							{{l("AllUsers")}}
+						}
+					}
+				</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Channels")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0 d-flex flex-wrap gap-2">
+					@if (announcement.isInAppEnabled) {
+						<span class="d-flex align-items-center gap-1"><i class="ti ti-bell" aria-hidden="true"></i>{{l("InApp")}}</span>
+					}
+					@if (announcement.isEmailEnabled) {
+						<span class="d-flex align-items-center gap-1"><i class="ti ti-mail" aria-hidden="true"></i>{{l("Email")}}</span>
+					}
+				</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("ScheduledTime")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">{{announcement.scheduledTime ? (announcement.scheduledTime | date: "yyyy-MM-dd HH:mm") : l("WhenSent")}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("ExpirationTime")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">{{announcement.expirationTime ? (announcement.expirationTime | date: "yyyy-MM-dd HH:mm") : l("Never")}}</dd>
+				@if (announcement.sentTime) {
+					<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("SentTime")}}</dt>
+					<dd class="col-7 col-sm-8 mb-0">{{announcement.sentTime | date: "yyyy-MM-dd HH:mm"}}</dd>
+				}
+				@if (viewDto.sender?.fullName) {
+					<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Sender")}}</dt>
+					<dd class="col-7 col-sm-8 mb-0 d-flex align-items-center gap-2">
+						<app-avatar [imageUrl]="getImageUrl(viewDto.sender.imageFileRecordId)" [name]="viewDto.sender.fullName"></app-avatar>
+						<span class="text-break">{{viewDto.sender.fullName}}</span>
+					</dd>
+				}
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Creator")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">{{viewDto.creator.fullName ?? "-"}} · {{viewDto.creator.auditedTime | date: "yyyy-MM-dd HH:mm"}}</dd>
+			</dl>
+		</div>
+	}
+</div>

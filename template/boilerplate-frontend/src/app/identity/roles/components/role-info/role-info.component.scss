@@ -1,0 +1,9 @@
+.role-info-loading {
+	height: 10rem;
+}
+
+.role-info-list {
+	max-height: min(16rem, 35vh);
+	overflow-y: auto;
+	border-radius: var(--bs-border-radius);
+}

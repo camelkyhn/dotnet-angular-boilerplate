@@ -1,0 +1,49 @@
+{
+	"compilerOptions": {
+		"allowSyntheticDefaultImports": true,
+		"declaration": false,
+		"experimentalDecorators": true,
+		"mapRoot": "./",
+		"module": "esnext",
+		"skipLibCheck": true,
+		"moduleResolution": "bundler",
+		"outDir": "../dist/out-tsc",
+		"sourceMap": true,
+		"target": "ES2022",
+		"useDefineForClassFields": false,
+		"strict": false,
+		"typeRoots": [
+			"../node_modules/@types"
+		],
+		"paths": {
+			"@app/*": [
+				"./app/*"
+			],
+			"@shared/*": [
+				"./shared/*"
+			]
+		}
+	},
+	"files": [
+		"main.ts"
+	],
+	"include": [
+		"src/**/*.d.ts"
+	],
+	"angularCompilerOptions": {
+		"fullTemplateTypeCheck": true,
+		"extendedDiagnostics": {
+			"checks": {
+				"nullishCoalescingNotNullable": "suppress",
+				"optionalChainNotNullable": "suppress"
+			}
+		},
+		"strictTemplates": true,
+		"strictInputTypes": false,
+		"strictAttributeTypes": false,
+		"strictOutputEventTypes": false,
+		"strictDomEventTypes": false,
+		"strictLiteralTypes": false,
+		"strictInjectionParameters": false
+	}
+}

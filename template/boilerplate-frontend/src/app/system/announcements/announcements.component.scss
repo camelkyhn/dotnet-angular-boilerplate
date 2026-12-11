@@ -1,0 +1,13 @@
+.announcements-search {
+	min-width: 12rem;
+}
+
+.announcements-filter {
+	width: 100%;
+}
+
+@media (min-width: 576px) {
+	.announcements-filter {
+		width: 12rem;
+	}
+}

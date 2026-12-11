@@ -1,0 +1,164 @@
+<div class="two-factor-page mx-auto">
+	<h3 class="mb-4">{{l("TwoFactorAuthentication")}}</h3>
+
+	@if (isLoading) {
+		<div class="d-flex justify-content-center py-5">
+			<span class="spinner-border text-secondary" aria-hidden="true"></span>
+			<span class="visually-hidden">{{l("Loading")}}</span>
+		</div>
+	} @else if (recoveryCodes) {
+		<section class="card" animate.enter="ui-fade-enter" data-testid="two-factor-recovery-codes">
+			<div class="card-body d-flex flex-column gap-3">
+				<h5 class="card-title d-flex align-items-center gap-2 mb-0">
+					<i class="ti ti-key" aria-hidden="true"></i>{{l("RecoveryCodes")}}
+				</h5>
+				<p class="text-body-secondary mb-0">{{l("RecoveryCodesHint")}}</p>
+				<ul class="two-factor-recovery-codes list-unstyled row row-cols-2 g-2 mb-0">
+					@for (recoveryCode of recoveryCodes; track recoveryCode) {
+						<li class="col">
+							<span class="d-block font-monospace text-center border rounded bg-body-tertiary px-2 py-1">{{recoveryCode}}</span>
+						</li>
+					}
+				</ul>
+				<div class="d-flex flex-wrap justify-content-end gap-2">
+					<button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-1" (click)="copyRecoveryCodes()">
+						<i class="ti ti-copy" aria-hidden="true"></i>{{l("CopyCodes")}}
+					</button>
+					<button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-1" (click)="downloadRecoveryCodes()">
+						<i class="ti ti-download" aria-hidden="true"></i>{{l("DownloadCodes")}}
+					</button>
+					<button type="button" class="btn btn-primary" (click)="finishRecoveryCodes()">{{l("SavedRecoveryCodes")}}</button>
+				</div>
+			</div>
+		</section>
+	} @else if (setup) {
+		<section class="card" animate.enter="ui-fade-enter" data-testid="two-factor-setup">
+			<div class="card-body">
+				<ol class="two-factor-steps d-flex flex-column gap-4 mb-0">
+					<li>
+						<p class="fw-semibold mb-3">{{l("ScanQrCode")}}</p>
+						<div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3">
+							<img [src]="setup.qrCodeImage" [alt]="l('QrCodeAlt')" class="two-factor-qr-code border rounded bg-white p-1" width="200" height="200" data-testid="two-factor-qr-code">
+							<div class="min-w-0 w-100">
+								<p class="text-body-secondary mb-2">{{l("SetupKeyHint")}}</p>
+								<p id="setupKeyLabel" class="form-label">{{l("SetupKey")}}</p>
+								<div class="input-group">
+									<span class="form-control font-monospace text-break user-select-all" role="textbox" aria-readonly="true" aria-labelledby="setupKeyLabel" data-testid="two-factor-setup-key">{{setup.sharedKey}}</span>
+									<button type="button" class="btn btn-outline-secondary" (click)="copySetupKey()" [attr.aria-label]="l('Copy')" [attr.title]="l('Copy')">
+										<i class="ti ti-copy" aria-hidden="true"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</li>
+					<li>
+						<form (ngSubmit)="turnOn(turnOnForm)" #turnOnForm="ngForm" novalidate>
+							<label for="code" class="form-label d-block fw-semibold">{{l("EnterCodeToTurnOn")}}</label>
+							<input [(ngModel)]="code" type="text" class="two-factor-code form-control font-monospace" id="code" name="code" #codeModel="ngModel" [class.is-invalid]="FH.areErrorsVisible(codeModel)" required [minlength]="6" [maxlength]="6" inputmode="numeric" autocomplete="one-time-code">
+							<app-validation-message [control]="codeModel"></app-validation-message>
+							<div class="d-flex justify-content-end gap-2 mt-3">
+								<button type="button" class="btn btn-secondary" (click)="cancelSetUp()" [disabled]="isBusy">{{l("Cancel")}}</button>
+								<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!turnOnForm.valid || isBusy">
+									@if (isBusy) {
+										<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+									}
+									{{l("TurnOn")}}
+								</button>
+							</div>
+						</form>
+					</li>
+				</ol>
+			</div>
+		</section>
+	} @else if (twoFactor) {
+		<section class="card" animate.enter="ui-fade-enter" data-testid="two-factor-status">
+			<div class="card-body d-flex flex-column gap-3">
+				<div class="d-flex align-items-start gap-3">
+					<i class="ti fs-2 lh-1" [class.ti-shield-check]="twoFactor.isEnabled" [class.text-success]="twoFactor.isEnabled" [class.ti-shield]="!twoFactor.isEnabled" [class.text-body-secondary]="!twoFactor.isEnabled" aria-hidden="true"></i>
+					<div class="min-w-0">
+						<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+							<span class="fw-semibold">{{l("TwoFactorAuthentication")}}</span>
+							<span class="badge" [class.text-bg-success]="twoFactor.isEnabled" [class.text-bg-secondary]="!twoFactor.isEnabled" data-testid="two-factor-state">
+								{{twoFactor.isEnabled ? l("TwoFactorAuthenticationOn") : l("TwoFactorAuthenticationOff")}}
+							</span>
+						</div>
+						<p class="text-body-secondary mb-0">{{twoFactor.isEnabled ? l("TwoFactorAuthenticationOnDescription") : l("TwoFactorAuthenticationOffDescription")}}</p>
+						@if (twoFactor.isEnabled) {
+							<p class="mb-0 mt-2" [class.text-warning-emphasis]="isRecoveryCodeCountLow" data-testid="two-factor-recovery-code-count">{{l("RemainingRecoveryCodes", twoFactor.recoveryCodeCount)}}</p>
+						}
+					</div>
+				</div>
+				<div class="d-flex flex-wrap justify-content-end gap-2">
+					@if (twoFactor.isEnabled) {
+						<button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-1" (click)="regenerateRecoveryCodes()">
+							<i class="ti ti-refresh" aria-hidden="true"></i>{{l("GenerateNewRecoveryCodes")}}
+						</button>
+						<button type="button" class="btn btn-outline-danger d-flex align-items-center gap-1" (click)="turnOff()">
+							<i class="ti ti-shield-off" aria-hidden="true"></i>{{l("TurnOff")}}
+						</button>
+					} @else {
+						<button type="button" class="btn btn-primary d-flex align-items-center gap-2" (click)="setUp()" [disabled]="isBusy">
+							@if (isBusy) {
+								<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+							} @else {
+								<i class="ti ti-shield-plus" aria-hidden="true"></i>
+							}
+							{{l("SetUpTwoFactorAuthentication")}}
+						</button>
+					}
+				</div>
+			</div>
+		</section>
+		@if (twoFactor.isEnabled) {
+			<section class="card mt-4" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave" data-testid="remembered-devices">
+				<div class="card-body pb-0">
+					<h5 class="card-title d-flex align-items-center gap-2 mb-2">
+						<i class="ti ti-device-laptop" aria-hidden="true"></i>{{l("RememberedDevices")}}
+					</h5>
+					<p class="text-body-secondary mb-3">{{l("RememberedDevicesHint")}}</p>
+				</div>
+				<ul class="list-group list-group-flush">
+					@for (device of rememberedDevices; track device.id) {
+						<li class="list-group-item ui-expand-block p-0" animate.leave="ui-expand-block-leave" data-testid="remembered-device">
+							<div class="d-flex align-items-start gap-3 px-3 py-3">
+								<i class="ti fs-2 lh-1 text-body-secondary" [class.ti-device-mobile]="isMobile(device)" [class.ti-device-desktop]="!isMobile(device)" aria-hidden="true"></i>
+								<div class="flex-grow-1 min-w-0">
+									<div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+										<div class="d-flex flex-wrap align-items-center gap-2 min-w-0">
+											<span class="fw-semibold text-break" data-testid="remembered-device-name">{{getDeviceName(device)}}</span>
+											@if (device.isCurrent) {
+												<span class="badge text-bg-success" data-testid="remembered-device-current">{{l("ThisDevice")}}</span>
+											}
+										</div>
+										<button type="button" class="btn btn-sm btn-outline-danger flex-shrink-0 d-flex align-items-center gap-1" (click)="forgetDevice(device)" data-testid="remembered-device-forget">
+											<i class="ti ti-trash" aria-hidden="true"></i>{{l("ForgetDevice")}}
+										</button>
+									</div>
+									<dl class="two-factor-device-details small text-body-secondary mb-0">
+										<dt>{{l("IpAddress")}}</dt>
+										<dd>{{device.ipAddress ?? "-"}}</dd>
+										<dt>{{l("LastLogin")}}</dt>
+										<dd>{{device.lastLoginTime | date: "yyyy-MM-dd HH:mm"}}</dd>
+										<dt>{{l("RememberedUntil")}}</dt>
+										<dd>{{device.rememberedUntil | date: "yyyy-MM-dd HH:mm"}}</dd>
+									</dl>
+								</div>
+							</div>
+						</li>
+					}
+				</ul>
+				<div class="card-body" [class.border-top]="rememberedDevices.length > 0">
+					@if (rememberedDevices.length > 0) {
+						<div class="d-flex justify-content-end" animate.enter="ui-fade-enter">
+							<button type="button" class="btn btn-outline-danger d-flex align-items-center gap-1" (click)="forgetAllDevices()" data-testid="remembered-devices-forget-all">
+								<i class="ti ti-trash-x" aria-hidden="true"></i>{{l("ForgetAllDevices")}}
+							</button>
+						</div>
+					} @else {
+						<p class="text-body-secondary mb-0" animate.enter="ui-fade-enter" data-testid="remembered-devices-none">{{l("NoRememberedDevices")}}</p>
+					}
+				</div>
+			</section>
+		}
+	}
+</div>

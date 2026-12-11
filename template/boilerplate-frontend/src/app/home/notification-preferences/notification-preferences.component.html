@@ -1,0 +1,63 @@
+<div class="notification-preferences-page mx-auto">
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+		<h3 class="mb-0">{{l("NotificationPreferences")}}</h3>
+		<a routerLink="/Home/Notifications" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1">
+			<i class="ti ti-bell" aria-hidden="true"></i>
+			<span>{{l("Notifications")}}</span>
+		</a>
+	</div>
+	<p class="text-body-secondary mb-4">{{l("NotificationPreferencesHint")}}</p>
+
+	@if (isLoading) {
+		<div class="d-flex justify-content-center py-5">
+			<span class="spinner-border text-secondary" aria-hidden="true"></span>
+			<span class="visually-hidden">{{l("Loading")}}</span>
+		</div>
+	} @else {
+		<form (ngSubmit)="save()" animate.enter="ui-fade-enter" data-testid="notification-preferences">
+			<fieldset [disabled]="isSaving">
+				<section class="card mb-3">
+					<div class="card-header d-none d-sm-flex align-items-center gap-3 small fw-semibold text-body-secondary">
+						<span class="flex-grow-1">{{l("Event")}}</span>
+						<span class="notification-preferences-channel text-center">{{l("InApp")}}</span>
+						<span class="notification-preferences-channel text-center">{{l("Email")}}</span>
+					</div>
+					<ul class="list-group list-group-flush">
+						@for (preference of preferences; track preference.notificationPreference.type) {
+							@let typeName = getTypeName(preference);
+							<li class="list-group-item px-3 py-3 d-flex flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3" data-testid="notification-preference">
+								<div class="flex-grow-1 min-w-0">
+									<p class="mb-0 fw-semibold">{{l(getTextKey(preference))}}</p>
+									<p class="mb-0 small text-body-secondary">{{l(getHintKey(preference))}}</p>
+								</div>
+								<div class="d-flex gap-4 gap-sm-3">
+									<div class="notification-preferences-channel form-check form-switch d-flex align-items-center justify-content-sm-center gap-2 m-0 p-0">
+										<input [(ngModel)]="preference.notificationPreference.isInAppEnabled" (ngModelChange)="onChange()" class="form-check-input m-0" type="checkbox" role="switch" [id]="'inApp' + typeName" [name]="'inApp' + typeName" data-testid="notification-preference-in-app">
+										<label class="form-check-label notification-preferences-label" [for]="'inApp' + typeName">{{l("InApp")}}</label>
+									</div>
+									<div class="notification-preferences-channel form-check form-switch d-flex align-items-center justify-content-sm-center gap-2 m-0 p-0">
+										<input [(ngModel)]="preference.notificationPreference.isEmailEnabled" (ngModelChange)="onChange()" class="form-check-input m-0" type="checkbox" role="switch" [id]="'email' + typeName" [name]="'email' + typeName" [disabled]="preference.isEmailRequired" [attr.aria-describedby]="preference.isEmailRequired ? 'emailRequired' + typeName : null" data-testid="notification-preference-email">
+										<label class="form-check-label notification-preferences-label" [class.opacity-100]="preference.isEmailRequired" [for]="'email' + typeName">{{l("Email")}}</label>
+										@if (preference.isEmailRequired) {
+											<i class="ti ti-lock text-body-secondary" [id]="'emailRequired' + typeName" [appTooltip]="l('SecurityEmailRequired')" [attr.aria-label]="l('SecurityEmailRequired')" role="img" data-testid="notification-preference-email-required"></i>
+										}
+									</div>
+								</div>
+							</li>
+						}
+					</ul>
+				</section>
+				<div class="d-flex justify-content-end">
+					<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!isChanged || isSaving" data-testid="notification-preferences-save">
+						@if (isSaving) {
+							<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+						} @else {
+							<i class="ti ti-device-floppy" aria-hidden="true"></i>
+						}
+						<span>{{l("Save")}}</span>
+					</button>
+				</div>
+			</fieldset>
+		</form>
+	}
+</div>

@@ -1,0 +1,161 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using DotnetAngularBoilerplate.Generation;
+using DotnetAngularBoilerplate.Modules;
+
+namespace DotnetAngularBoilerplate.Commands
+{
+    public sealed partial class NewCommand
+    {
+        public const string Name = "new";
+
+        private const string OutputOption = "--output";
+        private const string OwnerOption = "--owner";
+        private const string DomainOption = "--domain";
+        private const string WithoutOption = "--without";
+        private const string NoGitFlag = "--no-git";
+        private const string NoMigrationFlag = "--no-migration";
+
+        private readonly string _templatePath;
+        private readonly TextWriter _output;
+
+        public NewCommand(string templatePath, TextWriter output)
+        {
+            _templatePath = templatePath;
+            _output = output;
+        }
+
+        public static void WriteUsage(TextWriter output)
+        {
+            output.WriteLine("Usage: dotnet-angular-boilerplate new <Name> [options]");
+            output.WriteLine();
+            output.WriteLine("  <Name>                 The project name in PascalCase, for example MyApp.");
+            output.WriteLine("  -o, --output <path>    The folder to create the project folder in. The current folder by default.");
+            output.WriteLine("  --owner <owner>        The GitHub account of the repositories. The kebab-case project name by default.");
+            output.WriteLine("  --domain <domain>      The domain of the application. <kebab-case name>.com by default.");
+            output.WriteLine("  --without <modules>    Leaves out the given modules, separated by commas. See the modules command.");
+            output.WriteLine("  --no-git               Does not initialize the Git repositories.");
+            output.WriteLine("  --no-migration         Does not create the initial migration again after leaving out modules.");
+        }
+
+        public int Run(IReadOnlyList<string> argumentList)
+        {
+            var arguments = CommandArguments.Parse(argumentList, new HashSet<string> { NoGitFlag, NoMigrationFlag }, new Dictionary<string, string> { ["-o"] = OutputOption });
+            arguments.EnsureOnly([OutputOption, OwnerOption, DomainOption, WithoutOption]);
+            if (arguments.PositionalList.Count != 1)
+            {
+                throw new CommandException("Give exactly one project name, for example 'dotnet-angular-boilerplate new MyApp'.");
+            }
+
+            if (!ProjectName.TryCreate(arguments.PositionalList[0], out var projectName, out var error))
+            {
+                throw new CommandException(error);
+            }
+
+            var owner = arguments.GetOption(OwnerOption) ?? projectName.KebabName;
+            if (!OwnerRegex().IsMatch(owner))
+            {
+                throw new CommandException($"'{owner}' is not a valid GitHub account name.");
+            }
+
+            var domain = (arguments.GetOption(DomainOption) ?? $"{projectName.KebabName}.com").ToLowerInvariant();
+            if (!DomainRegex().IsMatch(domain))
+            {
+                throw new CommandException($"'{domain}' is not a valid domain.");
+            }
+
+            var moduleCatalog = TemplateModuleCatalog.Load(_templatePath);
+            var excludedModuleList = ResolveExcludedModules(moduleCatalog, arguments.GetOptionList(WithoutOption));
+            var outputPath = Path.GetFullPath(Path.Combine(arguments.GetOption(OutputOption) ?? Directory.GetCurrentDirectory(), projectName.KebabName));
+            if (Directory.Exists(outputPath) && Directory.EnumerateFileSystemEntries(outputPath).Any())
+            {
+                throw new CommandException($"'{outputPath}' already exists and is not empty.");
+            }
+
+            var tokens = new TemplateTokens(projectName, owner, domain);
+            var fileCount = new TemplateWriter(_templatePath, moduleCatalog, excludedModuleList, tokens).Write(outputPath);
+            _output.WriteLine($"Created {fileCount} files in '{outputPath}'.");
+
+            var backendPath = Path.Combine(outputPath, $"{projectName.KebabName}-backend");
+            var frontendPath = Path.Combine(outputPath, $"{projectName.KebabName}-frontend");
+            DevelopmentSecretWriter.Write(Path.Combine(backendPath, $"{projectName.PascalName}.WebAPI", "appsettings.Development.json"), $"{projectName.PascalName} Data Protection");
+            _output.WriteLine("Created new development keys and a new data protection certificate.");
+
+            if (excludedModuleList.Count > 0)
+            {
+                TablerIconSubsetWriter.Write(frontendPath);
+                _output.WriteLine($"Left out: {string.Join(", ", excludedModuleList.Select(x => x.Name))}.");
+                if (!arguments.HasFlag(NoMigrationFlag))
+                {
+                    CreateInitialMigration(backendPath, projectName);
+                }
+            }
+
+            if (!arguments.HasFlag(NoGitFlag))
+            {
+                foreach (var repositoryPath in new[] { outputPath, backendPath, frontendPath })
+                {
+                    var result = ProcessRunner.Run("git", repositoryPath, "init", "--quiet");
+                    if (!result.IsSuccessful)
+                    {
+                        _output.WriteLine($"Could not initialize a Git repository in '{repositoryPath}': {result.Output.Trim()}");
+                        break;
+                    }
+                }
+            }
+
+            _output.WriteLine();
+            _output.WriteLine($"Next steps are in '{Path.Combine(outputPath, "README.md")}'.");
+            return 0;
+        }
+
+        private void CreateInitialMigration(string backendPath, ProjectName projectName)
+        {
+            var migrationPath = Path.Combine(backendPath, $"{projectName.PascalName}.Storage", "Migrations");
+            if (Directory.Exists(migrationPath))
+            {
+                Directory.Delete(migrationPath, true);
+            }
+
+            _output.WriteLine("Creating the initial migration for the remaining modules...");
+            var result = ProcessRunner.Run("dotnet", backendPath, "restore");
+            if (result.IsSuccessful)
+            {
+                result = ProcessRunner.Run("dotnet", backendPath, "ef", "migrations", "add", "Initial_Migration", "--project", $"{projectName.PascalName}.Storage", "--startup-project", $"{projectName.PascalName}.WebAPI");
+            }
+
+            if (result.IsSuccessful)
+            {
+                _output.WriteLine("Created the initial migration.");
+                return;
+            }
+
+            _output.WriteLine(result.Output.Trim());
+            _output.WriteLine("Could not create the initial migration. Install the Entity Framework Core tools with 'dotnet tool install --global dotnet-ef' if they are missing, then run commands\\Windows\\AddMigration.bat in the backend folder with the name Initial_Migration.");
+        }
+
+        private static List<TemplateModule> ResolveExcludedModules(TemplateModuleCatalog moduleCatalog, IEnumerable<string> valueList)
+        {
+            var excludedModuleList = new List<TemplateModule>();
+            foreach (var name in valueList.SelectMany(x => x.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)))
+            {
+                var module = moduleCatalog.Find(name) ?? throw new CommandException($"Unknown module '{name}'. The modules are: {string.Join(", ", moduleCatalog.ModuleList.Select(x => x.Name))}.");
+                if (!excludedModuleList.Contains(module))
+                {
+                    excludedModuleList.Add(module);
+                }
+            }
+
+            return excludedModuleList;
+        }
+
+        [GeneratedRegex("^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")]
+        private static partial Regex OwnerRegex();
+
+        [GeneratedRegex("^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$")]
+        private static partial Regex DomainRegex();
+    }
+}

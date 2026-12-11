@@ -1,0 +1,3776 @@
+Id	CountryId	Code	Name
+1	1	01	Badakhshan
+2	1	02	Badghis
+3	1	03	Baghlan
+4	1	30	Balkh
+5	1	05	Bamyan
+6	1	41	Daykundi
+7	1	06	Farah
+8	1	07	Faryab
+9	1	08	Ghazni
+10	1	09	Ghowr
+11	1	10	Helmand
+12	1	11	Herat
+13	1	31	Jowzjan
+14	1	13	Kabul
+15	1	23	Kandahar
+16	1	14	Kapisa
+17	1	37	Khowst
+18	1	34	Kunar
+19	1	24	Kunduz
+20	1	35	Laghman
+21	1	17	Logar
+22	1	27	Maidan Wardak Province
+23	1	18	Nangarhar
+24	1	19	Nimroz
+25	1	38	Nuristan
+26	1	39	Oruzgan
+27	1	36	Paktia
+28	1	29	Paktika
+29	1	42	Panjshir
+30	1	40	Parwan
+31	1	32	Samangan
+32	1	33	Sar-e Pol Province
+33	1	26	Takhar
+34	1	28	Zabul
+35	2	211	Mariehamn
+36	2	212	Ålands landsbygd
+37	2	213	Ålands skärgård
+38	3	40	Berat County
+39	3	41	Dibër County
+40	3	42	Durrës County
+41	3	43	Elbasan County
+42	3	44	Fier County
+43	3	45	Gjirokastër County
+44	3	46	Korçë County
+45	3	47	Kukës County
+46	3	48	Lezhë County
+47	3	49	Shkodër County
+48	3	50	Tirana
+49	3	51	Vlorë County
+50	4	34	Adrar
+51	4	01	Algiers
+52	4	37	Annaba
+53	4	35	Aïn Defla
+54	4	36	Aïn Témouchent
+55	4	03	Batna
+56	4	BA	Beni Abbes
+57	4	19	Biskra
+58	4	20	Blida
+59	4	BB	Bordj Badji Mokhtar
+60	4	39	Bordj Bou Arréridj
+61	4	21	Bouira
+62	4	40	Boumerdes
+63	4	38	Béchar
+64	4	18	Béjaïa
+65	4	41	Chlef
+66	4	04	Constantine
+67	4	DJ	Djanet
+68	4	22	Djelfa
+69	4	42	El Bayadh
+70	4	EM	El Menia
+71	4	MG	El Mghair
+72	4	43	El Oued
+73	4	44	El Tarf
+74	4	45	Ghardaia
+75	4	23	Guelma
+76	4	46	Illizi
+77	4	IG	In Guezzam
+78	4	IS	In Salah
+79	4	24	Jijel
+80	4	47	Khenchela
+81	4	25	Laghouat
+82	4	27	M'Sila
+83	4	26	Mascara
+84	4	06	Medea
+85	4	48	Mila
+86	4	07	Mostaganem
+87	4	49	Naama
+88	4	09	Oran
+89	4	50	Ouargla
+90	4	OD	Ouled Djellal
+91	4	29	Oum el Bouaghi
+92	4	51	Relizane
+93	4	10	Saida
+94	4	30	Sidi Bel Abbès
+95	4	31	Skikda
+96	4	52	Souk Ahras
+97	4	12	Sétif
+98	4	53	Tamanrasset
+99	4	13	Tiaret
+100	4	TM	Timimoun
+101	4	54	Tindouf
+102	4	55	Tipaza
+103	4	56	Tissemsilt
+104	4	14	Tizi Ouzou
+105	4	15	Tlemcen
+106	4	TG	Touggourt
+107	4	33	Tébessa
+108	5	010	Eastern District
+109	5	020	Manu'a
+110	5	040	Swains Island
+111	5	050	Western District
+112	6	07	Andorra la Vella
+113	6	02	Canillo
+114	6	03	Encamp
+115	6	08	Escaldes-Engordany
+116	6	04	La Massana
+117	6	05	Ordino
+118	6	06	Sant Julià de Loria
+119	7	19	Bengo
+120	7	01	Benguela
+121	7	02	Bíe
+122	7	03	Cabinda
+123	7	CUB	Cuando Province
+124	7	05	Cuanza Norte
+125	7	CBG	Cubango
+126	7	07	Cunene
+127	7	08	Huambo
+128	7	09	Huíla
+129	7	ICB	Icolo e Bengo Province
+130	7	06	Kwanza Sul
+131	7	20	Luanda
+132	7	17	Luanda Norte
+133	7	18	Lunda Sul
+134	7	12	Malanje
+135	7	14	Moxico
+136	7	13	Namibe
+137	7	15	Uíge
+138	7	16	Zaire
+139	8	11205389	Blowing Point
+140	8	11205433	East End
+141	8	11205442	George Hill
+142	8	11205441	Island Harbour
+143	8	11205436	North Hill
+144	8	11205440	North Side
+145	8	11205392	Sandy Ground
+146	8	11205393	Sandy Hill
+147	8	11205438	South Hill
+148	8	11205443	Stoney Ground
+149	8	11205444	The Farrington
+150	8	11205439	The Quarter
+151	8	11205396	The Valley
+152	8	11205437	West End
+153	9	01	Barbuda
+154	9	03	Saint George Parish
+155	9	04	Saint John Parish
+156	9	05	Saint Mary Parish
+157	9	06	Saint Paul Parish
+158	9	07	Saint Peter Parish
+159	9	08	Saint Philip Parish
+160	10	01	Buenos Aires
+161	10	07	Buenos Aires F.D.
+162	10	02	Catamarca
+163	10	03	Chaco
+164	10	04	Chubut
+165	10	05	Cordoba
+166	10	06	Corrientes
+167	10	08	Entre Rios
+168	10	09	Formosa
+169	10	10	Jujuy
+170	10	11	La Pampa
+171	10	12	La Rioja
+172	10	13	Mendoza
+173	10	14	Misiones
+174	10	15	Neuquen
+175	10	16	Rio Negro
+176	10	17	Salta
+177	10	18	San Juan
+178	10	19	San Luis
+179	10	20	Santa Cruz
+180	10	21	Santa Fe
+181	10	22	Santiago del Estero
+182	10	23	Tierra del Fuego
+183	10	24	Tucuman
+184	11	01	Aragatsotn
+185	11	02	Ararat
+186	11	03	Armavir
+187	11	04	Gegharkunik
+188	11	05	Kotayk
+189	11	06	Lori
+190	11	07	Shirak
+191	11	08	Syunik
+192	11	09	Tavush
+193	11	10	Vayots Dzor
+194	11	11	Yerevan
+195	13	01	Australian Capital Territory
+196	13	02	New South Wales
+197	13	03	Northern Territory
+198	13	04	Queensland
+199	13	05	South Australia
+200	13	06	Tasmania
+201	13	07	Victoria
+202	13	08	Western Australia
+203	14	01	Burgenland
+204	14	02	Carinthia
+205	14	03	Lower Austria
+206	14	05	Salzburg
+207	14	06	Styria
+208	14	07	Tyrol
+209	14	04	Upper Austria
+210	14	09	Vienna
+211	14	08	Vorarlberg
+212	15	01	Abşeron
+213	15	06	Agsu District
+214	15	08	Astara
+215	15	02	Ağcabǝdi
+216	15	03	Ağdam
+217	15	04	Ağdaş
+218	15	05	Ağstafa
+219	15	09	Baki
+220	15	10	Balakan District
+221	15	11	Barda
+222	15	12	Beyləqan
+223	15	13	Bilasuvar District
+224	15	16	Daşkǝsǝn
+225	15	18	Fuzuli District
+226	15	19	Gadabay District
+227	15	21	Goranboy District
+228	15	62	Goygol Rayon
+229	15	22	Göyçay
+230	15	20	Gǝncǝ
+231	15	23	Hacıqabul
+232	15	25	Ismayilli District
+233	15	24	İmişli
+234	15	14	Jabrayil
+235	15	15	Jalilabad
+236	15	26	Kalbajar
+237	15	64	Khojaly
+238	15	65	Khojavend
+239	15	27	Kurdamir District
+240	15	28	Lachin Rayon
+241	15	31	Lerik District
+242	15	29	Lənkəran
+243	15	32	Masally
+244	15	33	Mingacevir City
+245	15	34	Naftalan
+246	15	35	Nakhchivan
+247	15	36	Neftçala
+248	15	37	Oğuz
+249	15	38	Qabala District
+250	15	39	Qax
+251	15	40	Qazax
+252	15	41	Qobustan
+253	15	42	Quba
+254	15	43	Qubadlı
+255	15	44	Qusar District
+256	15	45	Saatlı
+257	15	46	Sabirabad District
+258	15	49	Salyan District
+259	15	52	Samux
+260	15	17	Shabran
+261	15	47	Shaki
+262	15	48	Shaki City
+263	15	07	Shirvan
+264	15	55	Shusha
+265	15	53	Siyǝzǝn
+266	15	54	Sumqayit
+267	15	57	Tartar District
+268	15	58	Tovuz District
+269	15	59	Ucar
+270	15	61	Xankǝndi
+271	15	60	Xaçmaz
+272	15	63	Xızı
+273	15	66	Yardimli District
+274	15	67	Yevlax
+275	15	68	Yevlax City
+276	15	69	Zangilan District
+277	15	70	Zaqatala District
+278	15	71	Zardab
+279	15	50	Şamaxı
+280	15	51	Şǝmkir
+281	16	24	Acklins
+282	16	32	Berry Islands
+283	16	05	Bimini
+284	16	36	Black Point
+285	16	06	Cat Island
+286	16	37	Central Abaco
+287	16	39	Central Eleuthera
+288	16	40	Crooked Island and Long Cay
+289	16	41	East Grand Bahama
+290	16	10	Exuma
+291	16	25	Freeport
+292	16	42	Grand Cay
+293	16	22	Harbour Island
+294	16	43	Hope Town
+295	16	13	Inagua
+296	16	15	Long Island
+297	16	44	Mangrove Cay
+298	16	16	Mayaguana
+299	16	45	Moore’s Island
+300	16	23	New Providence
+301	16	46	North Abaco
+302	16	47	North Andros
+303	16	48	North Eleuthera
+304	16	18	Ragged Island
+305	16	49	Rum Cay
+306	16	35	San Salvador
+307	16	50	South Abaco
+308	16	51	South Andros
+309	16	52	South Eleuthera
+310	16	53	Spanish Wells
+311	16	54	West Grand Bahama
+312	17	16	Manama
+313	17	15	Muharraq
+314	17	19	Northern
+315	17	17	Southern Governorate
+316	18	85	Barisal Division
+317	18	84	Chittagong
+318	18	81	Dhaka Division
+319	18	82	Khulna Division
+320	18	H	Mymensingh Division
+321	18	83	Rajshahi Division
+322	18	87	Rangpur Division
+323	18	86	Sylhet Division
+324	19	01	Christ Church
+325	19	02	Saint Andrew
+326	19	04	Saint James
+327	19	05	Saint John
+328	19	06	Saint Joseph
+329	19	07	Saint Lucy
+330	19	08	Saint Michael
+331	19	09	Saint Peter
+332	19	10	Saint Philip
+333	19	11	Saint Thomas
+334	20	01	Brest
+335	20	03	Grodnenskaya
+336	20	02	Homyel’ Voblasc’
+337	20	05	Minsk
+338	20	04	Minsk City
+339	20	06	Mogilev
+340	20	07	Vitebsk
+341	21	BRU	Brussels Capital
+342	21	VLG	Flanders
+343	21	WAL	Wallonia
+344	22	01	Belize District
+345	22	02	Cayo District
+346	22	03	Corozal District
+347	22	04	Orange Walk District
+348	22	05	Stann Creek
+349	22	06	Toledo District
+350	23	07	Alibori
+351	23	08	Atakora
+352	23	09	Atlantique
+353	23	10	Borgou
+354	23	11	Collines
+355	23	13	Donga
+356	23	12	Kouffo
+357	23	14	Littoral
+358	23	15	Mono
+359	23	16	Ouémé
+360	23	17	Plateau
+361	23	18	Zou
+362	24	01	Devonshire
+363	24	02	Hamilton
+364	24	03	Hamilton city
+365	24	04	Paget
+366	24	06	Saint George
+367	24	07	Saint Georgeʼs
+368	24	08	Sandys
+369	24	09	Smithʼs
+370	24	10	Southampton
+371	24	11	Warwick
+372	25	05	Bumthang District
+373	25	06	Chukha
+374	25	08	Dagana
+375	25	23	Gasa
+376	25	10	Haa
+377	25	11	Lhuntse
+378	25	12	Mongar
+379	25	13	Paro
+380	25	14	Pemagatshel
+381	25	15	Punakha
+382	25	17	Samdrup Jongkhar
+383	25	16	Samtse District
+384	25	09	Sarpang District
+385	25	20	Thimphu District
+386	25	21	Tongsa
+387	25	24	Trashi Yangste
+388	25	19	Trashigang District
+389	25	07	Tsirang District
+390	25	22	Wangdi Phodrang
+391	25	18	Zhemgang District
+392	26	03	Beni Department
+393	26	01	Chuquisaca Department
+394	26	02	Cochabamba
+395	26	04	La Paz Department
+396	26	05	Oruro
+397	26	06	Pando
+398	26	07	Potosí Department
+399	26	08	Santa Cruz Department
+400	26	09	Tarija Department
+401	27	BO	Bonaire
+402	27	SB	Saba
+403	27	SE	Sint Eustatius
+404	28	BRC	Brčko
+405	28	01	Federation of B&H
+406	28	02	Srpska
+407	29	01	Central
+408	29	12	Chobe
+409	29	13	City of Francistown
+410	29	14	Gaborone
+411	29	03	Ghanzi
+412	29	15	Jwaneng
+413	29	04	Kgalagadi
+414	29	05	Kgatleng
+415	29	06	Kweneng
+416	29	16	Lobatse
+417	29	10	Ngwaketsi
+418	29	08	North-East
+419	29	11	North-West
+420	29	17	Selibe Phikwe
+421	29	09	South-East
+422	29	18	Sowa Town
+423	30	01	Acre
+424	30	02	Alagoas
+425	30	03	Amapá
+426	30	04	Amazonas
+427	30	05	Bahia
+428	30	06	Ceará
+429	30	08	Espírito Santo
+430	30	07	Federal District
+431	30	29	Goiás
+432	30	13	Maranhão
+433	30	14	Mato Grosso
+434	30	11	Mato Grosso do Sul
+435	30	15	Minas Gerais
+436	30	18	Paraná
+437	30	17	Paraíba
+438	30	16	Pará
+439	30	30	Pernambuco
+440	30	20	Piauí
+441	30	21	Rio de Janeiro
+442	30	22	Rio Grande do Norte
+443	30	23	Rio Grande do Sul
+444	30	24	Rondônia
+445	30	25	Roraima
+446	30	26	Santa Catarina
+447	30	28	Sergipe
+448	30	27	São Paulo
+449	30	31	Tocantins
+450	33	01	Belait
+451	33	02	Brunei-Muara District
+452	33	03	Temburong
+453	33	04	Tutong
+454	34	38	Blagoevgrad
+455	34	39	Burgas
+456	34	40	Dobrich
+457	34	41	Gabrovo
+458	34	43	Haskovo
+459	34	44	Kardzhali
+460	34	45	Kyustendil
+461	34	46	Lovech
+462	34	47	Montana
+463	34	48	Pazardzhik
+464	34	49	Pernik
+465	34	50	Pleven
+466	34	51	Plovdiv
+467	34	52	Razgrad
+468	34	53	Ruse
+469	34	54	Shumen
+470	34	55	Silistra
+471	34	56	Sliven
+472	34	57	Smolyan
+473	34	58	Sofia
+474	34	42	Sofia-Capital
+475	34	59	Stara Zagora
+476	34	60	Targovishte
+477	34	61	Varna
+478	34	62	Veliko Tarnovo
+479	34	63	Vidin
+480	34	64	Vratsa
+481	34	65	Yambol
+482	35	01	Boucle du Mouhoun
+483	35	02	Cascades Region
+484	35	03	Centre
+485	35	04	Centre-Est
+486	35	05	Centre-Nord
+487	35	06	Centre-Ouest
+488	35	07	Centre-Sud
+489	35	08	Est
+490	35	09	Hauts-Bassins
+491	35	10	Nord
+492	35	11	Plateau-Central
+493	35	12	Sahel
+494	35	13	Sud-Ouest
+495	36	09	Bubanza
+496	36	24	Bujumbura Mairie
+497	36	25	Bujumbura Rural
+498	36	10	Bururi
+499	36	11	Cankuzo
+500	36	12	Cibitoke
+501	36	13	Gitega
+502	36	15	Kayanza
+503	36	16	Kirundo
+504	36	17	Makamba
+505	36	18	Muyinga
+506	36	19	Ngozi
+507	36	26	Rumonge
+508	36	20	Rutana
+509	36	21	Ruyigi
+510	37	01	Boa Vista
+511	37	02	Brava
+512	37	04	Maio
+513	37	13	Mosteiros
+514	37	05	Paul
+515	37	21	Porto Novo
+516	37	14	Praia
+517	37	22	Ribeira Brava
+518	37	07	Ribeira Grande
+519	37	23	Ribeira Grande de Santiago
+520	37	08	Sal
+521	37	15	Santa Catarina
+522	37	24	Santa Catarina do Fogo
+523	37	16	Santa Cruz
+524	37	17	São Domingos
+525	37	18	São Filipe
+526	37	25	São Lourenço dos Órgãos
+527	37	19	São Miguel
+528	37	26	São Salvador do Mundo
+529	37	11	São Vicente
+530	37	20	Tarrafal
+531	37	27	Tarrafal de São Nicolau
+532	38	25	Banteay Meanchey
+533	38	29	Battambang
+534	38	02	Kampong Cham
+535	38	03	Kampong Chhnang
+536	38	04	Kampong Speu Province
+537	38	05	Kampong Thom
+538	38	21	Kampot
+539	38	07	Kandal
+540	38	26	Kep
+541	38	08	Koh Kong
+542	38	09	Kratie
+543	38	10	Mondolkiri
+544	38	30	Pailin
+545	38	22	Phnom Penh
+546	38	28	Preah Sihanouk
+547	38	13	Preah Vihear
+548	38	14	Prey Veng
+549	38	12	Pursat
+550	38	23	Ratanakiri
+551	38	24	Siem Reap
+552	38	17	Stung Treng
+553	38	18	Svay Rieng
+554	38	19	Takeo
+555	38	31	Tboung Khmum
+556	38	27	Ŏtâr Méanchey
+557	39	10	Adamaoua
+558	39	11	Centre
+559	39	04	East
+560	39	12	Far North
+561	39	05	Littoral
+562	39	13	North
+563	39	07	North-West
+564	39	14	South
+565	39	09	South-West
+566	39	08	West
+567	40	01	Alberta
+568	40	02	British Columbia
+569	40	03	Manitoba
+570	40	04	New Brunswick
+571	40	05	Newfoundland and Labrador
+572	40	13	Northwest Territories
+573	40	07	Nova Scotia
+574	40	14	Nunavut
+575	40	08	Ontario
+576	40	09	Prince Edward Island
+577	40	10	Quebec
+578	40	11	Saskatchewan
+579	40	12	Yukon
+580	41	10375969	Bodden Town
+581	41	10375971	East End
+582	41	10346796	George Town
+583	41	10375970	North Side
+584	41	10375972	Sister Island
+585	41	10375968	West Bay
+586	42	01	Bamingui-Bangoran
+587	42	18	Bangui
+588	42	02	Basse-Kotto
+589	42	05	Haut-Mbomou
+590	42	03	Haute-Kotto
+591	42	06	Kémo
+592	42	21	Lim-Pendé
+593	42	07	Lobaye
+594	42	19	Mambéré
+595	42	04	Mambéré-Kadéï
+596	42	08	Mbomou
+597	42	15	Nana-Grébizi
+598	42	09	Nana-Mambéré
+599	42	17	Ombella-M'Poko
+600	42	11	Ouaka
+601	42	12	Ouham
+602	42	20	Ouham-Fafa
+603	42	13	Ouham-Pendé
+604	42	16	Sangha-Mbaéré
+605	42	14	Vakaga
+606	43	22	Barh el Gazel
+607	43	01	Batha
+608	43	23	Borkou
+609	43	15	Chari-Baguirmi
+610	43	27	Ennedi-Est
+611	43	28	Ennedi-Ouest
+612	43	05	Guéra
+613	43	18	Hadjer-Lamis
+614	43	06	Kanem
+615	43	07	Lac
+616	43	08	Logone Occidental
+617	43	09	Logone Oriental
+618	43	19	Mandoul
+619	43	16	Mayo-Kebbi Est
+620	43	20	Mayo-Kebbi Ouest
+621	43	17	Moyen-Chari
+622	43	21	N’Djaména
+623	43	12	Ouadaï
+624	43	13	Salamat
+625	43	25	Sila
+626	43	14	Tandjilé
+627	43	26	Tibesti
+628	43	02	Wadi Fira
+629	44	03	Antofagasta
+630	44	04	Araucania
+631	44	16	Arica y Parinacota Region
+632	44	05	Atacama
+633	44	02	Aysén
+634	44	06	Biobio
+635	44	07	Coquimbo Region
+636	44	14	Los Lagos Region
+637	44	17	Los Ríos Region
+638	44	11	Maule Region
+639	44	08	O'Higgins Region
+640	44	10	Region of Magallanes
+641	44	12	Santiago Metropolitan
+642	44	15	Tarapacá
+643	44	01	Valparaiso
+644	44	18	Ñuble
+645	45	01	Anhui
+646	45	22	Beijing
+647	45	33	Chongqing
+648	45	07	Fujian
+649	45	15	Gansu
+650	45	30	Guangdong
+651	45	16	Guangxi
+652	45	18	Guizhou
+653	45	31	Hainan
+654	45	10	Hebei
+655	45	08	Heilongjiang
+656	45	09	Henan
+657	45	12	Hubei
+658	45	11	Hunan
+659	45	20	Inner Mongolia
+660	45	04	Jiangsu
+661	45	03	Jiangxi
+662	45	05	Jilin
+663	45	19	Liaoning
+664	45	21	Ningxia
+665	45	06	Qinghai
+666	45	26	Shaanxi
+667	45	25	Shandong
+668	45	23	Shanghai
+669	45	24	Shanxi
+670	45	32	Sichuan
+671	45	28	Tianjin
+672	45	14	Tibet
+673	45	13	Xinjiang
+674	45	29	Yunnan
+675	45	02	Zhejiang
+676	48	01	Amazonas Department
+677	48	02	Antioquia
+678	48	03	Arauca Department
+679	48	04	Atlántico
+680	48	34	Bogota D.C.
+681	48	35	Bolívar
+682	48	36	Boyacá
+683	48	37	Caldas Department
+684	48	08	Caquetá
+685	48	32	Casanare Department
+686	48	09	Cauca Department
+687	48	10	Cesar Department
+688	48	11	Chocó
+689	48	33	Cundinamarca
+690	48	12	Córdoba
+691	48	15	Guainía Department
+692	48	14	Guaviare Department
+693	48	16	Huila Department
+694	48	17	La Guajira Department
+695	48	38	Magdalena Department
+696	48	19	Meta Department
+697	48	20	Nariño
+698	48	21	Norte de Santander Department
+699	48	22	Putumayo Department
+700	48	23	Quindío Department
+701	48	24	Risaralda Department
+702	48	25	San Andres y Providencia
+703	48	26	Santander Department
+704	48	27	Sucre Department
+705	48	28	Tolima Department
+706	48	29	Valle del Cauca Department
+707	48	30	Vaupés
+708	48	31	Vichada Department
+709	49	01	Anjouan
+710	49	02	Grande Comore
+711	49	03	Mohéli
+712	50	11695425	Rarotonga
+713	51	01	Alajuela Province
+714	51	02	Cartago Province
+715	51	03	Guanacaste Province
+716	51	04	Heredia Province
+717	51	06	Limón Province
+718	51	07	Puntarenas Province
+719	51	08	San José
+720	52	01	Bjelovar-Bilogora
+721	52	02	Brod-Posavina
+722	52	10	County of Osijek-Baranja
+723	52	03	Dubrovnik-Neretva
+724	52	04	Istria
+725	52	05	Karlovac
+726	52	06	Koprivnica-Križevci
+727	52	07	Krapina-Zagorje
+728	52	08	Lika-Senj
+729	52	09	Međimurje
+730	52	11	Požega-Slavonia
+731	52	12	Primorje-Gorski Kotar
+732	52	14	Sisak-Moslavina
+733	52	15	Split-Dalmatia
+734	52	16	Varaždin
+735	52	17	Virovitica-Podravina
+736	52	18	Vukovar-Srijem
+737	52	19	Zadar
+738	52	21	Zagreb
+739	52	20	Zagreb County
+740	52	13	Šibenik-Knin
+741	53	AR	Artemisa
+742	53	05	Camagüey
+743	53	07	Ciego de Ávila Province
+744	53	08	Cienfuegos Province
+745	53	09	Granma Province
+746	53	10	Guantánamo Province
+747	53	02	Havana
+748	53	12	Holguín Province
+749	53	04	Isla de la Juventud
+750	53	13	Las Tunas Province
+751	53	03	Matanzas Province
+752	53	MA	Mayabeque
+753	53	01	Pinar del Río
+754	53	14	Sancti Spíritus Province
+755	53	15	Santiago de Cuba Province
+756	53	16	Villa Clara Province
+757	55	01	Ammochostos
+758	55	02	Keryneia
+759	55	03	Larnaka
+760	55	05	Limassol
+761	55	04	Nicosia
+762	55	06	Pafos
+763	56	81	Carlsbad Region
+764	56	88	Central Bohemia
+765	56	82	Hradec Králové Region
+766	56	83	Liberec Region
+767	56	85	Moravian-Silesian Region
+768	56	84	Olomouc Region
+769	56	86	Pardubice Region
+770	56	87	Plzeň Region
+771	56	52	Prague
+772	56	79	South Bohemian Region
+773	56	78	South Moravian
+774	56	80	Vysocina
+775	56	90	Zlín
+776	56	89	Ústí nad Labem Region
+777	57	08	Bas-Congo
+778	57	13	Bas-Uele
+779	57	04	East Kasai
+780	57	14	Haut-Katanga
+781	57	15	Haut-Lomami
+782	57	16	Haut-Uele
+783	57	17	Ituri
+784	57	18	Kasai
+785	57	23	Kasai-Central
+786	57	06	Kinshasa
+787	57	19	Kwango
+788	57	20	Kwilu
+789	57	21	Lomami
+790	57	22	Lualaba
+791	57	24	Mai-Ndombe
+792	57	10	Maniema
+793	57	25	Mongala
+794	57	26	Nord-Ubangi
+795	57	11	North Kivu
+796	57	27	Sankuru
+797	57	12	South Kivu
+798	57	28	Sud-Ubangi
+799	57	29	Tanganyika
+800	57	30	Tshopo
+801	57	31	Tshuapa
+802	57	02	Équateur
+803	58	17	Capital Region
+804	58	18	Central Jutland
+805	58	19	North Denmark
+806	58	21	South Denmark
+807	58	20	Zealand
+808	59	01	Ali Sabieh
+809	59	08	Arta
+810	59	06	Dikhil
+811	59	07	Djibouti
+812	59	04	Obock
+813	59	05	Tadjourah
+814	60	02	Saint Andrew Parish
+815	60	03	Saint David Parish
+816	60	04	Saint George Parish
+817	60	05	Saint John Parish
+818	60	06	Saint Joseph Parish
+819	60	07	Saint Luke Parish
+820	60	08	Saint Mark Parish
+821	60	09	Saint Patrick Parish
+822	60	10	Saint Paul Parish
+823	60	11	Saint Peter Parish
+824	61	01	Azua Province
+825	61	02	Baoruco Province
+826	61	03	Barahona Province
+827	61	04	Dajabón
+828	61	06	Duarte Province
+829	61	28	El Seíbo
+830	61	11	Elías Piña
+831	61	08	Espaillat Province
+832	61	29	Hato Mayor Province
+833	61	19	Hermanas Mirabal
+834	61	09	Independencia
+835	61	10	La Altagracia Province
+836	61	12	La Romana
+837	61	30	La Vega
+838	61	14	María Trinidad Sánchez
+839	61	31	Monseñor Nouel
+840	61	15	Monte Cristi Province
+841	61	32	Monte Plata Province
+842	61	34	Nacional
+843	61	16	Pedernales Province
+844	61	35	Peravia
+845	61	18	Puerto Plata
+846	61	20	Samaná
+847	61	33	San Cristóbal
+848	61	36	San José de Ocoa
+849	61	23	San Juan Province
+850	61	24	San Pedro de Macorís
+851	61	25	Santiago Province
+852	61	26	Santiago Rodríguez
+853	61	37	Santo Domingo Province
+854	61	21	Sánchez Ramírez
+855	61	27	Valverde Province
+856	62	02	Azuay
+857	62	03	Bolívar
+858	62	04	Canar
+859	62	05	Carchi
+860	62	06	Chimborazo Province
+861	62	07	Cotopaxi
+862	62	08	El Oro
+863	62	09	Esmeraldas
+864	62	01	Galápagos
+865	62	10	Guayas
+866	62	11	Imbabura
+867	62	12	Loja
+868	62	13	Los Ríos
+869	62	14	Manabí
+870	62	15	Morona-Santiago Province
+871	62	23	Napo
+872	62	24	Orellana Province
+873	62	17	Pastaza Province
+874	62	18	Pichincha
+875	62	25	Santa Elena
+876	62	26	Santo Domingo de los Tsáchilas
+877	62	22	Sucumbíos
+878	62	19	Tungurahua Province
+879	62	20	Zamora Chinchipe
+880	63	06	Alexandria
+881	63	16	Aswan
+882	63	17	Asyut
+883	63	03	Beheira
+884	63	18	Beni Suweif
+885	63	11	Cairo
+886	63	01	Dakahlia
+887	63	20	Damietta
+888	63	04	Faiyum
+889	63	05	Gharbia
+890	63	08	Giza
+891	63	07	Ismailia
+892	63	21	Kafr el-Sheikh
+893	63	28	Luxor
+894	63	22	Matruh
+895	63	10	Minya
+896	63	09	Monufia
+897	63	13	New Valley
+898	63	27	North Sinai
+899	63	19	Port Said
+900	63	12	Qalyubia
+901	63	23	Qena
+902	63	02	Red Sea
+903	63	14	Sharqia
+904	63	24	Sohag
+905	63	26	South Sinai
+906	63	15	Suez
+907	64	01	Ahuachapan
+908	64	02	Cabanas
+909	64	03	Chalatenango Department
+910	64	04	Cuscatlan
+911	64	05	La Libertad Department
+912	64	06	La Paz Department
+913	64	07	La Union
+914	64	08	Morazan
+915	64	09	San Miguel Department
+916	64	10	San Salvador Department
+917	64	12	San Vicente Department
+918	64	11	Santa Ana Department
+919	64	13	Sonsonate Department
+920	64	14	Usulutan
+921	65	03	Annobon
+922	65	04	Bioko Norte
+923	65	05	Bioko Sur
+924	65	06	Centro Sur
+925	65	10	Djibloho
+926	65	07	Kié-Ntem
+927	65	08	Litoral
+928	65	09	Wele-Nzas
+929	66	01	Anseba
+930	66	02	Debub
+931	66	04	Gash-Barka
+932	66	05	Maekel
+933	66	06	Northern Red Sea
+934	66	03	Southern Red Sea
+935	67	01	Harjumaa
+936	67	02	Hiiumaa
+937	67	03	Ida-Virumaa
+938	67	04	Järvamaa
+939	67	05	Jõgevamaa
+940	67	07	Lääne
+941	67	08	Lääne-Virumaa
+942	67	11	Pärnumaa
+943	67	12	Põlvamaa
+944	67	13	Raplamaa
+945	67	14	Saare
+946	67	18	Tartu
+947	67	19	Valgamaa
+948	67	20	Viljandimaa
+949	67	21	Võrumaa
+950	68	01	Hhohho Region
+951	68	02	Lubombo Region
+952	68	03	Manzini Region
+953	68	04	Shiselweni
+954	69	44	Addis Ababa
+955	69	46	Amhara
+956	69	47	Bīnshangul Gumuz
+957	69	55	Central Ethiopia Regional State
+958	69	48	Dire Dawa
+959	69	49	Gambela
+960	69	50	Harari
+961	69	51	Oromiya
+962	69	SI	Sidama Region
+963	69	52	Somali
+964	69	56	South Ethiopia Regional State
+965	69	SW	South West Ethiopia Peoples' Region
+966	69	53	Tigray
+967	69	45	Āfar
+968	71	OS	Eysturoy
+969	71	NO	Norðoyar
+970	71	SA	Sandoy
+971	71	ST	Streymoy
+972	71	SU	Suðuroy
+973	71	VG	Vágar
+974	72	01	Central
+975	72	02	Eastern
+976	72	03	Northern
+977	72	04	Rotuma
+978	72	05	Western
+979	73	13	Central Finland
+980	73	16	Central Ostrobothnia
+981	73	18	Kainuu
+982	73	05	Kanta-Häme
+983	73	08	Kymenlaakso
+984	73	19	Lapland
+985	73	12	North Karelia
+986	73	17	North Ostrobothnia
+987	73	11	North Savo
+988	73	15	Ostrobothnia
+989	73	07	Paijat-Hame
+990	73	06	Pirkanmaa
+991	73	04	Satakunta
+992	73	09	South Karelia
+993	73	14	South Ostrobothnia
+994	73	10	South Savo
+995	73	02	Southwest Finland
+996	73	01	Uusimaa
+997	74	84	Auvergne-Rhône-Alpes
+998	74	27	Bourgogne-Franche-Comté
+999	74	53	Brittany
+1000	74	24	Centre-Val de Loire
+1001	74	94	Corsica
+1002	74	44	Grand Est
+1003	74	32	Hauts-de-France
+1004	74	75	New Aquitaine
+1005	74	28	Normandy
+1006	74	76	Occitanie
+1007	74	52	Pays de la Loire
+1008	74	93	Provence-Alpes-Côte d'Azur
+1009	74	11	Île-de-France
+1010	75	GF	Guyane
+1011	76	05	Austral Islands
+1012	76	02	Leeward Islands
+1013	76	04	Marquesas Islands
+1014	76	03	Tuamotu-Gambier Islands
+1015	76	01	Îles du Vent
+1016	77	03	Kerguelen
+1017	78	01	Estuaire
+1018	78	02	Haut-Ogooué
+1019	78	03	Moyen-Ogooué
+1020	78	04	Ngouni
+1021	78	05	Nyanga
+1022	78	06	Ogooué-Ivindo
+1023	78	07	Ogooué-Lolo
+1024	78	08	Ogooué-Maritime
+1025	78	09	Woleu-Ntem
+1026	79	01	Banjul
+1027	79	03	Central River
+1028	79	02	Lower River
+1029	79	07	North Bank
+1030	79	04	Upper River
+1031	79	05	Western
+1032	80	02	Abkhazia
+1033	80	04	Adjara
+1034	80	65	Guria
+1035	80	66	Imereti
+1036	80	67	Kakheti
+1037	80	68	Kvemo Kartli
+1038	80	69	Mtskheta-Mtianeti
+1039	80	70	Racha-Lechkhumi and Kvemo Svaneti
+1040	80	71	Samegrelo and Zemo Svaneti
+1041	80	72	Samtskhe-Javakheti
+1042	80	73	Shida Kartli
+1043	80	51	Tbilisi
+1044	81	01	Baden-Wurttemberg
+1045	81	02	Bavaria
+1046	81	11	Brandenburg
+1047	81	03	Bremen
+1048	81	04	Hamburg
+1049	81	05	Hesse
+1050	81	06	Lower Saxony
+1051	81	12	Mecklenburg-Vorpommern
+1052	81	07	North Rhine-Westphalia
+1053	81	08	Rheinland-Pfalz
+1054	81	09	Saarland
+1055	81	13	Saxony
+1056	81	14	Saxony-Anhalt
+1057	81	10	Schleswig-Holstein
+1058	81	16	State of Berlin
+1059	81	15	Thuringia
+1060	82	12	Ahafo
+1061	82	02	Ashanti
+1062	82	13	Bono
+1063	82	14	Bono East
+1064	82	04	Central
+1065	82	05	Eastern
+1066	82	01	Greater Accra
+1067	82	15	North East
+1068	82	06	Northern
+1069	82	16	Oti
+1070	82	17	Savannah
+1071	82	10	Upper East
+1072	82	11	Upper West
+1073	82	08	Volta
+1074	82	09	Western
+1075	82	18	Western North
+1076	84	ESYE31	Attica
+1077	84	ESYE24	Central Greece
+1078	84	ESYE12	Central Macedonia
+1079	84	ESYE43	Crete
+1080	84	ESYE11	East Macedonia and Thrace
+1081	84	ESYE21	Epirus
+1082	84	ESYE22	Ionian Islands
+1083	84	736572	Mount Athos
+1084	84	ESYE41	North Aegean
+1085	84	ESYE25	Peloponnese
+1086	84	ESYE42	South Aegean
+1087	84	ESYE14	Thessaly
+1088	84	ESYE23	West Greece
+1089	84	ESYE13	West Macedonia
+1090	85	11839537	Avannaata
+1091	85	04	Kujalleq
+1092	85	11839534	Qeqertalik
+1093	85	06	Qeqqata
+1094	85	07	Sermersooq
+1095	86	10	Carriacou and Petite Martinique
+1096	86	01	Saint Andrew Parish
+1097	86	02	Saint David Parish
+1098	86	03	Saint George Parish
+1099	86	04	Saint John Parish
+1100	86	05	Saint Mark Parish
+1101	86	06	Saint Patrick Parish
+1102	87	GP	Guadeloupe
+1103	88	AH	Agana Heights
+1104	88	AT	Agat
+1105	88	AS	Asan
+1106	88	BA	Barrigada
+1107	88	CP	Chalan Pago-Ordot
+1108	88	DD	Dededo
+1109	88	AN	Hagatna
+1110	88	IN	Inarajan
+1111	88	MA	Mangilao
+1112	88	ME	Merizo
+1113	88	MT	Mongmong-Toto-Maite
+1114	88	PI	Piti
+1115	88	SR	Santa Rita
+1116	88	SJ	Sinajana
+1117	88	TF	Talofofo
+1118	88	TM	Tamuning
+1119	88	UM	Umatac
+1120	88	YG	Yigo
+1121	88	YN	Yona
+1122	89	01	Alta Verapaz
+1123	89	02	Baja Verapaz
+1124	89	03	Chimaltenango
+1125	89	04	Chiquimula
+1126	89	05	El Progreso
+1127	89	06	Escuintla
+1128	89	07	Guatemala
+1129	89	08	Huehuetenango
+1130	89	09	Izabal Department
+1131	89	10	Jalapa
+1132	89	11	Jutiapa
+1133	89	12	Petén
+1134	89	13	Quetzaltenango
+1135	89	14	Quiché
+1136	89	15	Retalhuleu
+1137	89	16	Sacatepéquez
+1138	89	17	San Marcos
+1139	89	18	Santa Rosa Department
+1140	89	19	Sololá
+1141	89	20	Suchitepeque
+1142	89	21	Totonicapán
+1143	89	22	Zacapa
+1144	90	8989934	Alderney
+1145	90	6417229	Castel
+1146	90	6417223	Forest
+1147	90	6417226	Saint Andrew
+1148	90	6417215	Saint Saviour
+1149	90	6417224	St Martin
+1150	90	6417228	St Peter Port
+1151	90	6417213	St Pierre du Bois
+1152	90	6417233	St Sampson
+1153	90	6417214	Torteval
+1154	91	B	Boké Region
+1155	91	04	Conakry
+1156	91	F	Faranah
+1157	91	K	Kankan Region
+1158	91	D	Kindia
+1159	91	L	Labé Region
+1160	91	M	Mamou Region
+1161	91	N	Nzérékoré Region
+1162	92	01	Bafatá
+1163	92	12	Biombo
+1164	92	11	Bissau
+1165	92	05	Bolama
+1166	92	06	Cacheu
+1167	92	10	Gabú
+1168	92	04	Oio
+1169	92	02	Quinara
+1170	92	07	Tombali
+1171	93	10	Barima-Waini
+1172	93	11	Cuyuni-Mazaruni
+1173	93	12	Demerara-Mahaica
+1174	93	13	East Berbice-Corentyne
+1175	93	14	Essequibo Islands-West Demerara
+1176	93	15	Mahaica-Berbice
+1177	93	16	Pomeroon-Supenaam
+1178	93	17	Potaro-Siparuni
+1179	93	18	Upper Demerara-Berbice
+1180	93	19	Upper Takutu-Upper Essequibo
+1181	94	06	Artibonite
+1182	94	07	Centre
+1183	94	14	Grand'Anse
+1184	94	15	Nippes
+1185	94	09	Nord
+1186	94	10	Nord-Est
+1187	94	03	Nord-Ouest
+1188	94	11	Ouest
+1189	94	12	Sud
+1190	94	13	Sud-Est
+1191	95	01	Atlántida Department
+1192	95	11	Bay Islands
+1193	95	02	Choluteca Department
+1194	95	03	Colón Department
+1195	95	04	Comayagua Department
+1196	95	05	Copán Department
+1197	95	06	Cortés Department
+1198	95	07	El Paraíso Department
+1199	95	08	Francisco Morazán Department
+1200	95	09	Gracias a Dios Department
+1201	95	10	Intibucá Department
+1202	95	12	La Paz Department
+1203	95	13	Lempira Department
+1204	95	14	Ocotepeque Department
+1205	95	15	Olancho Department
+1206	95	16	Santa Bárbara Department
+1207	95	17	Valle Department
+1208	95	18	Yoro Department
+1209	96	HCW	Central and Western
+1210	96	HEA	Eastern District
+1211	96	NIS	Islands
+1212	96	KKC	Kowloon City
+1213	96	NKT	Kwai Tsing District
+1214	96	KKT	Kwun Tong District
+1215	96	NNO	North District
+1216	96	NSK	Sai Kung District
+1217	96	NST	Sha Tin
+1218	96	KSS	Sham Shui Po District
+1219	96	HSO	Southern District
+1220	96	NTP	Tai Po
+1221	96	NTW	Tsuen Wan
+1222	96	NTM	Tuen Mun
+1223	96	HWC	Wan Chai
+1224	96	KWT	Wong Tai Sin District
+1225	96	KYT	Yau Tsim Mong District
+1226	96	NYL	Yuen Long
+1227	97	02	Baranya
+1228	97	03	Bekes County
+1229	97	04	Borsod-Abaúj-Zemplén
+1230	97	05	Budapest
+1231	97	01	Bács-Kiskun
+1232	97	06	Csongrád
+1233	97	08	Fejér
+1234	97	09	Győr-Moson-Sopron
+1235	97	10	Hajdú-Bihar
+1236	97	11	Heves County
+1237	97	20	Jász-Nagykun-Szolnok
+1238	97	12	Komárom-Esztergom
+1239	97	14	Nógrád
+1240	97	16	Pest County
+1241	97	17	Somogy County
+1242	97	18	Szabolcs-Szatmár-Bereg
+1243	97	21	Tolna County
+1244	97	22	Vas County
+1245	97	23	Veszprém
+1246	97	24	Zala County
+1247	98	39	Capital Region
+1248	98	38	East
+1249	98	40	Northeast
+1250	98	41	Northwest
+1251	98	42	South
+1252	98	43	Southern Peninsula
+1253	98	45	West
+1254	98	44	Westfjords
+1255	99	01	Andaman and Nicobar
+1256	99	02	Andhra Pradesh
+1257	99	30	Arunachal Pradesh
+1258	99	03	Assam
+1259	99	34	Bihar
+1260	99	05	Chandigarh
+1261	99	37	Chhattisgarh
+1262	99	52	Dadra and Nagar Haveli and Daman and Diu
+1263	99	07	Delhi
+1264	99	33	Goa
+1265	99	09	Gujarat
+1266	99	10	Haryana
+1267	99	11	Himachal Pradesh
+1268	99	12	Jammu and Kashmir
+1269	99	38	Jharkhand
+1270	99	19	Karnataka
+1271	99	13	Kerala
+1272	99	41	Ladakh
+1273	99	14	Lakshadweep
+1274	99	35	Madhya Pradesh
+1275	99	16	Maharashtra
+1276	99	17	Manipur
+1277	99	18	Meghalaya
+1278	99	31	Mizoram
+1279	99	20	Nagaland
+1280	99	21	Odisha
+1281	99	22	Puducherry
+1282	99	23	Punjab
+1283	99	24	Rajasthan
+1284	99	29	Sikkim
+1285	99	25	Tamil Nadu
+1286	99	40	Telangana
+1287	99	26	Tripura
+1288	99	36	Uttar Pradesh
+1289	99	39	Uttarakhand
+1290	99	28	West Bengal
+1291	100	01	Aceh
+1292	100	02	Bali
+1293	100	35	Bangka–Belitung Islands
+1294	100	33	Banten
+1295	100	03	Bengkulu
+1296	100	07	Central Java
+1297	100	13	Central Kalimantan
+1298	100	PT	Central Papua
+1299	100	21	Central Sulawesi
+1300	100	08	East Java
+1301	100	14	East Kalimantan
+1302	100	18	East Nusa Tenggara
+1303	100	34	Gorontalo
+1304	100	PE	Highland Papua
+1305	100	04	Jakarta
+1306	100	05	Jambi
+1307	100	15	Lampung
+1308	100	28	Maluku
+1309	100	42	North Kalimantan
+1310	100	29	North Maluku
+1311	100	31	North Sulawesi
+1312	100	26	North Sumatra
+1313	100	36	Papua
+1314	100	37	Riau
+1315	100	40	Riau Islands
+1316	100	12	South Kalimantan
+1317	100	PS	South Papua
+1318	100	38	South Sulawesi
+1319	100	32	South Sumatra
+1320	100	22	Southeast Sulawesi
+1321	100	PD	Southwest Papua
+1322	100	30	West Java
+1323	100	11	West Kalimantan
+1324	100	17	West Nusa Tenggara
+1325	100	39	West Papua
+1326	100	41	West Sulawesi
+1327	100	24	West Sumatra
+1328	100	10	Yogyakarta
+1329	101	44	Alborz Province
+1330	101	32	Ardabil Province
+1331	101	22	Bushehr
+1332	101	03	Chaharmahal and Bakhtiari
+1333	101	33	East Azerbaijan
+1334	101	07	Fars
+1335	101	08	Gilan Province
+1336	101	37	Golestan
+1337	101	09	Hamadan Province
+1338	101	11	Hormozgan
+1339	101	10	Ilam Province
+1340	101	28	Isfahan
+1341	101	29	Kerman
+1342	101	13	Kermanshah Province
+1343	101	15	Khuzestan
+1344	101	05	Kohgiluyeh and Boyer-Ahmad
+1345	101	16	Kurdistan Province
+1346	101	23	Lorestan Province
+1347	101	34	Markazi
+1348	101	35	Māzandarān
+1349	101	43	North Khorasan
+1350	101	38	Qazvin Province
+1351	101	39	Qom Province
+1352	101	42	Razavi Khorasan
+1353	101	25	Semnan
+1354	101	04	Sistan and Baluchestan
+1355	101	41	South Khorasan Province
+1356	101	26	Tehran
+1357	101	01	West Azerbaijan
+1358	101	40	Yazd Province
+1359	101	36	Zanjan
+1360	102	04	Al-Qadisiyah
+1361	102	01	Anbar
+1362	102	06	Babil
+1363	102	07	Baghdad
+1364	102	02	Basra
+1365	102	09	Dhi Qar
+1366	102	10	Diyala
+1367	102	08	Duhok
+1368	102	11	Erbil
+1369	102	19	Halabja
+1370	102	12	Karbala
+1371	102	13	Kirkuk
+1372	102	14	Maysan
+1373	102	03	Muthanna
+1374	102	17	Najaf
+1375	102	15	Nineveh
+1376	102	18	Salah ad Din
+1377	102	05	Sulaymaniyah
+1378	102	16	Wasit
+1379	103	C	Connacht
+1380	103	L	Leinster
+1381	103	M	Munster
+1382	103	U	Ulster
+1383	104	9782164	Andreas
+1384	104	9782165	Arbory
+1385	104	9782166	Ballaugh
+1386	104	9782167	Braddan
+1387	104	9782168	Bride
+1388	104	9782169	Castletown
+1389	104	9782170	Douglas
+1390	104	9782172	Jurby
+1391	104	9782173	Laxey
+1392	104	9782176	Lezayre
+1393	104	9782182	Malew
+1394	104	9782183	Marown
+1395	104	9782184	Maughold
+1396	104	9782185	Michael
+1397	104	9782186	Onchan
+1398	104	9782187	Patrick
+1399	104	9782188	Peel
+1400	104	9782189	Port Erin
+1401	104	9782190	Port St Mary
+1402	104	9782191	Ramsey
+1403	104	9782193	Santon
+1404	105	02	Central District
+1405	105	04	Haifa
+1406	105	06	Jerusalem
+1407	105	WE	Judea and Samaria Area
+1408	105	03	Northern District
+1409	105	01	Southern District
+1410	105	05	Tel Aviv
+1411	106	01	Abruzzo
+1412	106	19	Aosta Valley
+1413	106	13	Apulia
+1414	106	02	Basilicate
+1415	106	03	Calabria
+1416	106	04	Campania
+1417	106	05	Emilia-Romagna
+1418	106	06	Friuli Venezia Giulia
+1419	106	07	Lazio
+1420	106	08	Liguria
+1421	106	09	Lombardy
+1422	106	11	Molise
+1423	106	12	Piedmont
+1424	106	14	Sardinia
+1425	106	15	Sicily
+1426	106	10	The Marches
+1427	106	17	Trentino-Alto Adige
+1428	106	16	Tuscany
+1429	106	18	Umbria
+1430	106	20	Veneto
+1431	107	93	Abidjan Autonomous District
+1432	107	76	Bas-Sassandra District
+1433	107	94	Comoé District
+1434	107	77	Denguélé District
+1435	107	95	Goh-Djiboua
+1436	107	81	Lacs District
+1437	107	82	Lagunes District
+1438	107	78	Montagnes
+1439	107	96	Sassandra-Marahoue
+1440	107	87	Savanes District
+1441	107	90	Vallée du Bandama District
+1442	107	97	Woroba
+1443	107	98	Yamoussoukro
+1444	107	92	Zanzan District
+1445	108	01	Clarendon
+1446	108	02	Hanover
+1447	108	17	Kingston
+1448	108	04	Manchester
+1449	108	07	Portland Parish
+1450	108	08	Saint Andrew Parish
+1451	108	09	Saint Ann Parish
+1452	108	10	Saint Catherine Parish
+1453	108	12	Saint James Parish
+1454	108	13	Saint Mary Parish
+1455	108	14	Saint Thomas Parish
+1456	108	11	St. Elizabeth
+1457	108	15	Trelawny Parish
+1458	108	16	Westmoreland
+1459	109	01	Aichi
+1460	109	02	Akita
+1461	109	03	Aomori
+1462	109	04	Chiba
+1463	109	05	Ehime
+1464	109	06	Fukui
+1465	109	07	Fukuoka
+1466	109	08	Fukushima
+1467	109	09	Gifu
+1468	109	10	Gunma
+1469	109	11	Hiroshima
+1470	109	12	Hokkaido
+1471	109	13	Hyōgo
+1472	109	14	Ibaraki
+1473	109	15	Ishikawa
+1474	109	16	Iwate
+1475	109	17	Kagawa
+1476	109	18	Kagoshima
+1477	109	19	Kanagawa
+1478	109	20	Kochi
+1479	109	21	Kumamoto
+1480	109	22	Kyoto
+1481	109	23	Mie
+1482	109	24	Miyagi
+1483	109	25	Miyazaki
+1484	109	26	Nagano
+1485	109	27	Nagasaki
+1486	109	28	Nara
+1487	109	29	Niigata
+1488	109	30	Oita
+1489	109	31	Okayama
+1490	109	47	Okinawa
+1491	109	32	Osaka
+1492	109	33	Saga
+1493	109	34	Saitama
+1494	109	35	Shiga
+1495	109	36	Shimane
+1496	109	37	Shizuoka
+1497	109	38	Tochigi
+1498	109	39	Tokushima
+1499	109	40	Tokyo
+1500	109	41	Tottori
+1501	109	42	Toyama
+1502	109	43	Wakayama
+1503	109	44	Yamagata
+1504	109	45	Yamaguchi
+1505	109	46	Yamanashi
+1506	110	3237072	St Clement
+1507	110	3237864	St Helier
+1508	110	3237497	St John
+1509	110	3237716	St Martîn
+1510	110	3237530	Trinity
+1511	111	20	Ajloun
+1512	111	16	Amman
+1513	111	21	Aqaba
+1514	111	02	Balqa
+1515	111	18	Irbid
+1516	111	22	Jerash
+1517	111	09	Karak
+1518	111	23	Madaba
+1519	111	15	Mafraq
+1520	111	19	Ma’an
+1521	111	12	Tafielah
+1522	111	17	Zarqa
+1523	112	12510143	Abai Region
+1524	112	04	Aktobe
+1525	112	02	Almaty
+1526	112	01	Almaty Region
+1527	112	03	Aqmola
+1528	112	05	Astana
+1529	112	06	Atyrau Oblisi
+1530	112	08	Baikonur
+1531	112	15	East Kazakhstan
+1532	112	12	Karaganda
+1533	112	13	Kostanay
+1534	112	14	Kyzylorda
+1535	112	09	Mangystau
+1536	112	16	North Kazakhstan
+1537	112	11	Pavlodar Region
+1538	112	1537272	Shymkent
+1539	112	10	Turkistan
+1540	112	12510145	Ulytau Region
+1541	112	07	West Kazakhstan
+1542	112	17	Zhambyl
+1543	112	12510144	Zhetysu Region
+1544	113	10	Baringo
+1545	113	11	Bomet County
+1546	113	12	Bungoma County
+1547	113	13	Busia County
+1548	113	14	Elegeyo-Marakwet
+1549	113	15	Embu County
+1550	113	16	Garissa County
+1551	113	17	Homa Bay County
+1552	113	18	Isiolo County
+1553	113	19	Kajiado County
+1554	113	20	Kakamega County
+1555	113	21	Kericho County
+1556	113	22	Kiambu County
+1557	113	23	Kilifi County
+1558	113	24	Kirinyaga County
+1559	113	25	Kisii County
+1560	113	26	Kisumu County
+1561	113	27	Kitui County
+1562	113	28	Kwale County
+1563	113	29	Laikipia
+1564	113	30	Lamu
+1565	113	31	Machakos County
+1566	113	32	Makueni County
+1567	113	33	Mandera County
+1568	113	34	Marsabit County
+1569	113	35	Meru County
+1570	113	36	Migori County
+1571	113	37	Mombasa County
+1572	113	38	Murang'A
+1573	113	05	Nairobi County
+1574	113	39	Nakuru County
+1575	113	40	Nandi
+1576	113	41	Narok County
+1577	113	42	Nyamira county
+1578	113	43	Nyandarua County
+1579	113	44	Nyeri County
+1580	113	45	Samburu County
+1581	113	46	Siaya County
+1582	113	47	Taita Taveta
+1583	113	48	Tana River County
+1584	113	49	Tharaka - Nithi
+1585	113	50	Trans Nzoia
+1586	113	51	Turkana County
+1587	113	52	Uasin Gishu County
+1588	113	53	Vihiga County
+1589	113	54	Wajir County
+1590	113	55	West Pokot County
+1591	114	01	Gilbert Islands
+1592	114	02	Line Islands
+1593	115	10096138	Ferizaj
+1594	115	10096859	Gjakova
+1595	115	10097357	Gjilan
+1596	115	10097358	Mitrovica
+1597	115	10097359	Pec
+1598	115	10097360	Pristina
+1599	115	10097361	Prizren
+1600	116	02	Al Asimah
+1601	116	04	Al Aḩmadī
+1602	116	07	Al Farwaniyah
+1603	116	05	Al Jahra Governorate
+1604	116	08	Hawalli
+1605	116	09	Mubārak al Kabīr
+1606	117	09	Batken
+1607	117	01	Bishkek
+1608	117	02	Chuy Region
+1609	117	07	Issyk-Kul
+1610	117	03	Jalal-Abad Region
+1611	117	04	Naryn Region
+1612	117	08	Osh Region
+1613	117	06	Talas Region
+1614	118	01	Attapu
+1615	118	22	Bokeo
+1616	118	23	Bolikhamsai
+1617	118	02	Champasak Province
+1618	118	03	Houaphan
+1619	118	15	Khammouane Province
+1620	118	16	Loungnamtha
+1621	118	17	Luang Prabang Province
+1622	118	07	Oudômxai
+1623	118	18	Phôngsali
+1624	118	19	Salavan Province
+1625	118	20	Savannakhet Province
+1626	118	27	Vientiane
+1627	118	24	Vientiane Prefecture
+1628	118	28	Xaisomboun
+1629	118	13	Xiagnabouli
+1630	118	14	Xiangkhoang
+1631	118	26	Xékong
+1632	119	01	Aizkraukle Municipality
+1633	119	02	Alūksne Municipality
+1634	119	AN	Augšdaugava Municipality
+1635	119	03	Balvi Municipality
+1636	119	04	Bauska Municipality
+1637	119	05	Cēsis Municipality
+1638	119	06	Daugavpils
+1639	119	08	Dobele Municipality
+1640	119	09	Gulbene Municipality
+1641	119	11	Jelgava
+1642	119	12	Jelgava Municipality
+1643	119	10	Jēkabpils Municipality
+1644	119	13	Jūrmala
+1645	119	14	Krāslava Municipality
+1646	119	15	Kuldīga Municipality
+1647	119	16	Liepaja
+1648	119	18	Limbaži Municipality
+1649	119	19	Ludza Municipality
+1650	119	90	Līvāni
+1651	119	20	Madonas novads
+1652	119	95	Mārupe
+1653	119	21	Ogre
+1654	119	A2	Olaine
+1655	119	22	Preiļu novads
+1656	119	25	Riga
+1657	119	B5	Ropaži Municipality
+1658	119	23	Rēzekne
+1659	119	24	Rēzekne Municipality
+1660	119	C3	Salaspils Municipality
+1661	119	27	Saldus Rajons
+1662	119	C5	Saulkrasti Municipality
+1663	119	C7	Sigulda Municipality
+1664	119	D1	Smiltene Municipality
+1665	119	DN	South Kurzeme Municipality
+1666	119	28	Talsu novads
+1667	119	29	Tukums Municipality
+1668	119	30	Valka
+1669	119	31	Valmiera
+1670	119	E1	Varakļāni Municipality
+1671	119	32	Ventspils
+1672	119	33	Ventspils Municipality
+1673	119	34	Ādaži
+1674	119	80	Ķekava
+1675	120	10	Akkar
+1676	120	11	Baalbek-Hermel Governorate
+1677	120	04	Beirut
+1678	120	08	Bekaa
+1679	120	05	Mount Lebanon
+1680	120	07	Nabatieh
+1681	120	09	North Lebanon
+1682	120	06	South Governorate
+1683	121	10	Berea
+1684	121	11	Butha-Buthe
+1685	121	12	Leribe
+1686	121	13	Mafeteng District
+1687	121	14	Maseru District
+1688	121	15	Mohale's Hoek District
+1689	121	16	Mokhotlong District
+1690	121	17	Qacha's Nek District
+1691	121	18	Quthing
+1692	121	19	Thaba-Tseka
+1693	122	15	Bomi County
+1694	122	01	Bong County
+1695	122	21	Gbarpolu County
+1696	122	11	Grand Bassa County
+1697	122	12	Grand Cape Mount County
+1698	122	19	Grand Gedeh County
+1699	122	16	Grand Kru County
+1700	122	20	Lofa County
+1701	122	17	Margibi County
+1702	122	13	Maryland County
+1703	122	14	Montserrado County
+1704	122	09	Nimba
+1705	122	18	River Cess County
+1706	122	22	River Gee County
+1707	122	10	Sinoe County
+1708	123	79	Al Butnan
+1709	123	63	Al Jabal al Akhdar
+1710	123	81	Al Jafarah
+1711	123	64	Al Jufrah
+1712	123	65	Al Kufrah
+1713	123	66	Al Marj
+1714	123	82	Al Marqab
+1715	123	83	Al Wahat
+1716	123	67	An Nuqat al Khams
+1717	123	68	Az Zawiyah
+1718	123	69	Banghazi
+1719	123	70	Darnah
+1720	123	71	Ghat
+1721	123	80	Jabal al Gharbi
+1722	123	72	Misratah
+1723	123	73	Murzuq District
+1724	123	74	Nalut
+1725	123	75	Sabha District
+1726	123	76	Surt
+1727	123	77	Tripoli
+1728	123	84	Wadi al Hayat
+1729	123	78	Wadi ash Shati'
+1730	124	01	Balzers
+1731	124	02	Eschen
+1732	124	03	Gamprin
+1733	124	04	Mauren
+1734	124	05	Planken
+1735	124	06	Ruggell
+1736	124	07	Schaan
+1737	124	08	Schellenberg
+1738	124	09	Triesen
+1739	124	10	Triesenberg
+1740	124	11	Vaduz
+1741	125	56	Alytus
+1742	125	57	Kaunas
+1743	125	58	Klaipėda County
+1744	125	59	Marijampolė County
+1745	125	60	Panevėžys
+1746	125	61	Siauliai
+1747	125	62	Tauragė County
+1748	125	63	Telsiai
+1749	125	64	Utena
+1750	125	65	Vilnius
+1751	126	CA	Capellen
+1752	126	CL	Clervaux
+1753	126	DI	Diekirch
+1754	126	EC	Echternach
+1755	126	ES	Esch-sur-Alzette
+1756	126	GR	Grevenmacher
+1757	126	LU	Luxembourg
+1758	126	ME	Mersch
+1759	126	RD	Redange
+1760	126	RM	Remich
+1761	126	VD	Vianden
+1762	126	WI	Wiltz
+1763	127	11875159	Our Lady of Carmo
+1764	127	11875161	Saint Francis Xavier
+1765	128	33	Alaotra Mangoro
+1766	128	22	Amoron'i Mania
+1767	128	11	Analamanga
+1768	128	32	Analanjirofo
+1769	128	52	Androy
+1770	128	53	Anosy
+1771	128	51	Atsimo-Andrefana
+1772	128	25	Atsimo-Atsinanana
+1773	128	31	Atsinanana
+1774	128	43	Betsiboka
+1775	128	41	Boeny
+1776	128	14	Bongolava
+1777	128	71	Diana
+1778	128	26	Fitovinany Region
+1779	128	24	Ihorombe
+1780	128	13	Itasy
+1781	128	44	Melaky
+1782	128	54	Menabe
+1783	128	72	Sava
+1784	128	42	Sofia
+1785	128	21	Upper Matsiatra
+1786	128	12	Vakinankaratra
+1787	128	27	Vatovavy Region
+1788	129	C	Central Region
+1789	129	N	Northern Region
+1790	129	S	Southern Region
+1791	130	01	Johor
+1792	130	02	Kedah
+1793	130	03	Kelantan
+1794	130	14	Kuala Lumpur
+1795	130	15	Labuan
+1796	130	04	Melaka
+1797	130	05	Negeri Sembilan
+1798	130	06	Pahang
+1799	130	09	Penang
+1800	130	07	Perak
+1801	130	08	Perlis
+1802	130	17	Putrajaya
+1803	130	16	Sabah
+1804	130	11	Sarawak
+1805	130	12	Selangor
+1806	130	13	Terengganu
+1807	131	31	Baa Atholhu
+1808	131	32	Dhaalu Atholhu
+1809	131	39	Faadhippolhu Atoll
+1810	131	33	Faafu Atholhu
+1811	131	34	Gaafu Alif Atoll
+1812	131	35	Gaafu Dhaalu Atoll
+1813	131	42	Gnyaviyani Atoll
+1814	131	36	Haa Alifu Atholhu
+1815	131	37	Haa Dhaalu Atholhu
+1816	131	38	Kaafu Atoll
+1817	131	05	Laamu
+1818	131	41	Meemu Atholhu
+1819	131	43	Noonu Atoll
+1820	131	44	Raa Atoll
+1821	131	01	Seenu
+1822	131	45	Shaviyani Atholhu
+1823	131	10346475	Southern Ari Atoll
+1824	131	46	Thaa Atholhu
+1825	131	47	Vaavu Atholhu
+1826	132	01	Bamako
+1827	132	09	Gao
+1828	132	03	Kayes
+1829	132	10	Kidal
+1830	132	07	Koulikoro
+1831	132	04	Mopti
+1832	132	12070577	Ménaka
+1833	132	06	Sikasso
+1834	132	05	Ségou
+1835	132	12070575	Taoudénit
+1836	132	08	Tombouctou
+1837	133	01	Attard
+1838	133	02	Balzan
+1839	133	04	Birkirkara
+1840	133	05	Birżebbuġa
+1841	133	06	Bormla
+1842	133	07	Dingli
+1843	133	09	Floriana
+1844	133	11	Ghajnsielem
+1845	133	03	Il-Birgu
+1846	133	08	Il-Fgura
+1847	133	10	Il-Fontana
+1848	133	16	Il-Gudja
+1849	133	17	Il-Gżira
+1850	133	26	Il-Kalkara
+1851	133	31	Il-Marsa
+1852	133	34	Il-Mellieħa
+1853	133	35	Il-Mosta
+1854	133	36	Il-Munxar
+1855	133	42	Il-Qala
+1856	133	44	Il-Qrendi
+1857	133	18	Il-Ħamrun
+1858	133	37	In-Nadur
+1859	133	38	In-Naxxar
+1860	133	45	Ir-Rabat
+1861	133	55	Is-Siġġiewi
+1862	133	57	Is-Swieqi
+1863	133	61	Ix-Xagħra
+1864	133	62	Ix-Xewkija
+1865	133	63	Ix-Xgħajra
+1866	133	66	Iż-Żebbuġ
+1867	133	67	Iż-Żejtun
+1868	133	68	Iż-Żurrieq
+1869	133	28	Kirkop
+1870	133	12	L-Għarb
+1871	133	19	L-Iklin
+1872	133	20	L-Imdina
+1873	133	22	L-Imqabba
+1874	133	23	L-Imsida
+1875	133	21	L-Imġarr
+1876	133	29	Lija
+1877	133	30	Luqa
+1878	133	32	Marsaskala
+1879	133	33	Marsaxlokk
+1880	133	24	Mtarfa
+1881	133	39	Paola
+1882	133	40	Pembroke
+1883	133	43	Qormi
+1884	133	47	Safi
+1885	133	48	Saint John
+1886	133	49	Saint Julian
+1887	133	50	Saint Lawrence
+1888	133	52	Saint Paul’s Bay
+1889	133	53	Saint Venera
+1890	133	54	Sannat
+1891	133	25	Senglea
+1892	133	41	Tal-Pietà
+1893	133	58	Tarxien
+1894	133	56	Tas-Sliema
+1895	133	27	Ta’ Kerċem
+1896	133	59	Ta’ Xbiex
+1897	133	60	Valletta
+1898	133	46	Victoria
+1899	133	13	Ħal Għargħur
+1900	133	15	Ħal Għaxaq
+1901	133	64	Ħaż-Żabbar
+1902	133	65	Ħaż-Żebbuġ
+1903	134	010	Ailinglaplap Atoll
+1904	134	030	Ailuk Atoll
+1905	134	040	Arno Atoll
+1906	134	050	Aur Atoll
+1907	134	080	Ebon Atoll
+1908	134	090	Enewetak Atoll
+1909	134	110	Jabat Island
+1910	134	120	Jaluit Atoll
+1911	134	140	Kili Island
+1912	134	150	Kwajalein Atoll
+1913	134	160	Lae Atoll
+1914	134	170	Lib Island
+1915	134	180	Likiep Atoll
+1916	134	190	Majuro Atoll
+1917	134	300	Maloelap Atoll
+1918	134	310	Mejit Island
+1919	134	320	Mili Atoll
+1920	134	330	Namdrik Atoll
+1921	134	340	Namu Atoll
+1922	134	350	Rongelap Atoll
+1923	134	390	Ujae Atoll
+1924	134	410	Utrik Atoll
+1925	134	420	Wotho Atoll
+1926	134	430	Wotje Atoll
+1927	135	MQ	Martinique
+1928	136	07	Adrar
+1929	136	03	Assaba
+1930	136	05	Brakna
+1931	136	08	Dakhlet Nouadhibou
+1932	136	04	Gorgol
+1933	136	10	Guidimaka
+1934	136	01	Hodh Ech Chargi
+1935	136	02	Hodh El Gharbi
+1936	136	12	Inchiri
+1937	136	14	Nouakchott North
+1938	136	15	Nouakchott South
+1939	136	13	Nouakchott West
+1940	136	09	Tagant
+1941	136	11	Tiris Zemmour
+1942	136	06	Trarza
+1943	137	21	Agalega Islands
+1944	137	12	Black River
+1945	137	22	Cargados Carajos
+1946	137	13	Flacq
+1947	137	14	Grand Port
+1948	137	15	Moka
+1949	137	16	Pamplemousses
+1950	137	17	Plaines Wilhems
+1951	137	18	Port Louis
+1952	137	19	Rivière du Rempart
+1953	137	23	Rodrigues
+1954	137	20	Savanne
+1955	138	97601	Acoua
+1956	138	97602	Bandraboua
+1957	138	97603	Bandrele
+1958	138	97604	Bouéni
+1959	138	97605	Chiconi
+1960	138	97606	Chirongui
+1961	138	97607	Dembeni
+1962	138	97608	Dzaoudzi
+1963	138	97609	Kani-Kéli
+1964	138	97610	Koungou
+1965	138	97613	M'Tsangamouji
+1966	138	97611	Mamoudzou
+1967	138	97612	Mtsamboro
+1968	138	97614	Ouangani
+1969	138	97615	Pamandzi
+1970	138	97616	Sada
+1971	138	97617	Tsingoni
+1972	139	01	Aguascalientes
+1973	139	02	Baja California
+1974	139	03	Baja California Sur
+1975	139	04	Campeche
+1976	139	05	Chiapas
+1977	139	06	Chihuahua
+1978	139	07	Coahuila
+1979	139	08	Colima
+1980	139	10	Durango
+1981	139	11	Guanajuato
+1982	139	12	Guerrero
+1983	139	13	Hidalgo
+1984	139	14	Jalisco
+1985	139	09	Mexico City
+1986	139	16	Michoacán
+1987	139	17	Morelos
+1988	139	15	México
+1989	139	18	Nayarit
+1990	139	19	Nuevo León
+1991	139	20	Oaxaca
+1992	139	21	Puebla
+1993	139	22	Querétaro
+1994	139	23	Quintana Roo
+1995	139	24	San Luis Potosí
+1996	139	25	Sinaloa
+1997	139	26	Sonora
+1998	139	27	Tabasco
+1999	139	28	Tamaulipas
+2000	139	29	Tlaxcala
+2001	139	30	Veracruz
+2002	139	31	Yucatán
+2003	139	32	Zacatecas
+2004	140	03	Chuuk
+2005	140	01	Kosrae
+2006	140	02	Pohnpei State
+2007	140	04	Yap State
+2008	141	59	Anenii Noi
+2009	141	61	Basarabeasca
+2010	141	62	Bender Municipality
+2011	141	63	Briceni
+2012	141	60	Bălţi
+2013	141	64	Cahul
+2014	141	65	Cantemir
+2015	141	57	Chișinău Municipality
+2016	141	68	Cimişlia
+2017	141	69	Criuleni
+2018	141	66	Călăraşi
+2019	141	67	Căuşeni
+2020	141	70	Donduşeni
+2021	141	71	Drochia
+2022	141	72	Dubăsari District
+2023	141	75	Floreşti
+2024	141	74	Fălești
+2025	141	51	Gagauzia
+2026	141	76	Glodeni
+2027	141	77	Hînceşti
+2028	141	78	Ialoveni
+2029	141	79	Leova
+2030	141	80	Nisporeni
+2031	141	82	Orhei
+2032	141	73	Raionul Edineţ
+2033	141	81	Raionul Ocniţa
+2034	141	83	Rezina
+2035	141	84	Rîşcani
+2036	141	87	Soroca District
+2037	141	88	Stefan-Voda
+2038	141	89	Strășeni
+2039	141	85	Sîngerei
+2040	141	90	Taraclia
+2041	141	91	Teleneşti
+2042	141	58	Transnistria
+2043	141	92	Ungheni
+2044	141	86	Şoldăneşti
+2045	142	00	Municipality of Monaco
+2046	143	01	Arkhangai Province
+2047	143	03	Bayan-Ölgii Province
+2048	143	02	Bayankhongor
+2049	143	21	Bulgan
+2050	143	18	Central Aimak
+2051	143	23	Darhan Uul
+2052	143	09	Dzabkhan
+2053	143	06	East Aimak
+2054	143	07	East Gobi Aymag
+2055	143	10	Govi-Altai Province
+2056	143	24	Govĭ-Sumber
+2057	143	11	Hentiy
+2058	143	12	Hovd
+2059	143	13	Khövsgöl Province
+2060	143	08	Middle Govĭ
+2061	143	25	Orhon
+2062	143	16	Selenge Province
+2063	143	17	Sühbaatar
+2064	143	20	Ulaanbaatar
+2065	143	19	Uvs Province
+2066	143	14	Ömnögovĭ
+2067	143	15	Övörhangay
+2068	144	01	Andrijevica
+2069	144	02	Bar
+2070	144	03	Berane
+2071	144	04	Bijelo Polje
+2072	144	05	Budva
+2073	144	06	Cetinje
+2074	144	07	Danilovgrad
+2075	144	22	Gusinje Municipality
+2076	144	08	Herceg Novi
+2077	144	10	Kotor
+2078	144	11	Mojkovac
+2079	144	09	Opština Kolašin
+2080	144	12	Opština Nikšić
+2081	144	13	Opština Plav
+2082	144	15	Opština Plužine
+2083	144	18	Opština Šavnik
+2084	144	21	Opština Žabljak
+2085	144	23	Petnjica Municipality
+2086	144	14	Pljevlja
+2087	144	16	Podgorica
+2088	144	17	Rožaje Municipality
+2089	144	19	Tivat
+2090	144	24	Tuzi Municipality
+2091	144	20	Ulcinj
+2092	144	25	Zeta
+2093	145	01	Saint Anthony
+2094	145	03	Saint Peter
+2095	146	05	Beni Mellal-Khenifra
+2096	146	06	Casablanca-Settat
+2097	146	12	Dakhla-Oued Ed-Dahab
+2098	146	08	Drâa-Tafilalet
+2099	146	03	Fes-Meknes
+2100	146	10	Guelmim-Oued Noun
+2101	146	11	Laayoune-Sakia El Hamra
+2102	146	07	Marrakesh-Safi
+2103	146	02	Oriental
+2104	146	04	Rabat-Salé-Kénitra
+2105	146	09	Souss-Massa
+2106	146	01	Tanger-Tetouan-Al Hoceima
+2107	147	01	Cabo Delgado Province
+2108	147	02	Gaza Province
+2109	147	03	Inhambane Province
+2110	147	10	Manica
+2111	147	11	Maputo City
+2112	147	04	Maputo Province
+2113	147	06	Nampula
+2114	147	07	Niassa Province
+2115	147	05	Sofala
+2116	147	08	Tete
+2117	147	09	Zambezia Province
+2118	148	03	Ayeyarwady
+2119	148	16	Bago Region
+2120	148	02	Chin State
+2121	148	04	Kachin State
+2122	148	06	Kayah State
+2123	148	05	Kayin State
+2124	148	15	Magway
+2125	148	08	Mandalay Region
+2126	148	13	Mon
+2127	148	18	Nay Pyi Taw
+2128	148	01	Rakhine
+2129	148	10	Sagaing Region
+2130	148	11	Shan State
+2131	148	12	Tanintharyi Region
+2132	148	17	Yangon
+2133	149	29	Erongo Region
+2134	149	30	Hardap Region
+2135	149	31	Karas Region
+2136	149	40	Kavango East
+2137	149	41	Kavango West
+2138	149	21	Khomas Region
+2139	149	32	Kunene Region
+2140	149	33	Ohangwena Region
+2141	149	35	Omaheke Region
+2142	149	36	Omusati Region
+2143	149	37	Oshana Region
+2144	149	38	Oshikoto Region
+2145	149	39	Otjozondjupa Region
+2146	149	28	Zambezi Region
+2147	150	01	Aiwo District
+2148	150	02	Anabar District
+2149	150	04	Anibare District
+2150	150	05	Baiti District
+2151	150	08	Denigomodu District
+2152	150	10	Ijuw District
+2153	150	11	Meneng District
+2154	150	13	Uaboe District
+2155	150	14	Yaren District
+2156	151	3	Bagmati Province
+2157	151	4	Gandaki Pradesh
+2158	151	6	Karnali Pradesh
+2159	151	1	Koshi
+2160	151	5	Lumbini Province
+2161	151	2	Madhesh
+2162	151	7	Sudurpashchim Pradesh
+2163	152	03	Loyalty Islands
+2164	152	01	North Province
+2165	152	02	South Province
+2166	153	E7	Auckland
+2167	153	E8	Bay of Plenty
+2168	153	E9	Canterbury
+2169	153	10	Chatham Islands
+2170	153	F1	Gisborne
+2171	153	F2	Hawke's Bay Region
+2172	153	F3	Manawatu-Wanganui
+2173	153	F4	Marlborough
+2174	153	F5	Nelson Region
+2175	153	F6	Northland
+2176	153	F7	Otago
+2177	153	F8	Southland
+2178	153	F9	Taranaki Region
+2179	153	TAS	Tasman District
+2180	153	G1	Waikato Region
+2181	153	G2	Wellington Region
+2182	153	G3	West Coast
+2183	154	01	Boaco Department
+2184	154	02	Carazo Department
+2185	154	03	Chinandega Department
+2186	154	04	Chontales Department
+2187	154	05	Estelí Department
+2188	154	06	Granada Department
+2189	154	07	Jinotega Department
+2190	154	08	León Department
+2191	154	09	Madriz Department
+2192	154	10	Managua Department
+2193	154	11	Masaya Department
+2194	154	12	Matagalpa Department
+2195	154	17	North Caribbean Coast
+2196	154	13	Nueva Segovia Department
+2197	154	15	Rivas Department
+2198	154	14	Río San Juan Department
+2199	154	18	South Caribbean Coast
+2200	155	01	Agadez
+2201	155	02	Diffa
+2202	155	03	Dosso Region
+2203	155	04	Maradi Region
+2204	155	08	Niamey
+2205	155	06	Tahoua Region
+2206	155	09	Tillabéri Region
+2207	155	07	Zinder Region
+2208	156	45	Abia State
+2209	156	35	Adamawa
+2210	156	21	Akwa Ibom State
+2211	156	25	Anambra
+2212	156	46	Bauchi
+2213	156	52	Bayelsa State
+2214	156	26	Benue State
+2215	156	27	Borno State
+2216	156	22	Cross River State
+2217	156	36	Delta
+2218	156	53	Ebonyi State
+2219	156	37	Edo State
+2220	156	54	Ekiti State
+2221	156	47	Enugu State
+2222	156	11	FCT
+2223	156	55	Gombe State
+2224	156	28	Imo State
+2225	156	39	Jigawa State
+2226	156	23	Kaduna State
+2227	156	29	Kano State
+2228	156	24	Katsina State
+2229	156	40	Kebbi
+2230	156	41	Kogi State
+2231	156	30	Kwara State
+2232	156	05	Lagos
+2233	156	56	Nasarawa State
+2234	156	31	Niger State
+2235	156	16	Ogun State
+2236	156	48	Ondo State
+2237	156	42	Osun State
+2238	156	32	Oyo State
+2239	156	49	Plateau State
+2240	156	50	Rivers State
+2241	156	51	Sokoto
+2242	156	43	Taraba State
+2243	156	44	Yobe State
+2244	156	57	Zamfara State
+2245	159	01	Chagang
+2246	159	19	Kaesong
+2247	159	09	Kangwŏn-do
+2248	159	14	Nampo
+2249	159	17	North Hamgyong
+2250	159	07	North Hwanghae
+2251	159	11	P'yŏngan-bukto
+2252	159	12	Pyongyang
+2253	159	18	Rason
+2254	159	03	South Hamgyong
+2255	159	06	South Hwanghae
+2256	159	15	South Pyongan
+2257	159	13	Yanggang-do
+2258	160	01	Arachinovo
+2259	160	04	Berovo
+2260	160	06	Bitola
+2261	160	08	Bogdanci
+2262	160	C7	Bogovinje
+2263	160	11	Bosilovo
+2264	160	12	Brvenica
+2265	160	18	Centar Zhupa
+2266	160	C9	Chashka
+2267	160	20	Chucher Sandevo
+2268	160	D2	Debar
+2269	160	F5	Debarca
+2270	160	22	Delchevo
+2271	160	D3	Demir Hisar
+2272	160	25	Demir Kapija
+2273	160	E5	Dojran
+2274	160	28	Dolneni
+2275	160	33	Gevgelija
+2276	160	D4	Gostivar
+2277	160	F6	Grad Skopje
+2278	160	35	Gradsko
+2279	160	36	Ilinden
+2280	160	D5	Jegunovce
+2281	160	40	Karbinci
+2282	160	D6	Kavadarci
+2283	160	43	Kichevo
+2284	160	46	Kochani
+2285	160	47	Konche
+2286	160	51	Kratovo
+2287	160	52	Kriva Palanka
+2288	160	53	Krivogashtani
+2289	160	54	Krushevo
+2290	160	D7	Kumanovo
+2291	160	59	Lipkovo
+2292	160	60	Lozovo
+2293	160	62	Makedonska Kamenica
+2294	160	D8	Makedonski Brod
+2295	160	E4	Mavrovo and Rostuša
+2296	160	D9	Mogila
+2297	160	69	Negotino
+2298	160	E1	Novaci
+2299	160	72	Novo Selo
+2300	160	E2	Ohrid
+2301	160	78	Pehchevo
+2302	160	79	Petrovec
+2303	160	80	Plasnica
+2304	160	E3	Prilep
+2305	160	83	Probishtip
+2306	160	84	Radovish
+2307	160	85	Rankovce
+2308	160	86	Resen
+2309	160	87	Rosoman
+2310	160	98	Shtip
+2311	160	92	Sopište
+2312	160	97	Staro Nagorichane
+2313	160	E6	Struga
+2314	160	E7	Strumica
+2315	160	A2	Studenichani
+2316	160	A4	Sveti Nikole
+2317	160	A5	Tearce
+2318	160	E8	Tetovo
+2319	160	E9	Valandovo
+2320	160	A9	Vasilevo
+2321	160	F1	Veles
+2322	160	B3	Vevchani
+2323	160	B4	Vinica
+2324	160	B7	Vrapchishte
+2325	160	C2	Zelenikovo
+2326	160	C3	Zhelino
+2327	160	C6	Zrnovci
+2328	160	19	Češinovo-Obleševo
+2329	161	110	Saipan
+2330	161	120	Tinian
+2331	162	42	Agder
+2332	162	01	Akershus
+2333	162	04	Buskerud
+2334	162	05	Finnmark
+2335	162	34	Innlandet
+2336	162	08	Møre og Romsdal
+2337	162	09	Nordland
+2338	162	12	Oslo
+2339	162	14	Rogaland
+2340	162	17	Telemark
+2341	162	18	Troms
+2342	162	21	Trøndelag
+2343	162	20	Vestfold
+2344	162	46	Vestland
+2345	162	13	Østfold
+2346	163	01	Ad Dakhiliyah
+2347	163	09	Ad Dhahirah
+2348	163	11	Al Batinah North
+2349	163	02	Al Batinah South
+2350	163	10	Al Buraimi
+2351	163	03	Al Wusta Governorate
+2352	163	08	Dhofar
+2353	163	07	Musandam Governorate
+2354	163	06	Muscat
+2355	163	12	Northeastern Governorate
+2356	163	04	Southeastern Governorate
+2357	164	06	Azad Kashmir
+2358	164	02	Balochistan
+2359	164	07	Gilgit-Baltistan
+2360	164	08	Islamabad
+2361	164	03	Khyber Pakhtunkhwa
+2362	164	04	Punjab
+2363	164	05	Sindh
+2364	165	01	Aimeliik
+2365	165	02	Airai
+2366	165	03	Angaur
+2367	165	04	Hatohobei
+2368	165	05	Kayangel
+2369	165	06	Koror
+2370	165	07	Melekeok
+2371	165	08	Ngaraard
+2372	165	09	Ngarchelong
+2373	165	10	Ngardmau
+2374	165	11	Ngatpang
+2375	165	12	Ngchesar
+2376	165	13	Ngeremlengui
+2377	165	14	Ngiwal
+2378	165	15	Peleliu
+2379	165	16	Sonsorol
+2380	166	GZ	Gaza Strip
+2381	166	WE	West Bank
+2382	167	01	Bocas del Toro Province
+2383	167	02	Chiriquí Province
+2384	167	03	Coclé
+2385	167	04	Colón
+2386	167	05	Darién
+2387	167	11	Embera
+2388	167	09	Guna Yala
+2389	167	06	Herrera Province
+2390	167	07	Los Santos Province
+2391	167	12	Ngöbe-Buglé Comarca
+2392	167	08	Panamá
+2393	167	13	Panamá Oeste Province
+2394	167	10	Veraguas Province
+2395	168	07	Bougainville
+2396	168	01	Central Province
+2397	168	08	Chimbu Province
+2398	168	10	East New Britain Province
+2399	168	11	East Sepik Province
+2400	168	09	Eastern Highlands Province
+2401	168	19	Enga Province
+2402	168	02	Gulf Province
+2403	168	21	Hela Province
+2404	168	22	Jiwaka Province
+2405	168	12	Madang Province
+2406	168	13	Manus Province
+2407	168	03	Milne Bay Province
+2408	168	14	Morobe Province
+2409	168	20	National Capital
+2410	168	15	New Ireland
+2411	168	04	Oro Province
+2412	168	18	Sandaun Province
+2413	168	05	Southern Highlands Province
+2414	168	17	West New Britain Province
+2415	168	16	Western Highlands Province
+2416	168	06	Western Province
+2417	169	23	Alto Paraguay
+2418	169	01	Alto Paraná Department
+2419	169	02	Amambay Department
+2420	169	22	Asuncion
+2421	169	24	Boquerón Department
+2422	169	04	Caaguazú Department
+2423	169	05	Caazapá
+2424	169	19	Canindeyú
+2425	169	06	Central Department
+2426	169	07	Concepción
+2427	169	08	Cordillera Department
+2428	169	10	Guairá
+2429	169	11	Itapúa
+2430	169	12	Misiones Department
+2431	169	15	Paraguarí
+2432	169	16	Presidente Hayes
+2433	169	17	San Pedro Department
+2434	169	13	Ñeembucú Department
+2435	170	01	Amazonas
+2436	170	02	Ancash
+2437	170	03	Apurímac Department
+2438	170	04	Arequipa
+2439	170	05	Ayacucho
+2440	170	06	Cajamarca Department
+2441	170	07	Callao
+2442	170	08	Cuzco Department
+2443	170	09	Huancavelica
+2444	170	10	Huánuco Department
+2445	170	11	Ica
+2446	170	12	Junin
+2447	170	13	La Libertad
+2448	170	14	Lambayeque
+2449	170	LMA	Lima Province
+2450	170	15	Lima region
+2451	170	16	Loreto
+2452	170	17	Madre de Dios
+2453	170	18	Moquegua Department
+2454	170	19	Pasco
+2455	170	20	Piura
+2456	170	21	Puno
+2457	170	22	San Martín Department
+2458	170	23	Tacna
+2459	170	24	Tumbes
+2460	170	25	Ucayali
+2461	171	14	Autonomous Region in Muslim Mindanao
+2462	171	05	Bicol Region
+2463	171	02	Cagayan Valley
+2464	171	40	Calabarzon
+2465	171	13	Caraga
+2466	171	03	Central Luzon
+2467	171	07	Central Visayas
+2468	171	15	Cordillera
+2469	171	11	Davao Region
+2470	171	08	Eastern Visayas
+2471	171	01	Ilocos
+2472	171	41	Mimaropa
+2473	171	NCR	National Capital Region
+2474	171	10	Northern Mindanao
+2475	171	12	Soccsksargen
+2476	171	06	Western Visayas
+2477	171	09	Zamboanga Peninsula
+2478	173	86	Greater Poland
+2479	173	73	Kujawsko-Pomorskie
+2480	173	77	Lesser Poland
+2481	173	72	Lower Silesia
+2482	173	75	Lublin
+2483	173	76	Lubusz
+2484	173	78	Mazovia
+2485	173	79	Opole Voivodeship
+2486	173	81	Podlasie
+2487	173	82	Pomerania
+2488	173	83	Silesia
+2489	173	80	Subcarpathia
+2490	173	85	Warmia-Masuria
+2491	173	87	West Pomerania
+2492	173	74	Łódź Voivodeship
+2493	173	84	Świętokrzyskie
+2494	174	02	Aveiro
+2495	174	23	Azores
+2496	174	03	Beja
+2497	174	04	Braga
+2498	174	05	Bragança
+2499	174	06	Castelo Branco
+2500	174	07	Coimbra
+2501	174	09	Faro
+2502	174	11	Guarda
+2503	174	13	Leiria
+2504	174	14	Lisbon
+2505	174	10	Madeira
+2506	174	16	Portalegre
+2507	174	17	Porto
+2508	174	18	Santarém
+2509	174	19	Setúbal
+2510	174	20	Viana do Castelo
+2511	174	21	Vila Real
+2512	174	22	Viseu
+2513	174	08	Évora
+2514	175	001	Adjuntas
+2515	175	003	Aguada
+2516	175	005	Aguadilla
+2517	175	007	Aguas Buenas
+2518	175	009	Aibonito
+2519	175	013	Arecibo
+2520	175	015	Arroyo
+2521	175	011	Añasco
+2522	175	017	Barceloneta
+2523	175	019	Barranquitas
+2524	175	021	Bayamón
+2525	175	023	Cabo Rojo
+2526	175	025	Caguas
+2527	175	027	Camuy
+2528	175	029	Canóvanas
+2529	175	031	Carolina
+2530	175	033	Cataño
+2531	175	035	Cayey
+2532	175	037	Ceiba
+2533	175	039	Ciales
+2534	175	041	Cidra
+2535	175	043	Coamo
+2536	175	045	Comerío
+2537	175	047	Corozal
+2538	175	049	Culebra
+2539	175	051	Dorado
+2540	175	053	Fajardo
+2541	175	054	Florida
+2542	175	057	Guayama
+2543	175	059	Guayanilla
+2544	175	061	Guaynabo
+2545	175	063	Gurabo
+2546	175	055	Guánica
+2547	175	065	Hatillo
+2548	175	067	Hormigueros
+2549	175	069	Humacao
+2550	175	071	Isabela
+2551	175	073	Jayuya
+2552	175	075	Juana Díaz
+2553	175	077	Juncos
+2554	175	079	Lajas
+2555	175	081	Lares
+2556	175	083	Las Marías
+2557	175	085	Las Piedras
+2558	175	087	Loíza
+2559	175	089	Luquillo
+2560	175	091	Manatí
+2561	175	093	Maricao
+2562	175	095	Maunabo
+2563	175	097	Mayagüez
+2564	175	099	Moca
+2565	175	101	Morovis
+2566	175	103	Naguabo
+2567	175	105	Naranjito
+2568	175	107	Orocovis
+2569	175	109	Patillas
+2570	175	111	Peñuelas
+2571	175	113	Ponce
+2572	175	115	Quebradillas
+2573	175	117	Rincón
+2574	175	119	Río Grande
+2575	175	121	Sabana Grande
+2576	175	123	Salinas
+2577	175	125	San Germán
+2578	175	127	San Juan
+2579	175	129	San Lorenzo
+2580	175	131	San Sebastián
+2581	175	133	Santa Isabel
+2582	175	135	Toa Alta
+2583	175	137	Toa Baja
+2584	175	139	Trujillo Alto
+2585	175	141	Utuado
+2586	175	143	Vega Alta
+2587	175	145	Vega Baja
+2588	175	147	Vieques
+2589	175	149	Villalba
+2590	175	151	Yabucoa
+2591	175	153	Yauco
+2592	176	13	Al Daayen
+2593	176	04	Al Khor
+2594	176	10	Al Wakrah
+2595	176	14	Al-Shahaniya
+2596	176	01	Baladiyat ad Dawhah
+2597	176	06	Baladiyat ar Rayyan
+2598	176	08	Madinat ash Shamal
+2599	176	09	Umm Salal
+2600	177	01	Bouenza
+2601	177	12	Brazzaville
+2602	177	13	Cuvette
+2603	177	14	Cuvette-Ouest
+2604	177	04	Kouilou
+2605	177	06	Likouala
+2606	177	05	Lékoumou
+2607	177	07	Niari
+2608	177	08	Plateaux
+2609	177	15	Pointe-Noire
+2610	177	11	Pool
+2611	177	10	Sangha
+2612	178	RE	Reunion
+2613	179	01	Alba County
+2614	179	02	Arad County
+2615	179	03	Arges
+2616	179	04	Bacău County
+2617	179	05	Bihor County
+2618	179	06	Bistrița-Năsăud County
+2619	179	07	Botoșani County
+2620	179	09	Brașov County
+2621	179	08	Brăila County
+2622	179	10	Bucharest
+2623	179	11	Buzău County
+2624	179	12	Caraș-Severin County
+2625	179	13	Cluj County
+2626	179	14	Constanța County
+2627	179	15	Covasna County
+2628	179	41	Călărași County
+2629	179	17	Dolj
+2630	179	16	Dâmbovița County
+2631	179	18	Galați County
+2632	179	42	Giurgiu County
+2633	179	19	Gorj County
+2634	179	20	Harghita County
+2635	179	21	Hunedoara County
+2636	179	22	Ialomița County
+2637	179	23	Iași County
+2638	179	43	Ilfov
+2639	179	25	Maramureş
+2640	179	26	Mehedinți County
+2641	179	27	Mureș County
+2642	179	28	Neamț County
+2643	179	29	Olt
+2644	179	30	Prahova
+2645	179	32	Satu Mare County
+2646	179	33	Sibiu County
+2647	179	34	Suceava
+2648	179	31	Sălaj County
+2649	179	35	Teleorman County
+2650	179	36	Timiș County
+2651	179	37	Tulcea County
+2652	179	38	Vaslui County
+2653	179	40	Vrancea
+2654	179	39	Vâlcea County
+2655	180	01	Adygeya Republic
+2656	180	03	Altai
+2657	180	04	Altai Krai
+2658	180	05	Amur Oblast
+2659	180	06	Arkhangelskaya
+2660	180	07	Astrakhan Oblast
+2661	180	08	Bashkortostan Republic
+2662	180	09	Belgorod Oblast
+2663	180	10	Bryansk Oblast
+2664	180	11	Buryatiya Republic
+2665	180	12	Chechnya
+2666	180	13	Chelyabinsk
+2667	180	15	Chukotka
+2668	180	16	Chuvash Republic
+2669	180	17	Dagestan
+2670	180	19	Ingushetiya Republic
+2671	180	20	Irkutsk Oblast
+2672	180	21	Ivanovo Oblast
+2673	180	89	Jewish Autonomous Oblast
+2674	180	22	Kabardino-Balkariya Republic
+2675	180	23	Kaliningrad Oblast
+2676	180	24	Kalmykiya Republic
+2677	180	25	Kaluga Oblast
+2678	180	92	Kamchatka
+2679	180	27	Karachayevo-Cherkesiya Republic
+2680	180	28	Karelia
+2681	180	30	Khabarovsk
+2682	180	31	Khakasiya Republic
+2683	180	32	Khanty-Mansia
+2684	180	33	Kirov Oblast
+2685	180	34	Komi
+2686	180	37	Kostroma Oblast
+2687	180	38	Krasnodar Krai
+2688	180	91	Krasnoyarsk Krai
+2689	180	40	Kurgan Oblast
+2690	180	41	Kursk Oblast
+2691	180	29	Kuzbass
+2692	180	42	Leningradskaya Oblast'
+2693	180	43	Lipetsk Oblast
+2694	180	44	Magadan Oblast
+2695	180	45	Mariy-El Republic
+2696	180	46	Mordoviya Republic
+2697	180	48	Moscow
+2698	180	47	Moscow Oblast
+2699	180	49	Murmansk
+2700	180	50	Nenets
+2701	180	51	Nizhny Novgorod Oblast
+2702	180	68	North Ossetia–Alania
+2703	180	52	Novgorod Oblast
+2704	180	53	Novosibirsk Oblast
+2705	180	54	Omsk Oblast
+2706	180	55	Orenburg Oblast
+2707	180	56	Oryol oblast
+2708	180	57	Penza Oblast
+2709	180	90	Perm Krai
+2710	180	59	Primorye
+2711	180	60	Pskov Oblast
+2712	180	79	Republic of Tyva
+2713	180	61	Rostov
+2714	180	62	Ryazan Oblast
+2715	180	63	Sakha
+2716	180	64	Sakhalin Oblast
+2717	180	65	Samara Oblast
+2718	180	67	Saratov Oblast
+2719	180	69	Smolensk Oblast
+2720	180	66	St. Petersburg
+2721	180	70	Stavropol Kray
+2722	180	71	Sverdlovsk Oblast
+2723	180	72	Tambov Oblast
+2724	180	73	Tatarstan Republic
+2725	180	75	Tomsk Oblast
+2726	180	76	Tula Oblast
+2727	180	77	Tver Oblast
+2728	180	78	Tyumen Oblast
+2729	180	80	Udmurtiya Republic
+2730	180	81	Ulyanovsk
+2731	180	83	Vladimir Oblast
+2732	180	84	Volgograd Oblast
+2733	180	85	Vologda Oblast
+2734	180	86	Voronezh Oblast
+2735	180	87	Yamalo-Nenets
+2736	180	88	Yaroslavl Oblast
+2737	180	93	Zabaykalskiy (Transbaikal) Kray
+2738	181	11	Eastern Province
+2739	181	12	Kigali
+2740	181	13	Northern Province
+2741	181	15	Southern Province
+2742	181	14	Western Province
+2743	183	01	Ascension
+2744	183	02	Saint Helena
+2745	183	03	Tristan da Cunha
+2746	184	01	Christ Church Nichola Town
+2747	184	13	Middle Island
+2748	184	02	Saint Anne Sandy Point
+2749	184	03	Saint George Basseterre
+2750	184	04	Saint George Gingerland
+2751	184	05	Saint James Windwa
+2752	184	06	Saint John Capesterre
+2753	184	07	Saint John Figtree
+2754	184	08	Saint Mary Cayon
+2755	184	09	Saint Paul Capesterre
+2756	184	10	Saint Paul Charlestown
+2757	184	11	Saint Peter Basseterre
+2758	184	12	Saint Thomas Lowland
+2759	184	15	Trinity Palmetto Point
+2760	185	01	Anse-la-Raye
+2761	185	03	Castries
+2762	185	04	Choiseul
+2763	185	05	Dennery
+2764	185	06	Gros-Islet
+2765	185	07	Laborie
+2766	185	08	Micoud
+2767	185	09	Soufrière
+2768	185	10	Vieux-Fort
+2769	187	97501	Miquelon-Langlade
+2770	187	97502	Saint-Pierre
+2771	188	01	Charlotte Parish
+2772	188	06	Grenadines Parish
+2773	188	02	Saint Andrew Parish
+2774	188	03	Saint David Parish
+2775	188	04	Saint George Parish
+2776	188	05	Saint Patrick Parish
+2777	189	01	A'ana
+2778	189	02	Aiga-i-le-Tai
+2779	189	03	Atua
+2780	189	04	Fa'asaleleaga
+2781	189	07	Gaga'ifomauga
+2782	189	08	Palauli
+2783	189	09	Satupa'itea
+2784	189	10	Tuamasaga
+2785	189	06	Va'a-o-Fonoti
+2786	189	11	Vaisigano
+2787	190	01	Acquaviva
+2788	190	06	Borgo Maggiore
+2789	190	02	Chiesanuova
+2790	190	03	Domagnano
+2791	190	04	Faetano
+2792	190	05	Fiorentino
+2793	190	08	Montegiardino
+2794	190	07	San Marino
+2795	190	09	Serravalle
+2796	191	01	Príncipe
+2797	191	02	São Tomé Island
+2798	192	11	'Asir Region
+2799	192	02	Al Bahah Region
+2800	192	20	Al Jawf Region
+2801	192	08	Al-Qassim Region
+2802	192	06	Eastern Province
+2803	192	13	Ha'il Region
+2804	192	17	Jazan Region
+2805	192	14	Mecca Region
+2806	192	05	Medina Region
+2807	192	16	Najran Region
+2808	192	15	Northern Borders Region
+2809	192	10	Riyadh Region
+2810	192	19	Tabuk Region
+2811	193	01	Dakar
+2812	193	03	Diourbel Region
+2813	193	09	Fatick
+2814	193	16	Kaffrine
+2815	193	10	Kaolack
+2816	193	17	Kedougou
+2817	193	11	Kolda
+2818	193	13	Louga
+2819	193	15	Matam
+2820	193	14	Saint-Louis
+2821	193	18	Sédhiou
+2822	193	05	Tambacounda
+2823	193	07	Thies
+2824	193	12	Ziguinchor
+2825	194	SE	Central Serbia
+2826	194	VO	Vojvodina
+2827	195	02	Anse Boileau
+2828	195	05	Anse Royale
+2829	195	01	Anse-aux-Pins
+2830	195	06	Baie Lazare
+2831	195	07	Baie Sainte Anne
+2832	195	08	Beau Vallon
+2833	195	10	Bel Ombre
+2834	195	11	Cascade
+2835	195	12	Glacis
+2836	195	24	Grand Anse Mahe
+2837	195	14	Grand Anse Praslin
+2838	195	25	La Digue and Inner Islands
+2839	195	26	La Rivière Anglaise
+2840	195	20	Pointe La Rue
+2841	195	27	Port Glaud
+2842	195	30	Roche Caiman
+2843	195	23	Takamaka
+2844	196	01	Eastern Province
+2845	196	05	North West
+2846	196	02	Northern Province
+2847	196	03	Southern Province
+2848	196	04	Western Area
+2849	199	01	Banská Bystrica Region
+2850	199	02	Bratislava Region
+2851	199	03	Košice Region
+2852	199	04	Nitra Region
+2853	199	05	Prešov Region
+2854	199	06	Trenčín Region
+2855	199	07	Trnava Region
+2856	199	08	Žilina Region
+2857	200	G1	Destrnik
+2858	200	G3	Dobrna
+2859	200	22	Dol pri Ljubljani
+2860	200	G6	Dolenjske Toplice
+2861	200	O2	Gorje
+2862	200	G8	Grad
+2863	200	G9	Hajdina
+2864	200	H8	Komenda
+2865	200	61	Ljubljana
+2866	200	I6	Ljutomer
+2867	200	64	Logatec
+2868	200	O4	Log–Dragomer
+2869	200	68	Lukovica
+2870	200	01	Municipality of Ajdovščina
+2871	200	P9	Municipality of Ankaran
+2872	200	N9	Municipality of Apače
+2873	200	02	Municipality of Beltinci
+2874	200	F4	Municipality of Benedikt
+2875	200	F5	Municipality of Bistrica ob Sotli
+2876	200	03	Municipality of Bled
+2877	200	F6	Municipality of Bloke
+2878	200	04	Municipality of Bohinj
+2879	200	05	Municipality of Borovnica
+2880	200	06	Municipality of Bovec
+2881	200	F7	Municipality of Braslovče
+2882	200	07	Municipality of Brda
+2883	200	09	Municipality of Brezovica
+2884	200	08	Municipality of Brežice
+2885	200	F8	Municipality of Cankova
+2886	200	12	Municipality of Cerklje na Gorenjskem
+2887	200	13	Municipality of Cerknica
+2888	200	14	Municipality of Cerkno
+2889	200	F9	Municipality of Cerkvenjak
+2890	200	O1	Municipality of Cirkulane
+2891	200	19	Municipality of Divača
+2892	200	G2	Municipality of Dobje
+2893	200	20	Municipality of Dobrepolje
+2894	200	G4	Municipality of Dobrova–Polhov Gradec
+2895	200	G5	Municipality of Dobrovnik
+2896	200	G7	Municipality of Domžale
+2897	200	24	Municipality of Dornava
+2898	200	25	Municipality of Dravograd
+2899	200	26	Municipality of Duplek
+2900	200	27	Municipality of Gorenja Vas–Poljane
+2901	200	28	Municipality of Gorišnica
+2902	200	29	Municipality of Gornja Radgona
+2903	200	30	Municipality of Gornji Grad
+2904	200	31	Municipality of Gornji Petrovci
+2905	200	32	Municipality of Grosuplje
+2906	200	H2	Municipality of Hodoš
+2907	200	H3	Municipality of Horjul
+2908	200	H1	Municipality of Hoče–Slivnica
+2909	200	34	Municipality of Hrastnik
+2910	200	35	Municipality of Hrpelje–Kozina
+2911	200	36	Municipality of Idrija
+2912	200	37	Municipality of Ig
+2913	200	38	Municipality of Ilirska Bistrica
+2914	200	39	Municipality of Ivančna Gorica
+2915	200	40	Municipality of Izola
+2916	200	H4	Municipality of Jesenice
+2917	200	H5	Municipality of Jezersko
+2918	200	42	Municipality of Juršinci
+2919	200	H6	Municipality of Kamnik
+2920	200	44	Municipality of Kanal ob Soči
+2921	200	45	Municipality of Kidričevo
+2922	200	46	Municipality of Kobarid
+2923	200	47	Municipality of Kobilje
+2924	200	49	Municipality of Komen
+2925	200	O3	Municipality of Kostanjevica na Krki
+2926	200	H9	Municipality of Kostel
+2927	200	51	Municipality of Kozje
+2928	200	H7	Municipality of Kočevje
+2929	200	53	Municipality of Kranjska Gora
+2930	200	I1	Municipality of Križevci
+2931	200	55	Municipality of Kungota
+2932	200	I2	Municipality of Kuzma
+2933	200	57	Municipality of Laško
+2934	200	I3	Municipality of Lenart
+2935	200	I4	Municipality of Lendava
+2936	200	I5	Municipality of Litija
+2937	200	62	Municipality of Ljubno
+2938	200	I8	Municipality of Lovrenc na Pohorju
+2939	200	I7	Municipality of Loška Dolina
+2940	200	66	Municipality of Loški Potok
+2941	200	I9	Municipality of Luče
+2942	200	J1	Municipality of Majšperk
+2943	200	O5	Municipality of Makole
+2944	200	J3	Municipality of Markovci
+2945	200	71	Municipality of Medvode
+2946	200	72	Municipality of Mengeš
+2947	200	73	Municipality of Metlika
+2948	200	74	Municipality of Mežica
+2949	200	J4	Municipality of Miklavž na Dravskem Polju
+2950	200	J5	Municipality of Miren–Kostanjevica
+2951	200	O6	Municipality of Mirna
+2952	200	J6	Municipality of Mirna Peč
+2953	200	76	Municipality of Mislinja
+2954	200	O7	Municipality of Mokronog–Trebelno
+2955	200	78	Municipality of Moravske Toplice
+2956	200	77	Municipality of Moravče
+2957	200	79	Municipality of Mozirje
+2958	200	81	Municipality of Muta
+2959	200	82	Municipality of Naklo
+2960	200	83	Municipality of Nazarje
+2961	200	86	Municipality of Odranci
+2962	200	J8	Municipality of Oplotnica
+2963	200	87	Municipality of Ormož
+2964	200	88	Municipality of Osilnica
+2965	200	J9	Municipality of Piran
+2966	200	K1	Municipality of Podlehnik
+2967	200	K2	Municipality of Podvelka
+2968	200	92	Municipality of Podčetrtek
+2969	200	O8	Municipality of Poljčane
+2970	200	K3	Municipality of Polzela
+2971	200	94	Municipality of Postojna
+2972	200	K5	Municipality of Preddvor
+2973	200	K6	Municipality of Prevalje
+2974	200	97	Municipality of Puconci
+2975	200	A1	Municipality of Radenci
+2976	200	99	Municipality of Radeče
+2977	200	A2	Municipality of Radlje ob Dravi
+2978	200	K8	Municipality of Ravne na Koroškem
+2979	200	K9	Municipality of Razkrižje
+2980	200	98	Municipality of Rače–Fram
+2981	200	P1	Municipality of Renče–Vogrsko
+2982	200	O9	Municipality of Rečica ob Savinji
+2983	200	L1	Municipality of Ribnica
+2984	200	L2	Municipality of Ribnica na Pohorju
+2985	200	A8	Municipality of Rogatec
+2986	200	A7	Municipality of Rogaška Slatina
+2987	200	A6	Municipality of Rogašovci
+2988	200	L3	Municipality of Ruše
+2989	200	L5	Municipality of Selnica ob Dravi
+2990	200	B1	Municipality of Semič
+2991	200	B6	Municipality of Sevnica
+2992	200	B7	Municipality of Sežana
+2993	200	L8	Municipality of Slovenska Bistrica
+2994	200	C4	Municipality of Slovenske Konjice
+2995	200	M1	Municipality of Sodražica
+2996	200	M2	Municipality of Solčava
+2997	200	P4	Municipality of Središče ob Dravi
+2998	200	C8	Municipality of Starše
+2999	200	P5	Municipality of Straža
+3000	200	M3	Municipality of Sveta Ana
+3001	200	P6	Municipality of Sveta Trojica v Slovenskih Goricah
+3002	200	M4	Municipality of Sveti Andraž v Slovenskih Goricah
+3003	200	D1	Municipality of Sveti Jurij ob Ščavnici
+3004	200	P7	Municipality of Sveti Jurij v Slovenskih Goricah
+3005	200	P8	Municipality of Sveti Tomaž
+3006	200	M5	Municipality of Tabor
+3007	200	M6	Municipality of Tišina
+3008	200	D2	Municipality of Tolmin
+3009	200	D3	Municipality of Trbovlje
+3010	200	M7	Municipality of Trnovska Vas
+3011	200	M8	Municipality of Trzin
+3012	200	D5	Municipality of Tržič
+3013	200	D6	Municipality of Turnišče
+3014	200	M9	Municipality of Velika Polana
+3015	200	D8	Municipality of Velike Lašče
+3016	200	N1	Municipality of Veržej
+3017	200	N2	Municipality of Videm
+3018	200	E1	Municipality of Vipava
+3019	200	E2	Municipality of Vitanje
+3020	200	E3	Municipality of Vodice
+3021	200	N3	Municipality of Vojnik
+3022	200	N4	Municipality of Vransko
+3023	200	E5	Municipality of Vrhnika
+3024	200	E6	Municipality of Vuzenica
+3025	200	E7	Municipality of Zagorje ob Savi
+3026	200	E9	Municipality of Zavrč
+3027	200	F3	Municipality of Zreče
+3028	200	15	Municipality of Črenšovci
+3029	200	16	Municipality of Črna na Koroškem
+3030	200	17	Municipality of Črnomelj
+3031	200	L4	Municipality of Šalovci
+3032	200	L6	Municipality of Šempeter–Vrtojba
+3033	200	B3	Municipality of Šentilj
+3034	200	B4	Municipality of Šentjernej
+3035	200	P2	Municipality of Šentrupert
+3036	200	B2	Municipality of Šenčur
+3037	200	B8	Municipality of Škocjan
+3038	200	C1	Municipality of Škofljica
+3039	200	C5	Municipality of Šmarje pri Jelšah
+3040	200	P3	Municipality of Šmarješke Toplice
+3041	200	C6	Municipality of Šmartno ob Paki
+3042	200	L9	Municipality of Šmartno pri Litiji
+3043	200	C7	Municipality of Šoštanj
+3044	200	C9	Municipality of Štore
+3045	200	N5	Municipality of Žalec
+3046	200	F1	Municipality of Železniki
+3047	200	N6	Municipality of Žetale
+3048	200	F2	Municipality of Žiri
+3049	200	N7	Municipality of Žirovnica
+3050	200	N8	Municipality of Žužemberk
+3051	200	89	Pesnica
+3052	200	91	Pivka
+3053	200	K4	Prebold
+3054	200	A3	Radovljica
+3055	200	L7	Sentjur
+3056	200	D4	Trebnje
+3057	200	11	Urban Municipality of Celje
+3058	200	50	Urban Municipality of Koper
+3059	200	52	Urban Municipality of Kranj
+3060	200	54	Urban Municipality of Krško
+3061	200	J2	Urban Municipality of Maribor
+3062	200	80	Urban Municipality of Murska Sobota
+3063	200	84	Urban Municipality of Nova Gorica
+3064	200	J7	Urban Municipality of Novo Mesto
+3065	200	K7	Urban Municipality of Ptuj
+3066	200	C2	Urban Municipality of Slovenj Gradec
+3067	200	D7	Urban Municipality of Velenje
+3068	200	B9	Škofja Loka
+3069	201	10	Central Province
+3070	201	12	Choiseul Province
+3071	201	06	Guadalcanal Province
+3072	201	14	Honiara
+3073	201	07	Isabel Province
+3074	201	08	Makira-Ulawa Province
+3075	201	03	Malaita Province
+3076	201	09	Temotu Province
+3077	201	11	Western Province
+3078	202	21	Awdal
+3079	202	01	Bakool
+3080	202	02	Banaadir
+3081	202	03	Bari
+3082	202	04	Bay
+3083	202	05	Galguduud
+3084	202	06	Gedo
+3085	202	07	Hiiraan
+3086	202	09	Lower Juba
+3087	202	14	Lower Shabeelle
+3088	202	08	Middle Juba
+3089	202	13	Middle Shabele
+3090	202	10	Mudug
+3091	202	18	Nugaal
+3092	202	12	Sanaag
+3093	202	22	Sool
+3094	202	19	Togdheer
+3095	202	20	Woqooyi Galbeed
+3096	203	05	Eastern Cape
+3097	203	03	Free State
+3098	203	06	Gauteng
+3099	203	02	KwaZulu-Natal
+3100	203	09	Limpopo
+3101	203	07	Mpumalanga
+3102	203	10	North West
+3103	203	08	Northern Cape
+3104	203	11	Western Cape
+3105	205	10	Busan
+3106	205	17	Chungcheongnam-do
+3107	205	15	Daegu
+3108	205	19	Daejeon
+3109	205	06	Gangwon-do
+3110	205	18	Gwangju
+3111	205	13	Gyeonggi-do
+3112	205	14	Gyeongsangbuk-do
+3113	205	20	Gyeongsangnam-do
+3114	205	12	Incheon
+3115	205	01	Jeju-do
+3116	205	03	Jeollabuk-do
+3117	205	16	Jeollanam-do
+3118	205	05	North Chungcheong
+3119	205	22	Sejong-si
+3120	205	11	Seoul
+3121	205	21	Ulsan
+3122	206	01	Central Equatoria
+3123	206	02	Eastern Equatoria
+3124	206	03	Jonglei
+3125	206	04	Lakes
+3126	206	05	Northern Bahr al Ghazal
+3127	206	06	Unity
+3128	206	07	Upper Nile
+3129	206	08	Warrap
+3130	206	09	Western Bahr al Ghazal
+3131	206	10	Western Equatoria
+3132	207	51	Andalusia
+3133	207	52	Aragon
+3134	207	34	Asturias
+3135	207	07	Balearic Islands
+3136	207	59	Basque Country
+3137	207	53	Canary Islands
+3138	207	39	Cantabria
+3139	207	55	Castille and León
+3140	207	54	Castille-La Mancha
+3141	207	56	Catalonia
+3142	207	CE	Ceuta
+3143	207	57	Extremadura
+3144	207	58	Galicia
+3145	207	27	La Rioja
+3146	207	29	Madrid
+3147	207	ML	Melilla
+3148	207	31	Murcia
+3149	207	32	Navarre
+3150	207	60	Valencia
+3151	208	29	Central Province
+3152	208	37	Eastern Province
+3153	208	30	North Central Province
+3154	208	32	North Western Province
+3155	208	38	Northern Province
+3156	208	33	Sabaragamuwa Province
+3157	208	34	Southern Province
+3158	208	35	Uva Province
+3159	208	36	Western Province
+3160	209	38	Al Jazirah
+3161	209	39	Al Qaḑārif
+3162	209	42	Blue Nile
+3163	209	61	Central Darfur
+3164	209	60	Eastern Darfur
+3165	209	52	Kassala
+3166	209	29	Khartoum
+3167	209	56	North Kordofan
+3168	209	55	Northern Darfur
+3169	209	43	Northern State
+3170	209	36	Red Sea
+3171	209	53	River Nile
+3172	209	58	Sennar
+3173	209	49	Southern Darfur
+3174	209	50	Southern Kordofan
+3175	209	62	West Kordofan
+3176	209	47	Western Darfur
+3177	209	41	White Nile
+3178	210	10	Brokopondo District
+3179	210	11	Commewijne District
+3180	210	12	Coronie District
+3181	210	13	Marowijne District
+3182	210	14	Nickerie District
+3183	210	15	Para District
+3184	210	16	Paramaribo District
+3185	210	17	Saramacca District
+3186	210	19	Wanica District
+3187	211	22	Jan Mayen
+3188	211	21	Svalbard
+3189	212	02	Blekinge
+3190	212	10	Dalarna
+3191	212	05	Gotland
+3192	212	03	Gävleborg
+3193	212	06	Halland
+3194	212	07	Jämtland
+3195	212	08	Jönköping
+3196	212	09	Kalmar
+3197	212	12	Kronoberg
+3198	212	14	Norrbotten
+3199	212	27	Skåne
+3200	212	26	Stockholm
+3201	212	18	Södermanland
+3202	212	21	Uppsala
+3203	212	22	Värmland
+3204	212	23	Västerbotten
+3205	212	24	Västernorrland
+3206	212	25	Västmanland
+3207	212	28	Västra Götaland
+3208	212	15	Örebro
+3209	212	16	Östergötland
+3210	213	AG	Aargau
+3211	213	AR	Appenzell Ausserrhoden
+3212	213	AI	Appenzell Innerrhoden
+3213	213	BS	Basel-City
+3214	213	BL	Basel-Landschaft
+3215	213	BE	Bern
+3216	213	FR	Fribourg
+3217	213	GE	Geneva
+3218	213	GL	Glarus
+3219	213	GR	Grisons
+3220	213	JU	Jura
+3221	213	LU	Lucerne
+3222	213	NE	Neuchâtel
+3223	213	NW	Nidwalden
+3224	213	OW	Obwalden
+3225	213	SG	Saint Gallen
+3226	213	SH	Schaffhausen
+3227	213	SZ	Schwyz
+3228	213	SO	Solothurn
+3229	213	TG	Thurgau
+3230	213	TI	Ticino
+3231	213	UR	Uri
+3232	213	VS	Valais
+3233	213	VD	Vaud
+3234	213	ZG	Zug
+3235	213	ZH	Zurich
+3236	214	01	Al-Hasakah
+3237	214	09	Aleppo
+3238	214	13	Damascus Governorate
+3239	214	06	Daraa
+3240	214	07	Deir ez-Zor
+3241	214	10	Hama
+3242	214	11	Homs
+3243	214	12	Idlib
+3244	214	02	Latakia
+3245	214	03	Quneitra
+3246	214	04	Raqqa
+3247	214	08	Rif-dimashq
+3248	214	05	Suwayda
+3249	214	14	Tartus
+3250	215	01	Fujian
+3251	215	03	Taipei
+3252	215	04	Taiwan
+3253	215	02	Takao
+3254	216	04	Dushanbe
+3255	216	01	Gorno-Badakhshan
+3256	216	02	Khatlon Province
+3257	216	RR	Republican Subordination
+3258	216	03	Sughd
+3259	217	26	Arusha
+3260	217	23	Dar es Salaam Region
+3261	217	03	Dodoma
+3262	217	28	Geita
+3263	217	04	Iringa
+3264	217	19	Kagera
+3265	217	29	Katavi
+3266	217	05	Kigoma
+3267	217	06	Kilimanjaro
+3268	217	07	Lindi
+3269	217	27	Manyara
+3270	217	08	Mara
+3271	217	09	Mbeya
+3272	217	10	Morogoro
+3273	217	11	Mtwara
+3274	217	12	Mwanza
+3275	217	30	Njombe
+3276	217	13	Pemba North
+3277	217	20	Pemba South
+3278	217	02	Pwani
+3279	217	24	Rukwa
+3280	217	14	Ruvuma
+3281	217	15	Shinyanga
+3282	217	31	Simiyu
+3283	217	16	Singida
+3284	217	32	Songwe
+3285	217	17	Tabora
+3286	217	18	Tanga
+3287	217	21	Zanzibar Central/South
+3288	217	22	Zanzibar North
+3289	217	25	Zanzibar Urban/West
+3290	218	77	Amnat Charoen
+3291	218	35	Ang Thong
+3292	218	40	Bangkok
+3293	218	81	Bueng Kan
+3294	218	28	Buriram
+3295	218	44	Chachoengsao
+3296	218	32	Chai Nat
+3297	218	26	Chaiyaphum
+3298	218	48	Chanthaburi
+3299	218	02	Chiang Mai
+3300	218	03	Chiang Rai
+3301	218	46	Chon Buri
+3302	218	58	Chumphon
+3303	218	23	Kalasin
+3304	218	11	Kamphaeng Phet
+3305	218	50	Kanchanaburi
+3306	218	22	Khon Kaen
+3307	218	63	Krabi
+3308	218	06	Lampang
+3309	218	05	Lamphun
+3310	218	18	Loei
+3311	218	34	Lopburi
+3312	218	01	Mae Hong Son
+3313	218	24	Maha Sarakham
+3314	218	78	Mukdahan
+3315	218	43	Nakhon Nayok
+3316	218	53	Nakhon Pathom
+3317	218	73	Nakhon Phanom
+3318	218	27	Nakhon Ratchasima
+3319	218	16	Nakhon Sawan
+3320	218	64	Nakhon Si Thammarat
+3321	218	04	Nan
+3322	218	31	Narathiwat
+3323	218	79	Nong Bua Lamphu
+3324	218	17	Nong Khai
+3325	218	38	Nonthaburi
+3326	218	39	Pathum Thani
+3327	218	69	Pattani
+3328	218	61	Phang Nga
+3329	218	66	Phatthalung
+3330	218	41	Phayao
+3331	218	14	Phetchabun
+3332	218	56	Phetchaburi
+3333	218	13	Phichit
+3334	218	12	Phitsanulok
+3335	218	36	Phra Nakhon Si Ayutthaya
+3336	218	07	Phrae
+3337	218	62	Phuket
+3338	218	74	Prachin Buri
+3339	218	57	Prachuap Khiri Khan
+3340	218	59	Ranong province
+3341	218	52	Ratchaburi
+3342	218	47	Rayong
+3343	218	25	Roi Et
+3344	218	80	Sa Kaeo
+3345	218	20	Sakon Nakhon
+3346	218	42	Samut Prakan
+3347	218	55	Samut Sakhon
+3348	218	54	Samut Songkhram
+3349	218	37	Saraburi
+3350	218	67	Satun
+3351	218	30	Si Sa Ket
+3352	218	33	Sing Buri
+3353	218	68	Songkhla
+3354	218	09	Sukhothai
+3355	218	51	Suphan Buri
+3356	218	60	Surat Thani
+3357	218	29	Surin
+3358	218	08	Tak
+3359	218	65	Trang
+3360	218	49	Trat
+3361	218	75	Ubon Ratchathani
+3362	218	76	Udon Thani
+3363	218	15	Uthai Thani
+3364	218	10	Uttaradit
+3365	218	70	Yala
+3366	218	72	Yasothon
+3367	219	01	Drenthe
+3368	219	16	Flevoland
+3369	219	02	Friesland
+3370	219	03	Gelderland
+3371	219	04	Groningen
+3372	219	05	Limburg
+3373	219	06	North Brabant
+3374	219	07	North Holland
+3375	219	15	Overijssel
+3376	219	11	South Holland
+3377	219	09	Utrecht
+3378	219	10	Zeeland
+3379	220	AL	Aileu
+3380	220	AN	Ainaro
+3381	220	BA	Baucau
+3382	220	BO	Bobonaro
+3383	220	CO	Cova Lima
+3384	220	DI	Dili Municipality
+3385	220	ER	Ermera
+3386	220	LA	Lautém
+3387	220	LI	Liquiçá
+3388	220	MT	Manatuto
+3389	220	MF	Manufahi
+3390	220	OE	Oecusse
+3391	220	VI	Viqueque
+3392	221	22	Centrale
+3393	221	23	Kara
+3394	221	24	Maritime
+3395	221	25	Plateaux
+3396	221	26	Savanes
+3397	222	A	Atafu
+3398	222	F	Fakaofo
+3399	222	N	Nukunonu
+3400	223	01	Haapai
+3401	223	NI	Niuas
+3402	223	02	Tongatapu
+3403	223	03	Vavau
+3404	223	EU	ʻEua
+3405	224	01	Borough of Arima
+3406	224	CHA	Chaguanas
+3407	224	CTT	Couva-Tabaquite-Talparo
+3408	224	DMN	Diego Martin Regional Corporation
+3409	224	03	Mayaro
+3410	224	PED	Penal/Debe
+3411	224	PTF	Point Fortin
+3412	224	05	Port of Spain
+3413	224	PRT	Princes Town
+3414	224	10	San Fernando
+3415	224	SJL	San Juan/Laventille
+3416	224	SGE	Sangre Grande Regional Corporation
+3417	224	SIP	Siparia Regional Corporation
+3418	224	11	Tobago
+3419	224	TUP	Tunapuna/Piarco
+3420	225	38	Ariana Governorate
+3421	225	27	Ben Arous Governorate
+3422	225	18	Bizerte Governorate
+3423	225	17	Béja Governorate
+3424	225	29	Gabès Governorate
+3425	225	30	Gafsa
+3426	225	06	Jendouba Governorate
+3427	225	03	Kairouan
+3428	225	02	Kasserine Governorate
+3429	225	31	Kebili Governorate
+3430	225	14	Kef Governorate
+3431	225	15	Mahdia Governorate
+3432	225	39	Manouba
+3433	225	28	Medenine Governorate
+3434	225	16	Monastir Governorate
+3435	225	19	Nabeul Governorate
+3436	225	32	Sfax Governorate
+3437	225	33	Sidi Bouzid Governorate
+3438	225	22	Siliana Governorate
+3439	225	23	Sousse Governorate
+3440	225	34	Tataouine
+3441	225	35	Tozeur Governorate
+3442	225	36	Tunis Governorate
+3443	225	37	Zaghouan Governorate
+3444	226	81	Adana
+3445	226	02	Adıyaman Province
+3446	226	03	Afyonkarahisar Province
+3447	226	75	Aksaray
+3448	226	05	Amasya
+3449	226	68	Ankara
+3450	226	07	Antalya
+3451	226	86	Ardahan
+3452	226	08	Artvin
+3453	226	09	Aydın
+3454	226	04	Ağrı
+3455	226	10	Balıkesir
+3456	226	87	Bartın
+3457	226	76	Batman
+3458	226	77	Bayburt Province
+3459	226	11	Bilecik
+3460	226	12	Bingöl
+3461	226	13	Bitlis
+3462	226	14	Bolu
+3463	226	15	Burdur
+3464	226	16	Bursa Province
+3465	226	17	Canakkale
+3466	226	20	Denizli
+3467	226	21	Diyarbakır Province
+3468	226	93	Düzce
+3469	226	22	Edirne
+3470	226	23	Elazığ
+3471	226	24	Erzincan
+3472	226	25	Erzurum
+3473	226	26	Eskişehir
+3474	226	83	Gaziantep
+3475	226	28	Giresun
+3476	226	69	Gümüşhane Province
+3477	226	70	Hakkâri
+3478	226	31	Hatay
+3479	226	33	Isparta
+3480	226	34	Istanbul
+3481	226	88	Iğdır
+3482	226	35	İzmir Province
+3483	226	46	Kahramanmaraş
+3484	226	89	Karabük Province
+3485	226	78	Karaman
+3486	226	84	Kars Province
+3487	226	37	Kastamonu
+3488	226	38	Kayseri
+3489	226	90	Kilis
+3490	226	41	Kocaeli
+3491	226	71	Konya
+3492	226	43	Kütahya
+3493	226	39	Kırklareli
+3494	226	79	Kırıkkale
+3495	226	40	Kırşehir
+3496	226	44	Malatya
+3497	226	45	Manisa
+3498	226	72	Mardin
+3499	226	32	Mersin
+3500	226	48	Muğla
+3501	226	49	Muş
+3502	226	50	Nevşehir Province
+3503	226	73	Niğde Province
+3504	226	52	Ordu
+3505	226	91	Osmaniye
+3506	226	53	Rize Province
+3507	226	54	Sakarya
+3508	226	55	Samsun
+3509	226	74	Siirt
+3510	226	57	Sinop
+3511	226	58	Sivas
+3512	226	59	Tekirdağ
+3513	226	60	Tokat Province
+3514	226	61	Trabzon
+3515	226	62	Tunceli
+3516	226	64	Uşak
+3517	226	65	Van
+3518	226	92	Yalova
+3519	226	66	Yozgat
+3520	226	85	Zonguldak Province
+3521	226	82	Çankırı
+3522	226	19	Çorum
+3523	226	63	Şanlıurfa
+3524	226	80	Şırnak
+3525	227	01	Ahal
+3526	227	S	Ashgabat
+3527	227	02	Balkan
+3528	227	03	Dasoguz
+3529	227	04	Lebap
+3530	227	05	Mary
+3531	229	FUN	Funafuti
+3532	229	NMG	Nanumanga
+3533	229	NIT	Niutao
+3534	229	NUI	Nui
+3535	229	NKF	Nukufetau
+3536	229	VAI	Vaitupu
+3537	230	010	Saint Croix Island
+3538	230	020	Saint John Island
+3539	230	030	Saint Thomas Island
+3540	231	C	Central Region
+3541	231	E	Eastern Region
+3542	231	N	Northern Region
+3543	231	W	Western Region
+3544	232	01	Cherkasy
+3545	232	02	Chernihiv Oblast
+3546	232	03	Chernivtsi
+3547	232	11	Crimea
+3548	232	04	Dnipropetrovsk
+3549	232	05	Donetsk
+3550	232	06	Ivano-Frankivsk
+3551	232	07	Kharkiv
+3552	232	08	Kherson
+3553	232	09	Khmelnytskyi
+3554	232	10	Kirovohrad
+3555	232	12	Kyiv City
+3556	232	13	Kyiv Oblast
+3557	232	14	Luhansk
+3558	232	15	Lviv
+3559	232	16	Mykolaiv
+3560	232	17	Odesa
+3561	232	18	Poltava
+3562	232	19	Rivne Oblast
+3563	232	20	Sevastopol City
+3564	232	21	Sumy
+3565	232	22	Ternopil
+3566	232	23	Vinnytsia
+3567	232	24	Volyn
+3568	232	25	Zakarpattia
+3569	232	26	Zaporizhzhia
+3570	232	27	Zhytomyr Oblast
+3571	233	01	Abu Dhabi
+3572	233	02	Ajman
+3573	233	03	Dubai
+3574	233	04	Fujairah
+3575	233	05	Ras Al Khaimah
+3576	233	06	Sharjah
+3577	233	07	Umm Al Quwain
+3578	234	ENG	England
+3579	234	NIR	Northern Ireland
+3580	234	SCT	Scotland
+3581	234	WLS	Wales
+3582	235	AL	Alabama
+3583	235	AK	Alaska
+3584	235	AZ	Arizona
+3585	235	AR	Arkansas
+3586	235	CA	California
+3587	235	CO	Colorado
+3588	235	CT	Connecticut
+3589	235	DE	Delaware
+3590	235	DC	District of Columbia
+3591	235	FL	Florida
+3592	235	GA	Georgia
+3593	235	HI	Hawaii
+3594	235	ID	Idaho
+3595	235	IL	Illinois
+3596	235	IN	Indiana
+3597	235	IA	Iowa
+3598	235	KS	Kansas
+3599	235	KY	Kentucky
+3600	235	LA	Louisiana
+3601	235	ME	Maine
+3602	235	MD	Maryland
+3603	235	MA	Massachusetts
+3604	235	MI	Michigan
+3605	235	MN	Minnesota
+3606	235	MS	Mississippi
+3607	235	MO	Missouri
+3608	235	MT	Montana
+3609	235	NE	Nebraska
+3610	235	NV	Nevada
+3611	235	NH	New Hampshire
+3612	235	NJ	New Jersey
+3613	235	NM	New Mexico
+3614	235	NY	New York
+3615	235	NC	North Carolina
+3616	235	ND	North Dakota
+3617	235	OH	Ohio
+3618	235	OK	Oklahoma
+3619	235	OR	Oregon
+3620	235	PA	Pennsylvania
+3621	235	RI	Rhode Island
+3622	235	SC	South Carolina
+3623	235	SD	South Dakota
+3624	235	TN	Tennessee
+3625	235	TX	Texas
+3626	235	UT	Utah
+3627	235	VT	Vermont
+3628	235	VA	Virginia
+3629	235	WA	Washington
+3630	235	WV	West Virginia
+3631	235	WI	Wisconsin
+3632	235	WY	Wyoming
+3633	236	01	Artigas
+3634	236	02	Canelones
+3635	236	03	Cerro Largo
+3636	236	04	Colonia
+3637	236	05	Durazno Department
+3638	236	06	Flores Department
+3639	236	07	Florida
+3640	236	08	Lavalleja
+3641	236	09	Maldonado
+3642	236	10	Montevideo Department
+3643	236	11	Paysandú Department
+3644	236	13	Rivera Department
+3645	236	14	Rocha Department
+3646	236	12	Río Negro Department
+3647	236	15	Salto Department
+3648	236	16	San José Department
+3649	236	17	Soriano
+3650	236	18	Tacuarembó Department
+3651	236	19	Treinta y Tres Department
+3652	237	01	Andijan Region
+3653	237	02	Bukhara
+3654	237	03	Fergana
+3655	237	15	Jizzakh Region
+3656	237	09	Karakalpakstan
+3657	237	06	Namangan
+3658	237	07	Navoiy Region
+3659	237	08	Qashqadaryo
+3660	237	10	Samarqand Region
+3661	237	16	Sirdaryo Region
+3662	237	12	Surxondaryo Region
+3663	237	13	Tashkent
+3664	237	14	Tashkent Region
+3665	237	05	Xorazm Region
+3666	238	16	Malampa
+3667	238	17	Penama
+3668	238	13	Sanma
+3669	238	18	Shefa
+3670	238	15	Tafea
+3671	238	07	Torba
+3672	240	01	Amazonas
+3673	240	02	Anzoátegui
+3674	240	03	Apure
+3675	240	04	Aragua
+3676	240	05	Barinas
+3677	240	06	Bolívar
+3678	240	07	Carabobo
+3679	240	08	Cojedes
+3680	240	09	Delta Amacuro
+3681	240	24	Dependencias Federales
+3682	240	25	Distrito Federal
+3683	240	11	Falcón
+3684	240	12	Guárico
+3685	240	13	Lara
+3686	240	15	Miranda
+3687	240	16	Monagas
+3688	240	14	Mérida
+3689	240	17	Nueva Esparta
+3690	240	18	Portuguesa
+3691	240	19	Sucre
+3692	240	21	Trujillo
+3693	240	20	Táchira
+3694	240	26	Vargas
+3695	240	22	Yaracuy
+3696	240	23	Zulia
+3697	241	91	An Giang
+3698	241	24	Bac Ninh
+3699	241	96	Ca Mau
+3700	241	92	Can Tho City
+3701	241	04	Cao Bằng Province
+3702	241	48	Da Nang City
+3703	241	66	Dak Lak
+3704	241	75	Dong Nai
+3705	241	82	Dong Thap
+3706	241	52	Gia Lai
+3707	241	31	Hai Phong
+3708	241	01	Hanoi
+3709	241	79	Ho Chi Minh City (HCMC)
+3710	241	42	Hà Tĩnh Province
+3711	241	33	Hưng Yên Province
+3712	241	56	Khanh Hoa
+3713	241	12	Lai Châu Province
+3714	241	68	Lam Dong
+3715	241	15	Lao Cai
+3716	241	20	Lạng Sơn Province
+3717	241	40	Nghệ An Province
+3718	241	37	Ninh Binh
+3719	241	25	Phu Tho
+3720	241	51	Quang Ngai
+3721	241	44	Quang Tri
+3722	241	22	Quảng Ninh
+3723	241	14	Sơn La Province
+3724	241	80	Tay Ninh
+3725	241	19	Thai Nguyen
+3726	241	38	Thanh Hóa Province
+3727	241	46	Thừa Thiên Huế Province
+3728	241	08	Tuyen Quang
+3729	241	86	Vinh Long
+3730	241	11	Điện Biên Province
+3731	242	98611	Alo
+3732	242	98612	Sigave
+3733	242	98613	Uvea
+3734	244	01	Abyan Governorate
+3735	244	02	Aden
+3736	244	20	Al Bayda
+3737	244	08	Al Hudaydah
+3738	244	21	Al Jawf
+3739	244	03	Al Mahrah Governorate
+3740	244	10	Al Mahwit Governorate
+3741	244	26	Amanat Alasimah
+3742	244	18	Aḑ Ḑāli‘
+3743	244	11	Dhamār
+3744	244	23	Ibb Governorate
+3745	244	24	Laḩij
+3746	244	14	Ma’rib
+3747	244	04	Muhafazat Hadramaout
+3748	244	19	Omran
+3749	244	27	Raymah
+3750	244	16	Sanaa Governorate
+3751	244	05	Shabwah
+3752	244	28	Soqatra
+3753	244	25	Ta‘izz
+3754	244	15	Şa‘dah
+3755	244	22	Ḩajjah
+3756	245	02	Central Province
+3757	245	08	Copperbelt
+3758	245	03	Eastern Province
+3759	245	04	Luapula Province
+3760	245	09	Lusaka Province
+3761	245	10	Muchinga
+3762	245	06	North-Western
+3763	245	05	Northern Province
+3764	245	07	Southern Province
+3765	245	01	Western Province
+3766	246	09	Bulawayo
+3767	246	10	Harare
+3768	246	01	Manicaland
+3769	246	03	Mashonaland Central
+3770	246	04	Mashonaland East Province
+3771	246	05	Mashonaland West
+3772	246	08	Masvingo Province
+3773	246	06	Matabeleland North
+3774	246	07	Matabeleland South Province
+3775	246	02	Midlands Province

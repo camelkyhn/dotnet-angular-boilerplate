@@ -1,0 +1,92 @@
+<div class="notifications-page mx-auto">
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+		<h3 class="mb-0">{{l("Notifications")}}</h3>
+		<div class="d-flex flex-wrap align-items-center gap-2">
+			@if (unreadCount > 0) {
+				<button type="button" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave" [disabled]="isMarkingAll" (click)="markAllAsRead()" data-testid="notifications-mark-all">
+					@if (isMarkingAll) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					} @else {
+						<i class="ti ti-checks" aria-hidden="true"></i>
+					}
+					<span>{{l("MarkAllAsRead")}}</span>
+				</button>
+			}
+			<button type="button" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1" (click)="deleteRead()" data-testid="notifications-delete-read">
+				<i class="ti ti-trash" aria-hidden="true"></i>
+				<span>{{l("DeleteRead")}}</span>
+			</button>
+			<a routerLink="/Home/NotificationPreferences" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" data-testid="notifications-preferences">
+				<i class="ti ti-settings" aria-hidden="true"></i>
+				<span>{{l("Preferences")}}</span>
+			</a>
+		</div>
+	</div>
+	<p class="text-body-secondary mb-3">{{l("NotificationsHint")}}</p>
+
+	<div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+		<ul class="nav nav-underline" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button type="button" class="nav-link" role="tab" [class.active]="!isUnreadOnly" [attr.aria-selected]="!isUnreadOnly" (click)="setUnreadOnly(false)" data-testid="notifications-tab-all">{{l("All")}}</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button type="button" class="nav-link d-flex align-items-center gap-2" role="tab" [class.active]="isUnreadOnly" [attr.aria-selected]="isUnreadOnly" (click)="setUnreadOnly(true)" data-testid="notifications-tab-unread">
+					<span>{{l("Unread")}}</span>
+					@if (unreadCount > 0) {
+						<span class="badge rounded-pill text-bg-primary" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">{{unreadCount}}</span>
+					}
+				</button>
+			</li>
+		</ul>
+		<!-- #if ANNOUNCEMENTS -->
+		<app-select class="notifications-category" [(ngModel)]="category" (onSelectionChange)="onCategoryChange()" [items]="categoryItems" [isClearable]="true" [placeholder]="l('AllCategories')" [ariaLabel]="l('Category')" size="sm" inputId="notificationCategory" data-testid="notifications-category"></app-select>
+		<!-- #endif -->
+	</div>
+
+	@if (isLoading) {
+		<div class="d-flex justify-content-center py-5">
+			<span class="spinner-border text-secondary" aria-hidden="true"></span>
+			<span class="visually-hidden">{{l("Loading")}}</span>
+		</div>
+	} @else if (notifications.length === 0) {
+		<section class="card" animate.enter="ui-fade-enter" data-testid="notifications">
+			<div class="card-body text-center text-body-secondary py-5" data-testid="notifications-none">
+				<i class="ti ti-bell-off fs-1 d-block mb-2" aria-hidden="true"></i>
+				<p class="mb-0">{{l(emptyTextKey)}}</p>
+			</div>
+		</section>
+	} @else {
+		<div class="d-flex flex-column gap-3" animate.enter="ui-fade-enter" data-testid="notifications">
+			@for (group of groups; track group.textKey) {
+				<section animate.enter="ui-fade-enter" data-testid="notification-group">
+					<h4 class="fs-7 fw-semibold text-body-secondary mb-2">{{l(group.textKey)}}</h4>
+					<ul class="list-group">
+						@for (notification of group.notifications; track notification.notification.id) {
+							<li class="list-group-item notification-row p-0 d-flex align-items-stretch" [class.notification-row-unread]="isUnread(notification)" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave" data-testid="notification">
+								<button type="button" class="notification-row-main btn text-start flex-grow-1 min-w-0 rounded-0 border-0 px-3 py-2" (click)="open(notification)" data-testid="notification-open">
+									<app-notification-item [notification]="notification"></app-notification-item>
+								</button>
+								<div class="notification-row-actions d-flex align-items-center gap-1 pe-2">
+									@if (isUnread(notification)) {
+										<button type="button" class="btn btn-sm btn-link text-body-secondary p-1" animate.leave="ui-fade-leave" (click)="markAsRead(notification)" [attr.aria-label]="l('MarkAsRead')" [appTooltip]="l('MarkAsRead')" data-testid="notification-mark-read"><i class="ti ti-check" aria-hidden="true"></i></button>
+									}
+									<button type="button" class="btn btn-sm btn-link text-body-secondary p-1" (click)="delete(notification)" [attr.aria-label]="l('Delete')" [appTooltip]="l('Delete')" data-testid="notification-delete"><i class="ti ti-trash" aria-hidden="true"></i></button>
+								</div>
+							</li>
+						}
+					</ul>
+				</section>
+			}
+			@if (hasMore) {
+				<button type="button" class="btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-2" animate.leave="ui-fade-leave" [disabled]="isLoadingMore" (click)="loadMore()" data-testid="notifications-load-more">
+					@if (isLoadingMore) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					} @else {
+						<i class="ti ti-chevron-down" aria-hidden="true"></i>
+					}
+					<span>{{l("LoadMore")}}</span>
+				</button>
+			}
+		</div>
+	}
+</div>

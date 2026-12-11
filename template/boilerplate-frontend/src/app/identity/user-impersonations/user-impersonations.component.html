@@ -1,0 +1,18 @@
+<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+	@if (isGranted(PermissionConsts.IdentityUserImpersonationGetList)) {
+		<div class="position-relative flex-grow-1 flex-sm-grow-0 user-impersonations-search">
+			<i class="ti ti-search position-absolute top-50 start-0 translate-middle-y ms-3 text-body-secondary pe-none" aria-hidden="true"></i>
+			<input [(ngModel)]="searchText" (ngModelChange)="userImpersonationList.requestSearch()" class="form-control ps-5" [placeholder]="l('Search')" type="search" id="searchText" name="searchText" [attr.aria-label]="l('Search')">
+		</div>
+		<app-select class="user-impersonations-filter" [(ngModel)]="isActive" (onSelectionChange)="userImpersonationList.search()" [items]="stateItems" [isClearable]="true" [placeholder]="l('AllStatuses')" [ariaLabel]="l('Status')" inputId="stateFilter" data-testid="user-impersonations-state"></app-select>
+		@if (!isSearchClear()) {
+			<button (click)="clearSearch()" class="btn btn-danger d-flex align-items-center gap-1" type="button" animate.enter="ui-expand-inline-enter" animate.leave="ui-expand-inline-leave" [attr.aria-label]="l('Clear')">
+				<i class="ti ti-trash" aria-hidden="true"></i>
+				<span class="d-none d-sm-inline fw-bold fs-7">{{l("Clear")}}</span>
+			</button>
+		}
+	}
+</div>
+@if (isGranted(PermissionConsts.IdentityUserImpersonationGetList)) {
+	<app-data-table [dataTable]="dataTable" (onSortingChange)="userImpersonationList.load()" (onPaginationChange)="userImpersonationList.load()"></app-data-table>
+}

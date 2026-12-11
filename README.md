@@ -1,0 +1,108 @@
+# .NET and Angular Boilerplate
+
+A .NET tool that creates full-stack projects with an ASP.NET Core API, a background worker and an Angular client, and adds entities to them. The created project comes with accounts, two-factor authentication, roles and permissions, live updates through SignalR, light and dark themes, localization, telemetry and tests. `template/FEATURES.md` lists every feature.
+
+## Requirements
+
+- .NET SDK 11
+- Node.js 24
+- Docker Desktop
+- The Entity Framework Core tools: `dotnet tool install --global dotnet-ef`
+
+## Installing
+
+```powershell
+dotnet pack src/DotnetAngularBoilerplate -c Release -o artifacts
+dotnet tool install --global DotnetAngularBoilerplate --add-source artifacts
+```
+
+The tool is then available as `dotnet-angular-boilerplate`. Without installing it, `dotnet run --project src/DotnetAngularBoilerplate -- <command>` runs it from the repository.
+
+## Creating a project
+
+```powershell
+dotnet-angular-boilerplate new MyApp --owner my-github-account --domain my-app.com
+```
+
+This creates the `my-app` folder with three Git repositories: `my-app` with the Docker Compose file and the shared documents, `my-app-backend` and `my-app-frontend`. The `README.md` of `my-app` describes the first setup.
+
+| Option | Meaning |
+|---|---|
+| `-o`, `--output <path>` | The folder to create the project folder in. The current folder by default. |
+| `--owner <owner>` | The GitHub account of the repositories, used in the clone commands and the footer. The kebab-case project name by default. |
+| `--domain <domain>` | The domain of the application, used in the mail addresses and the production settings. `<kebab-case name>.com` by default. |
+| `--without <modules>` | Leaves out the given modules, separated by commas. |
+| `--no-git` | Does not initialize the Git repositories. |
+| `--no-migration` | Does not create the initial migration again after leaving out modules. |
+
+Every project gets its own development keys and data protection certificate, so the keys of the template are never shared.
+
+### Modules
+
+`dotnet-angular-boilerplate modules` lists the modules that can be left out:
+
+| Module | Content |
+|---|---|
+| `impersonation` | Acting as another user, the impersonation banner and the impersonation list. |
+| `external-login` | Login with Google and Microsoft accounts. |
+| `announcements` | Announcements with the rich text editor, scheduling and delivery by the worker. |
+| `geo` | Countries, states and cities with the GeoNames data, their pages and the address of the profile. |
+
+A left out module takes its entities, pages, tests, permissions, localization texts, packages and settings with it. When a module is left out, the tool creates the initial migration again with `dotnet ef`, and shrinks the Tabler icon subset to the icons still in use. The NSwag controller proxies keep the endpoints of the left out modules until `npm run nswag` regenerates them from the running API.
+
+## Adding an entity
+
+Run in the root folder of a created project:
+
+```powershell
+dotnet-angular-boilerplate add-entity Product --area Catalog -p Name:string -p Description:string?:max=2048 -p Price:decimal -p IsActive:bool
+```
+
+| Option | Meaning |
+|---|---|
+| `--area <Area>` | The area of the entity. An existing area such as `System` or a new one such as `Catalog`. |
+| `--plural <Plural>` | The plural name. Derived from the name by default. |
+| `--key <type>` | The key type: `int`, `long` or `short`. `int` by default. |
+| `-p`, `--property <spec>` | A property as `Name:type`, `Name:type?` for an optional one or `Name:string:max=128`. The types are `string`, `int`, `long`, `short`, `decimal` and `bool`. `Name:string` by default. |
+| `--icon <class>` | The Tabler icon of the menu item. `ti-table` by default. |
+| `--path <path>` | The root folder of the project. The current folder by default. |
+
+The command adds the entity, its DTOs, filter, repository, service, controller and controller tests, the permissions, the SignalR group, the database set, the mapping, the list page with its form and details dialogs, the route, the menu item and the localization texts. A new area also gets its constant, Angular area module and root route. Then:
+
+1. Create and apply the migration with `commands\Windows\AddMigration.bat` and `commands\Windows\UpdateDatabase.bat` in the backend folder.
+2. Start the API and run `npm run nswag` in the frontend folder to generate the controller proxy of the entity.
+3. Translate the new texts of the localization files other than English.
+
+## Developing the template
+
+The `template` folder is a working copy of the boilerplate with `Boilerplate` as the project name. The tool replaces these tokens while it copies the files:
+
+| Token | Replaced with |
+|---|---|
+| `Boilerplate` | The project name, for example `MyApp` |
+| `boilerplate` | The kebab-case project name, for example `my-app` |
+| `BOILERPLATE` | The upper case kebab-case name, for mixed-case test data |
+| `boilerplate.com` | The domain |
+| `boilerplate-owner` | The GitHub account |
+
+The code of a module is marked with its symbol from `template/modules.json`, and the tool removes the markers, keeping or dropping the code between them:
+
+| File | Marker |
+|---|---|
+| C# | `#if GEO`, `#else`, `#endif` |
+| TypeScript, SCSS | `// #if GEO`, `// #else`, `// #endif` |
+| HTML, Markdown, XML | `<!-- #if GEO -->`, `<!-- #else -->`, `<!-- #endif -->` |
+| YAML | `# #if GEO`, `# #else`, `# #endif` |
+
+`template/boilerplate-backend/Directory.Build.props` defines the symbols of every module inside a `TEMPLATE` block that the tool always removes, so the template builds with every module in an IDE. `template/modules.json` lists the files of each module and the JSON properties and lines that leave with it, because JSON files can not hold markers. `template/root.gitignore` becomes the `.gitignore` of the root repository.
+
+After changing the template, create a project with every module and one without any module, then build both and run their tests:
+
+```powershell
+dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ../qa-full --no-git
+dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ../qa-none --no-git --without "impersonation,external-login,announcements,geo"
+```
+
+## Tests
+
+`dotnet test` runs the tests of the tool, which also create projects from the template and add entities to them. The workflow of the repository additionally creates both projects above and builds and tests their backends and frontends.

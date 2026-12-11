@@ -1,0 +1,9 @@
+.assign-role-to-users-loading {
+	height: 10rem;
+}
+
+.assign-role-to-users-list {
+	max-height: min(24rem, 50vh);
+	overflow-y: auto;
+	border-radius: var(--bs-border-radius);
+}

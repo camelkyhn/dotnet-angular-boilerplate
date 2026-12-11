@@ -1,0 +1,19 @@
+<div class="report-login-page mx-auto">
+	<section class="card border-danger-subtle" data-testid="report-login">
+		<div class="card-body d-flex flex-column gap-3">
+			<h3 class="card-title d-flex align-items-center gap-2 text-danger-emphasis mb-0">
+				<i class="ti ti-shield-x" aria-hidden="true"></i>{{l("ReportLogin")}}
+			</h3>
+			<p class="text-body-secondary mb-0">{{l("ReportLoginHint")}}</p>
+			<button type="button" class="btn btn-danger d-flex align-items-center justify-content-center gap-2" (click)="report()" [disabled]="isBusy" data-testid="report-login-submit">
+				@if (isBusy) {
+					<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+				} @else {
+					<i class="ti ti-logout" aria-hidden="true"></i>
+				}
+				{{l("LogOutDeviceAndResetPassword")}}
+			</button>
+			<a routerLink="/Home/Login">{{l("BackToLogin")}}</a>
+		</div>
+	</section>
+</div>

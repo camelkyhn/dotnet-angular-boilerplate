@@ -1,0 +1,9 @@
+.assign-permissions-to-role-loading {
+	height: 10rem;
+}
+
+.assign-permissions-to-role-list {
+	max-height: min(24rem, 50vh);
+	overflow-y: auto;
+	border-radius: var(--bs-border-radius);
+}

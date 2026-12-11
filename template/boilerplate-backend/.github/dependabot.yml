@@ -1,0 +1,64 @@
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Istanbul"
+    cooldown:
+      default-days: 3
+    groups:
+      entity-framework-and-aspnetcore:
+        patterns:
+          - "Microsoft.*"
+          - "Npgsql.*"
+      opentelemetry:
+        patterns:
+          - "OpenTelemetry.*"
+      skiasharp:
+        patterns:
+          - "SkiaSharp*"
+      testing:
+        patterns:
+          - "MSTest*"
+          - "NSubstitute*"
+          - "Testcontainers.*"
+          - "dotnet-reportgenerator-globaltool"
+    ignore:
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Npgsql.*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "docker"
+    directories:
+      - "/Boilerplate.WebAPI"
+      - "/Boilerplate.Worker"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Istanbul"
+    cooldown:
+      default-days: 3
+    groups:
+      dotnet-images:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Istanbul"
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"

@@ -1,0 +1,41 @@
+.image-crop-viewport {
+	position: relative;
+	width: min(20rem, 100%);
+	aspect-ratio: 1;
+	overflow: hidden;
+	background-color: var(--bs-secondary-bg);
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+
+	&:active {
+		cursor: grabbing;
+	}
+
+	&:focus-visible {
+		outline: 0;
+		box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.5);
+	}
+}
+
+.image-crop-image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: none;
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+
+.image-crop-mask {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	box-shadow: 0 0 0 100vmax rgba(var(--bs-black-rgb), 0.5);
+	outline: 2px solid rgba(var(--bs-white-rgb), 0.85);
+	pointer-events: none;
+}
+
+.image-crop-zoom {
+	width: min(20rem, 100%);
+}

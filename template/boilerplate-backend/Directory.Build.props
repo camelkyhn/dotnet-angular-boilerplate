@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- #if TEMPLATE -->
+    <DefineConstants>$(DefineConstants);IMPERSONATION;EXTERNAL_LOGIN;ANNOUNCEMENTS;GEO</DefineConstants>
+    <!-- #endif -->
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,16 @@
+@if (applicationVariableService.isMaintenanceModeEnabled()) {
+	<div class="maintenance-banner bg-info-subtle text-info-emphasis border-bottom border-info-subtle" role="status" animate.enter="ui-expand-block-enter" animate.leave="ui-expand-block-leave" data-testid="maintenance-banner">
+		<div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+			<span class="d-flex align-items-center gap-2 small">
+				<i class="ti ti-tool fs-5" aria-hidden="true"></i>
+				<span class="text-break" data-testid="maintenance-banner-text">{{ message }}</span>
+			</span>
+			@if (canMakeChanges()) {
+				<a routerLink="/System/ApplicationVariable" class="btn btn-sm btn-info d-flex align-items-center gap-1" data-testid="maintenance-banner-variables">
+					<i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+					<span>{{ l("ApplicationVariables") }}</span>
+				</a>
+			}
+		</div>
+	</div>
+}

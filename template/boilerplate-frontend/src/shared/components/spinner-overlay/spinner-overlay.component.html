@@ -1,0 +1,10 @@
+@if (isVisible) {
+	<div class="ui-spinner-overlay" [class.ui-spinner-overlay-page]="isFullScreen" role="status" aria-live="polite" aria-atomic="true" [attr.aria-label]="message ?? l('Loading')" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">
+		<div class="ui-spinner-overlay-content d-flex align-items-center justify-content-center gap-2">
+			<span class="spinner-border text-primary" aria-hidden="true"></span>
+			@if (message) {
+				<span class="ui-spinner-overlay-message">{{message}}</span>
+			}
+		</div>
+	</div>
+}

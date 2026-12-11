@@ -1,0 +1,31 @@
+<form (ngSubmit)="save(createOrUpdateForm)" #createOrUpdateForm="ngForm" class="text-start">
+	<fieldset [disabled]="isSaving || isLoading">
+		<div class="mb-3">
+			<label for="roleId" class="form-label">{{l("Role")}}</label>
+			<app-select [items]="roleItems" [(ngModel)]="dto.roleId" (ngModelChange)="onRoleChange(permissionId)" name="roleId" #roleId="ngModel" required [isSearchable]="true" inputId="roleId" [ariaLabel]="l('Role')" [class.is-invalid]="FH.areErrorsVisible(roleId)"></app-select>
+			<app-validation-message [control]="roleId"></app-validation-message>
+		</div>
+
+		<div class="mb-3">
+			<label for="permissionId" class="form-label">{{l("Permission")}}</label>
+			<app-select [items]="permissionItems" [(ngModel)]="dto.permissionId" name="permissionId" #permissionId="ngModel" required [isSearchable]="true" inputId="permissionId" [ariaLabel]="l('Permission')" [class.is-invalid]="FH.areErrorsVisible(permissionId)"></app-select>
+			<app-validation-message [control]="permissionId"></app-validation-message>
+		</div>
+
+		@if (isLoading) {
+			<div class="d-flex align-items-center justify-content-center py-3" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">
+				<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+			</div>
+		}
+
+		<div class="d-flex justify-content-end align-items-center gap-2">
+			<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+			<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!createOrUpdateForm.valid || !isLoaded">
+				@if (isSaving) {
+					<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+				}
+				{{l("Save")}}
+			</button>
+		</div>
+	</fieldset>
+</form>

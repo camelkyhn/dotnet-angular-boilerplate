@@ -1,0 +1,25 @@
+<form (ngSubmit)="save(applicationVariableForm)" #applicationVariableForm="ngForm" class="text-start">
+	<fieldset [disabled]="isSaving">
+		@if (viewDto.applicationVariable.type === VariableType.Boolean) {
+			<div class="form-check form-switch mb-1">
+				<input [(ngModel)]="isOn" type="checkbox" role="switch" class="form-check-input" id="value" name="value" aria-describedby="valueHint">
+				<label class="form-check-label" for="value">{{l(isOn ? "On" : "Off")}}</label>
+			</div>
+		} @else {
+			<label for="value" class="form-label">{{l("Value")}}</label>
+			<textarea [(ngModel)]="text" class="form-control" id="value" name="value" rows="3" #value="ngModel" [class.is-invalid]="FH.areErrorsVisible(value)" [required]="isRequired" [minlength]="minLength" [maxlength]="maxLength" aria-describedby="valueHint"></textarea>
+			<app-validation-message [control]="value"></app-validation-message>
+		}
+		<div id="valueHint" class="form-text mb-3">{{hint}}</div>
+
+		<div class="d-flex justify-content-end align-items-center gap-2">
+			<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+			<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!applicationVariableForm.valid">
+				@if (isSaving) {
+					<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+				}
+				{{l("Save")}}
+			</button>
+		</div>
+	</fieldset>
+</form>

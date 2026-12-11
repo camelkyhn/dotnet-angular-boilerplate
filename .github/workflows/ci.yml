@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  tool:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Build
+      run: dotnet build -warnaserror
+    - name: Test
+      run: dotnet test --no-build
+
+  project:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: full
+            without: ""
+          - name: none
+            without: "--without impersonation,external-login,announcements,geo"
+
+    name: project (${{ matrix.name }})
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Setup Node.js
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: 24.22.3
+    - name: Install the Entity Framework Core tools
+      run: dotnet tool install --global dotnet-ef --version 11.0.1
+    - name: Create the project
+      run: dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ${{ runner.temp }} --no-git ${{ matrix.without }}
+    - name: Build the backend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: dotnet build -warnaserror
+    - name: Test the backend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: dotnet test --no-build
+    - name: Install the frontend dependencies
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm ci
+    - name: Check the icon subset
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: node scripts/tabler-icons.mjs --check
+    - name: Test the frontend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm test
+    - name: Build the frontend
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: npm run build

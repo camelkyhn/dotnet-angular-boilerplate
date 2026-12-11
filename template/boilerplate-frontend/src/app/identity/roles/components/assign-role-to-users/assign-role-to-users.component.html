@@ -1,0 +1,46 @@
+<div class="text-start">
+	<fieldset [disabled]="isSaving || isLoading">
+		<div class="d-flex align-items-center gap-2 mb-2">
+			<div class="position-relative flex-grow-1">
+				<i class="ti ti-search position-absolute top-50 start-0 translate-middle-y ms-3 text-body-secondary pe-none" aria-hidden="true"></i>
+				<input [(ngModel)]="searchText" (ngModelChange)="filterUserItems()" class="form-control ps-5" [placeholder]="l('Search')" type="search" id="userSearchText" name="userSearchText" [attr.aria-label]="l('Search')">
+			</div>
+			@if (!isSearchClear()) {
+				<button (click)="clearSearch()" class="btn btn-danger d-flex align-items-center gap-1" type="button" animate.enter="ui-expand-inline-enter" animate.leave="ui-expand-inline-leave" [attr.aria-label]="l('Clear')">
+					<i class="ti ti-trash" aria-hidden="true"></i>
+					<span class="d-none d-sm-inline fw-bold fs-7">{{l("Clear")}}</span>
+				</button>
+			}
+		</div>
+
+		@if (isLoading) {
+			<div class="assign-role-to-users-loading d-flex align-items-center justify-content-center border rounded">
+				<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+			</div>
+		} @else {
+			<div class="assign-role-to-users-list" animate.enter="ui-fade-enter">
+				<app-list [items]="visibleUserItems" [isMultipleSelection]="true" [itemTemplate]="userTemplate" [listLabel]="l('Users')"></app-list>
+			</div>
+		}
+
+		<div class="d-flex justify-content-between align-items-center gap-2 mt-3">
+			<span class="fs-7 text-muted" aria-live="polite">{{l("SelectedCount", getSelectedUserCount())}}</span>
+			<div class="d-flex align-items-center gap-2">
+				<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+				<button type="button" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!isLoaded" (click)="save()">
+					@if (isSaving) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					}
+					{{l("Save")}}
+				</button>
+			</div>
+		</div>
+	</fieldset>
+</div>
+
+<ng-template #userTemplate let-item="item" let-data="data">
+	<span class="d-flex flex-column text-break">
+		<span>{{item.label}}</span>
+		<span class="fs-7 text-muted">{{data.email}}</span>
+	</span>
+</ng-template>

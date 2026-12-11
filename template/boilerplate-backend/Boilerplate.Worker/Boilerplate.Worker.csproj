@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>.\..</DockerfileContext>
+    <UserSecretsId>5cc020d9-d2d4-4570-b818-9c37729178bd</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Boilerplate.Business\Boilerplate.Business.csproj" />
+  </ItemGroup>
+
+</Project>

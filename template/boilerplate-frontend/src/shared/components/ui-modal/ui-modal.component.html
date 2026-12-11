@@ -1,0 +1,93 @@
+@if (isOpen()) {
+	<div class="modal-backdrop show" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave"></div>
+	<div #modalElement [id]="modalId" class="modal ui-modal d-block show" [class.modal-static]="isStatic()" tabindex="-1" role="dialog" aria-modal="true" [attr.aria-labelledby]="labelledBy" [attr.aria-describedby]="describedBy" [attr.aria-busy]="isLoading()"
+		(mousedown)="onMouseDown($event)" (click)="onClick($event)" (keydown)="onKeyDown($event)" animate.enter="ui-drop-enter" (animate.leave)="onModalLeave($event)">
+		<div class="modal-dialog" [class]="dialogClassName">
+			<div #contentElement class="modal-content position-relative">
+				@if (isCloseButtonVisible) {
+					<button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-1" [attr.aria-label]="l('Close')" [disabled]="isLoading()" (click)="dismiss(dismissReason.Close)"></button>
+				}
+				@if (!isTyped && options.title) {
+					<div class="modal-header pe-5">
+						<h5 [id]="modalId + '-title'" class="modal-title">{{options.title}}</h5>
+					</div>
+				}
+				<div class="modal-body ui-modal-body" [class]="bodyClassName">
+					@if (isTyped) {
+						<div class="ui-modal-icon" [class]="iconColorClassName" aria-hidden="true">
+							<i class="ti" [class]="iconClassName"></i>
+						</div>
+					}
+					@if (options.imageUrl) {
+						<img class="img-fluid d-block mx-auto" [src]="options.imageUrl" [alt]="options.imageAlt ?? ''">
+					}
+					@if (isTyped && options.title) {
+						<h2 [id]="modalId + '-title'" class="ui-modal-title fs-4 fw-semibold mb-0">{{options.title}}</h2>
+					}
+					@if (options.text) {
+						<div [id]="modalId + '-text'" class="ui-modal-text">{{options.text}}</div>
+					}
+					@if (options.html) {
+						<div [id]="modalId + '-html'" class="ui-modal-html" [innerHTML]="options.html"></div>
+					}
+					@if (options.component || options.template) {
+						<div #contentContainerElement class="ui-modal-content"></div>
+					}
+					@if (options.input) {
+						<div class="text-start" [class.form-check]="options.input === 'checkbox'">
+							@switch (options.input) {
+								@case ("checkbox") {
+									<input #inputElement [id]="inputId" type="checkbox" class="form-check-input" [checked]="options.inputValue === true" [required]="options.isInputRequired === true" [disabled]="isLoading()"
+										[class.is-invalid]="validationMessage()" [attr.aria-invalid]="validationMessage() ? 'true' : null" [attr.aria-describedby]="modalId + '-validation'" (input)="resetValidationMessage()">
+									<label class="form-check-label" [for]="inputId">{{options.inputLabel ?? ""}}</label>
+								}
+								@case ("textarea") {
+									@if (options.inputLabel) {
+										<label class="form-label" [for]="inputId">{{options.inputLabel}}</label>
+									}
+									<textarea #inputElement [id]="inputId" class="form-control" rows="3" [placeholder]="options.inputPlaceholder ?? ''" [value]="inputText" [required]="options.isInputRequired === true" [disabled]="isLoading()"
+										[class.is-invalid]="validationMessage()" [attr.aria-invalid]="validationMessage() ? 'true' : null" [attr.aria-describedby]="modalId + '-validation'" (input)="resetValidationMessage()"></textarea>
+								}
+								@case ("select") {
+									@if (options.inputLabel) {
+										<label class="form-label" [for]="inputId">{{options.inputLabel}}</label>
+									}
+									<select #inputElement [id]="inputId" class="form-select" [required]="options.isInputRequired === true" [disabled]="isLoading()"
+										[class.is-invalid]="validationMessage()" [attr.aria-invalid]="validationMessage() ? 'true' : null" [attr.aria-describedby]="modalId + '-validation'" (input)="resetValidationMessage()">
+										<option value="" disabled hidden [selected]="selectedOptionIndex < 0">{{options.inputPlaceholder ?? ""}}</option>
+										@for (inputOption of options.inputOptions ?? []; track $index) {
+											<option [value]="$index" [selected]="$index === selectedOptionIndex">{{inputOption.label}}</option>
+										}
+									</select>
+								}
+								@default {
+									@if (options.inputLabel) {
+										<label class="form-label" [for]="inputId">{{options.inputLabel}}</label>
+									}
+									<input #inputElement [id]="inputId" [type]="options.input" class="form-control" [placeholder]="options.inputPlaceholder ?? ''" [value]="inputText" [required]="options.isInputRequired === true" [disabled]="isLoading()"
+										[class.is-invalid]="validationMessage()" [attr.aria-invalid]="validationMessage() ? 'true' : null" [attr.aria-describedby]="modalId + '-validation'" (input)="resetValidationMessage()">
+								}
+							}
+						</div>
+					}
+					<div [id]="modalId + '-validation'" class="invalid-feedback ui-modal-validation-message" [class.d-block]="validationMessage()" role="alert">{{validationMessage()}}</div>
+				</div>
+				@if (buttons.length > 0) {
+					<div class="modal-footer" [class.justify-content-center]="isTyped" [class.border-top-0]="isTyped" [class.pt-0]="isTyped">
+						@for (button of buttons; track button.name) {
+							<button type="button" [class]="'btn ui-modal-' + button.name + ' ' + button.className" [disabled]="isLoading()" (click)="button.action()">{{button.text}}</button>
+						}
+					</div>
+				}
+				@if (options.footerText) {
+					<div class="ui-modal-footer-text border-top px-3 py-2 small text-body-secondary" [class.text-center]="isTyped">{{options.footerText}}</div>
+				}
+				@if (isTimerProgressBarVisible) {
+					<div class="ui-modal-timer bg-body-secondary" aria-hidden="true">
+						<div #timerProgressBarElement class="ui-modal-timer-bar bg-primary"></div>
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+}

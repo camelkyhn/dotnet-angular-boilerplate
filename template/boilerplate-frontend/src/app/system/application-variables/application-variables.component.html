@@ -1,0 +1,10 @@
+<ng-template #variableTemplate let-columnValue="columnValue" let-rowData="rowData">
+	<div class="d-flex flex-column">
+		<span class="fw-semibold" data-testid="application-variable-name">{{columnValue}}</span>
+		<span class="fs-7 text-body-secondary" data-testid="application-variable-hint">{{getHint(rowData.applicationVariable.key)}}</span>
+	</div>
+</ng-template>
+
+@if (isGranted(PermissionConsts.SystemApplicationVariableGetList)) {
+	<app-data-table [dataTable]="dataTable" [isStackedOnSmallScreen]="true" data-testid="application-variables"></app-data-table>
+}

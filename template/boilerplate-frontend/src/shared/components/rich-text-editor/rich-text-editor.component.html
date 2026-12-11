@@ -1,0 +1,42 @@
+<div class="rich-text-editor border rounded" [class.is-invalid]="isInvalid" [class.rich-text-editor-disabled]="isDisabled">
+	<div class="rich-text-editor-toolbar d-flex flex-wrap align-items-center gap-1 p-1 border-bottom bg-body-tertiary rounded-top" [id]="toolbarId" role="toolbar" [attr.aria-label]="l('Formatting')" [attr.aria-controls]="inputId">
+		@for (buttonGroup of buttonGroups; track $index) {
+			<div class="btn-group btn-group-sm" role="group">
+				@for (button of buttonGroup; track button.attributeName) {
+					<button type="button" class="btn btn-outline-secondary border-0" [class.active]="isAttributeActive(button.attributeName)" [attr.aria-pressed]="isAttributeActive(button.attributeName)" [disabled]="isDisabled" (mousedown)="$event.preventDefault()" (click)="toggleAttribute(button.attributeName)" [attr.aria-label]="l(button.labelKey)" [appTooltip]="l(button.labelKey)"><i class="ti" [class]="button.iconClassName" aria-hidden="true"></i></button>
+				}
+			</div>
+			<span class="vr my-1" aria-hidden="true"></span>
+		}
+		<div class="btn-group btn-group-sm" role="group">
+			<button type="button" class="btn btn-outline-secondary border-0" [class.active]="isAttributeActive('href')" [attr.aria-pressed]="isAttributeActive('href')" [disabled]="isDisabled" (mousedown)="$event.preventDefault()" (click)="openLinkForm()" [attr.aria-label]="l('Link')" [appTooltip]="l('Link')"><i class="ti ti-link" aria-hidden="true"></i></button>
+			@if (uploadImage) {
+				<button type="button" class="btn btn-outline-secondary border-0" [disabled]="isUploading || isDisabled" (mousedown)="$event.preventDefault()" (click)="openImagePicker()" [attr.aria-label]="l('Image')" [appTooltip]="l('Image')">
+					@if (isUploading) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					} @else {
+						<i class="ti ti-photo" aria-hidden="true"></i>
+					}
+				</button>
+			}
+			<button type="button" class="btn btn-outline-secondary border-0" [disabled]="isDisabled" (mousedown)="$event.preventDefault()" (click)="clearFormatting()" [attr.aria-label]="l('ClearFormatting')" [appTooltip]="l('ClearFormatting')"><i class="ti ti-clear-formatting" aria-hidden="true"></i></button>
+		</div>
+	</div>
+	@if (isLinkFormVisible) {
+		<div class="ui-expand-block border-bottom" animate.enter="ui-expand-block-enter" animate.leave="ui-expand-block-leave">
+			<div>
+				<div class="d-flex flex-wrap align-items-center gap-2 p-2">
+					<label class="visually-hidden" [for]="linkInputId">{{l("WebAddress")}}</label>
+					<input #linkInput [(ngModel)]="linkUrl" [ngModelOptions]="{standalone: true}" type="url" class="form-control form-control-sm flex-grow-1 w-auto" [id]="linkInputId" placeholder="https://" (keydown.enter)="$event.preventDefault(); applyLink()" (keydown.escape)="closeLinkForm()">
+					<div class="d-flex gap-1">
+						<button type="button" class="btn btn-sm btn-primary" (click)="applyLink()">{{l("Apply")}}</button>
+						<button type="button" class="btn btn-sm btn-outline-danger" (click)="removeLink()" [attr.aria-label]="l('RemoveLink')" [appTooltip]="l('RemoveLink')"><i class="ti ti-unlink" aria-hidden="true"></i></button>
+						<button type="button" class="btn btn-sm btn-outline-secondary" (click)="closeLinkForm()">{{l("Cancel")}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	}
+	<trix-editor #editor class="rich-text-editor-content rich-text" [attr.id]="inputId" [attr.toolbar]="toolbarId" [attr.placeholder]="placeholder" [attr.aria-label]="ariaLabel" aria-multiline="true"></trix-editor>
+	<input #imageInput type="file" class="d-none" [accept]="imageContentTypes" (change)="onImageSelected()" tabindex="-1" aria-hidden="true">
+</div>

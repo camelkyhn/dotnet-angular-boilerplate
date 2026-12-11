@@ -1,0 +1,36 @@
+.ui-tooltip {
+	--bs-tooltip-max-width: min(20rem, calc(100vw - 1rem));
+	--bs-tooltip-margin: 0.25rem;
+
+	&.fade {
+		transition: opacity 0.3s ease-out;
+
+		&:not(.show) {
+			transition-timing-function: ease-in;
+		}
+	}
+
+	.tooltip-inner {
+		max-height: calc(100vh - 2rem);
+		overflow-y: auto;
+		overflow-wrap: anywhere;
+		text-align: start;
+		white-space: normal;
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ui-tooltip.fade {
+		transition: none;
+	}
+}

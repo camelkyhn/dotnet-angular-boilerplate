@@ -1,0 +1,122 @@
+/* Expand Inline */
+
+.ui-expand-inline-enter,
+.ui-expand-inline-leave {
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.ui-expand-inline-enter {
+	animation: ui-expand-inline 0.3s ease-out;
+}
+
+.ui-expand-inline-leave {
+	animation: ui-expand-inline 0.3s ease-in reverse;
+}
+
+@keyframes ui-expand-inline {
+	from {
+		opacity: 0;
+		transform: scale(0.8);
+		max-width: 0;
+		margin-inline-start: -0.5rem;
+		padding-inline: 0;
+		border-inline-width: 0;
+	}
+
+	to {
+		max-width: 12rem;
+	}
+}
+
+/* Expand Block */
+
+.ui-expand-block {
+	display: grid;
+	grid-template-rows: 1fr;
+}
+
+.ui-expand-block > * {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.ui-expand-block-enter {
+	animation: ui-expand-block 0.3s ease-out;
+}
+
+.ui-expand-block-leave {
+	animation: ui-expand-block 0.3s ease-in reverse;
+}
+
+@keyframes ui-expand-block {
+	from {
+		opacity: 0;
+		grid-template-rows: 0fr;
+	}
+
+	to {
+		grid-template-rows: 1fr;
+	}
+}
+
+/* Fade */
+
+.ui-fade-enter {
+	animation: ui-fade 0.3s ease-out;
+}
+
+.ui-fade-leave {
+	animation: ui-fade 0.3s ease-in reverse;
+}
+
+@keyframes ui-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* Drop */
+
+.ui-drop-enter {
+	animation: ui-drop 0.3s ease-out;
+}
+
+.ui-drop-leave {
+	animation: ui-drop 0.3s ease-in reverse;
+}
+
+@keyframes ui-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-50px);
+	}
+}
+
+/* Turn */
+
+.ui-turn-enter {
+	display: inline-block;
+	animation: ui-turn 0.3s ease-out;
+}
+
+@keyframes ui-turn {
+	from {
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.6);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ui-expand-inline-enter,
+	.ui-expand-inline-leave,
+	.ui-expand-block-enter,
+	.ui-expand-block-leave,
+	.ui-fade-enter,
+	.ui-fade-leave,
+	.ui-drop-enter,
+	.ui-drop-leave,
+	.ui-turn-enter {
+		animation: none;
+	}
+}

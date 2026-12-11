@@ -1,0 +1,19 @@
+:host {
+	display: inline-flex;
+	flex-shrink: 0;
+	vertical-align: middle;
+}
+
+.app-avatar {
+	flex-shrink: 0;
+	line-height: 1;
+	user-select: none;
+}
+
+.app-avatar-image {
+	object-fit: cover;
+}
+
+.app-avatar-initials::before {
+	content: attr(data-initials);
+}

@@ -1,0 +1,17 @@
+<div class="d-flex align-items-start gap-2">
+	<span class="notification-item-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" [class]="'bg-' + color + '-subtle text-' + color + '-emphasis'" aria-hidden="true">
+		<i class="ti" [class]="iconClassName"></i>
+	</span>
+	<div class="notification-item-content flex-grow-1 min-w-0" [class.notification-item-content-inline]="!isCompact">
+		<p class="notification-item-title mb-0 text-break" [class.fw-semibold]="isUnread" [class.notification-item-clamp]="isCompact" data-testid="notification-text">{{title}}</p>
+		<!-- #if ANNOUNCEMENTS -->
+		@if (summary) {
+			<p class="notification-item-summary mb-0 fs-7 text-body-secondary text-truncate" data-testid="notification-summary">{{summary}}</p>
+		}
+		<!-- #endif -->
+		<time class="notification-item-time fs-7 text-body-secondary text-nowrap" [attr.datetime]="notification.notification.creationTime.toISOString()">{{timeText}}</time>
+	</div>
+	@if (isUnread) {
+		<span class="notification-item-unread rounded-circle bg-primary flex-shrink-0 mt-2" animate.leave="ui-fade-leave" data-testid="notification-unread"><span class="visually-hidden">{{l("Unread")}}</span></span>
+	}
+</div>

@@ -1,0 +1,134 @@
+:host {
+	display: block;
+}
+
+.ui-select-trigger {
+	min-height: calc(1.5em + 0.75rem + calc(var(--bs-border-width) * 2));
+	cursor: pointer;
+
+	&:disabled {
+		cursor: default;
+	}
+}
+
+.ui-select-trigger.form-select-sm {
+	min-height: calc(1.5em + 0.5rem + calc(var(--bs-border-width) * 2));
+}
+
+.ui-select-trigger.form-select-lg {
+	min-height: calc(1.5em + 1rem + calc(var(--bs-border-width) * 2));
+}
+
+.ui-select-value,
+.ui-select-placeholder {
+	min-width: 0;
+}
+
+.ui-select-placeholder {
+	color: var(--bs-secondary-color);
+}
+
+:host(.is-invalid) .ui-select-trigger {
+	border-color: var(--bs-form-invalid-border-color);
+
+	&:focus {
+		box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+	}
+}
+
+.ui-select-menu {
+	--bs-dropdown-link-hover-bg: var(--bs-secondary-bg);
+	--bs-dropdown-link-hover-color: var(--bs-emphasis-color);
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 1060;
+	width: max-content;
+	min-width: 100%;
+	margin-top: 0.125rem !important;
+	overflow: hidden;
+
+	&.ui-select-menu-end {
+		right: 0;
+		left: auto;
+	}
+
+	&.ui-select-menu-up {
+		top: auto;
+		bottom: 100%;
+		margin-top: 0 !important;
+		margin-bottom: 0.125rem !important;
+	}
+}
+
+.ui-select-options {
+	max-height: 16rem;
+	overflow-y: auto;
+}
+
+.ui-select-search-input {
+	padding-left: 2rem;
+}
+
+.ui-select-trigger-clearable {
+	padding-right: 4rem;
+}
+
+.ui-select-clear {
+	position: absolute;
+	top: 50%;
+	right: 2.25rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	transform: translateY(-50%);
+	color: var(--bs-secondary-color);
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--bs-emphasis-color);
+	}
+}
+
+.ui-select-option {
+	cursor: pointer;
+	white-space: normal;
+
+	&.ui-select-option-selected {
+		background-color: var(--bs-primary-bg-subtle);
+		color: var(--bs-primary-text-emphasis);
+	}
+
+	&.ui-select-option-active {
+		background-color: var(--bs-dropdown-link-hover-bg);
+		color: var(--bs-dropdown-link-hover-color);
+	}
+
+	&.ui-select-option-selected.ui-select-option-active {
+		background-color: var(--bs-primary-border-subtle);
+		color: var(--bs-emphasis-color);
+	}
+}
+
+.ui-select-option-description {
+	color: var(--bs-secondary-color);
+}
+
+.ui-select-option-mark {
+	color: var(--bs-primary-text-emphasis);
+}
+
+.ui-select-option-active .ui-select-option-mark {
+	color: inherit;
+}
+
+.ui-select-check {
+	display: inline-block;
+	pointer-events: none;
+
+	&.ui-select-check-checked {
+		--bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+		background-color: var(--bs-primary);
+		border-color: var(--bs-primary);
+	}
+}

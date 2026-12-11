@@ -1,0 +1,40 @@
+<div class="text-start">
+	<fieldset [disabled]="isSaving || isLoading">
+		<p class="assign-permission-to-roles-name fw-bold text-break mb-2">{{permission.name}}</p>
+		<div class="d-flex align-items-center gap-2 mb-2">
+			<div class="position-relative flex-grow-1">
+				<i class="ti ti-search position-absolute top-50 start-0 translate-middle-y ms-3 text-body-secondary pe-none" aria-hidden="true"></i>
+				<input [(ngModel)]="searchText" (ngModelChange)="filterRoleItems()" class="form-control ps-5" [placeholder]="l('Search')" type="search" id="roleSearchText" name="roleSearchText" [attr.aria-label]="l('Search')">
+			</div>
+			@if (!isSearchClear()) {
+				<button (click)="clearSearch()" class="btn btn-danger d-flex align-items-center gap-1" type="button" animate.enter="ui-expand-inline-enter" animate.leave="ui-expand-inline-leave" [attr.aria-label]="l('Clear')">
+					<i class="ti ti-trash" aria-hidden="true"></i>
+					<span class="d-none d-sm-inline fw-bold fs-7">{{l("Clear")}}</span>
+				</button>
+			}
+		</div>
+
+		@if (isLoading) {
+			<div class="assign-permission-to-roles-loading d-flex align-items-center justify-content-center border rounded">
+				<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+			</div>
+		} @else {
+			<div class="assign-permission-to-roles-list" animate.enter="ui-fade-enter">
+				<app-list [items]="visibleRoleItems" [isMultipleSelection]="true" [listLabel]="l('Roles')"></app-list>
+			</div>
+		}
+
+		<div class="d-flex justify-content-between align-items-center gap-2 mt-3">
+			<span class="fs-7 text-muted" aria-live="polite">{{l("SelectedCount", getSelectedRoleCount())}}</span>
+			<div class="d-flex align-items-center gap-2">
+				<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+				<button type="button" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!isLoaded" (click)="save()">
+					@if (isSaving) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					}
+					{{l("Save")}}
+				</button>
+			</div>
+		</div>
+	</fieldset>
+</div>

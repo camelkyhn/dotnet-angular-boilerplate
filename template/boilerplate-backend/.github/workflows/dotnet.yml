@@ -1,0 +1,54 @@
+name: .NET
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Restore dependencies
+      run: dotnet restore
+    - name: Check vulnerable packages
+      run: |
+        dotnet list package --vulnerable --include-transitive | tee vulnerable-packages.txt
+        ! grep -q "has the following vulnerable packages" vulnerable-packages.txt
+    - name: Build
+      run: dotnet build --no-restore -warnaserror
+    - name: Test
+      run: dotnet test --no-build --verbosity normal --settings coverage.runsettings --collect "Code Coverage" --results-directory TestResults
+    - name: Create the coverage report
+      run: |
+        dotnet tool restore
+        dotnet reportgenerator -reports:"TestResults/**/*.cobertura.xml" -targetdir:TestResults/CoverageReport -reporttypes:"Html;MarkdownSummaryGithub"
+        cat TestResults/CoverageReport/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+    - name: Upload the coverage report
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: coverage-report
+        path: TestResults/CoverageReport
+        retention-days: 7
+
+  docker:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Build the API image
+      run: docker build --file Boilerplate.WebAPI/Dockerfile .
+    - name: Build the worker image
+      run: docker build --file Boilerplate.Worker/Dockerfile .

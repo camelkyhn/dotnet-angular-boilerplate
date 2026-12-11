@@ -1,0 +1,75 @@
+.entity-history-record-loading,
+.entity-history-record-empty {
+	height: 5rem;
+}
+
+.entity-history-record-timeline {
+	max-height: min(22rem, 45vh);
+	overflow-y: auto;
+	padding-right: 0.25rem;
+}
+
+.entity-history-record-item {
+	padding: 0.75rem;
+	border: 1px solid var(--bs-border-color);
+	border-radius: var(--bs-border-radius);
+	background: var(--bs-body-bg);
+}
+
+.entity-history-record-item + .entity-history-record-item {
+	margin-top: 0.5rem;
+}
+
+.entity-history-record-changes {
+	margin-top: 0.625rem;
+	padding-top: 0.625rem;
+	border-top: 1px solid var(--bs-border-color);
+}
+
+.entity-history-record-change {
+	display: grid;
+	grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: start;
+	gap: 0.5rem;
+}
+
+.entity-history-record-change + .entity-history-record-change {
+	margin-top: 0.375rem;
+}
+
+.entity-history-record-value {
+	overflow-wrap: anywhere;
+}
+
+.entity-history-record-old-value {
+	text-decoration: line-through;
+	text-decoration-color: var(--bs-secondary-color);
+}
+
+.entity-history-record-arrow {
+	margin-top: 0.25rem;
+}
+
+@media (max-width: 575.98px) {
+	.entity-history-record-change {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.125rem;
+	}
+
+	.entity-history-record-property {
+		margin-bottom: 0.125rem;
+	}
+
+	.entity-history-record-old-value {
+		grid-row: 2;
+	}
+
+	.entity-history-record-arrow {
+		display: none;
+	}
+
+	.entity-history-record-new-value::before {
+		content: "→ ";
+		color: var(--bs-secondary-color);
+	}
+}

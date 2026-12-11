@@ -1,0 +1,115 @@
+<form (ngSubmit)="save(createOrUpdateForm)" #createOrUpdateForm="ngForm" class="text-start">
+	<fieldset [disabled]="isSaving">
+		<div class="row g-3 mb-3">
+			<div class="col-12 col-md-6">
+				<label for="firstName" class="form-label">{{l("FirstName")}}</label>
+				<input [(ngModel)]="dto.firstName" type="text" class="form-control" id="firstName" name="firstName" #firstName="ngModel" [class.is-invalid]="FH.areErrorsVisible(firstName)" required [minlength]="MinLengths.TinyText" [maxlength]="MaxLengths.TinyText">
+				<app-validation-message [control]="firstName"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-6">
+				<label for="lastName" class="form-label">{{l("LastName")}}</label>
+				<input [(ngModel)]="dto.lastName" type="text" class="form-control" id="lastName" name="lastName" #lastName="ngModel" [class.is-invalid]="FH.areErrorsVisible(lastName)" required [minlength]="MinLengths.TinyText" [maxlength]="MaxLengths.TinyText">
+				<app-validation-message [control]="lastName"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-6">
+				<label for="userName" class="form-label">{{l("UserName")}}</label>
+				<input [(ngModel)]="dto.userName" type="text" class="form-control" id="userName" name="userName" #userName="ngModel" [class.is-invalid]="FH.areErrorsVisible(userName)" required [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText" autocomplete="off">
+				<app-validation-message [control]="userName"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-6">
+				<label for="email" class="form-label">{{l("Email")}}</label>
+				<input [(ngModel)]="dto.email" type="email" class="form-control" id="email" name="email" #email="ngModel" [class.is-invalid]="FH.areErrorsVisible(email)" required email [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText" autocomplete="off">
+				<app-validation-message [control]="email"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-6">
+				<label for="phoneNumber" class="form-label">{{l("PhoneNumber")}}</label>
+				<input [(ngModel)]="dto.phoneNumber" type="tel" class="form-control" id="phoneNumber" name="phoneNumber" #phoneNumber="ngModel" [class.is-invalid]="FH.areErrorsVisible(phoneNumber)" [maxlength]="MaxLengths.TinyText">
+				<app-validation-message [control]="phoneNumber"></app-validation-message>
+			</div>
+			<div class="col-12 col-md-6">
+				<label for="password" class="form-label">{{l("Password")}}</label>
+				<input [(ngModel)]="dto.password" type="password" class="form-control" id="password" name="password" #password="ngModel" [class.is-invalid]="FH.areErrorsVisible(password)" [required]="isNew()" appPasswordRule [minlength]="MinLengths.PasswordText" [maxlength]="MaxLengths.PasswordText" autocomplete="new-password" [attr.aria-describedby]="isNew() ? null : 'passwordHint'">
+				@if (!isNew()) {
+					<div id="passwordHint" class="form-text">{{l("PasswordKeepHint")}}</div>
+				}
+				<app-validation-message [control]="password"></app-validation-message>
+			</div>
+		</div>
+
+		<fieldset class="border rounded px-3 pt-2 pb-3 mb-3">
+			<legend class="float-none w-auto fs-6 fw-bold px-1 mb-1">{{l("Settings")}}</legend>
+			<div class="row g-2">
+				<div class="col-12 col-md-6">
+					<div class="form-check form-switch">
+						<input [(ngModel)]="dto.isEmailConfirmed" class="form-check-input" type="checkbox" role="switch" id="isEmailConfirmed" name="isEmailConfirmed">
+						<label class="form-check-label" for="isEmailConfirmed">{{l("EmailConfirmed")}}</label>
+					</div>
+				</div>
+				<div class="col-12 col-md-6">
+					<div class="form-check form-switch">
+						<input [(ngModel)]="dto.isPhoneNumberConfirmed" class="form-check-input" type="checkbox" role="switch" id="isPhoneNumberConfirmed" name="isPhoneNumberConfirmed">
+						<label class="form-check-label" for="isPhoneNumberConfirmed">{{l("PhoneNumberConfirmed")}}</label>
+					</div>
+				</div>
+				<div class="col-12 col-md-6">
+					<div class="form-check form-switch">
+						<input [(ngModel)]="dto.isEmailEnabled" class="form-check-input" type="checkbox" role="switch" id="isEmailEnabled" name="isEmailEnabled">
+						<label class="form-check-label" for="isEmailEnabled">{{l("EmailNotifications")}}</label>
+					</div>
+				</div>
+				<div class="col-12 col-md-6">
+					<div class="form-check form-switch">
+						<input [(ngModel)]="dto.isSmsEnabled" class="form-check-input" type="checkbox" role="switch" id="isSmsEnabled" name="isSmsEnabled">
+						<label class="form-check-label" for="isSmsEnabled">{{l("SmsNotifications")}}</label>
+					</div>
+				</div>
+				<div class="col-12 col-md-6">
+					<div class="form-check form-switch">
+						<input [(ngModel)]="dto.isLockoutEnabled" class="form-check-input" type="checkbox" role="switch" id="isLockoutEnabled" name="isLockoutEnabled">
+						<label class="form-check-label" for="isLockoutEnabled">{{l("LockoutEnabled")}}</label>
+					</div>
+				</div>
+			</div>
+		</fieldset>
+
+		@if (isLocked || hasFailedLogins()) {
+			<div class="user-form-lockout alert alert-warning d-flex flex-column gap-2 mb-3" role="status">
+				<div class="d-flex align-items-center gap-2">
+					<i class="ti ti-lock" aria-hidden="true"></i>
+					@if (isLocked) {
+						<span>{{l("LockedUntil", (user.lockoutEnd | date: "yyyy-MM-dd HH:mm"))}}</span>
+					} @else {
+						<span>{{l("FailedLoginCount", user.accessFailedCount)}}</span>
+					}
+				</div>
+				<div class="form-check mb-0">
+					<input [(ngModel)]="dto.isLockoutCleared" class="form-check-input" type="checkbox" id="isLockoutCleared" name="isLockoutCleared">
+					<label class="form-check-label" for="isLockoutCleared">{{l("ClearLockout")}}</label>
+				</div>
+			</div>
+		}
+
+		@if (user?.isTwoFactorEnabled) {
+			<div class="user-form-two-factor alert alert-info d-flex flex-column gap-2 mb-3" role="status">
+				<div class="d-flex align-items-center gap-2">
+					<i class="ti ti-shield-check" aria-hidden="true"></i>
+					<span>{{l("TwoFactorAuthentication")}}: {{l("TwoFactorAuthenticationOn")}}</span>
+				</div>
+				<div class="form-check mb-0">
+					<input [(ngModel)]="dto.isTwoFactorCleared" class="form-check-input" type="checkbox" id="isTwoFactorCleared" name="isTwoFactorCleared">
+					<label class="form-check-label" for="isTwoFactorCleared">{{l("ClearTwoFactor")}}</label>
+				</div>
+			</div>
+		}
+
+		<div class="d-flex justify-content-end align-items-center gap-2">
+			<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+			<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!createOrUpdateForm.valid">
+				@if (isSaving) {
+					<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+				}
+				{{l("Save")}}
+			</button>
+		</div>
+	</fieldset>
+</form>

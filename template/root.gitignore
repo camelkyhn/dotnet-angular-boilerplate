@@ -1,0 +1,12 @@
+# Backend
+boilerplate-backend/
+
+# Frontend
+boilerplate-frontend/
+
+# Container data
+.containers/
+.env
+
+# Local claude settings
+.claude/settings.local.json

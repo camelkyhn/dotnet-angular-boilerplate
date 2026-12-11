@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DotnetAngularBoilerplate/DotnetAngularBoilerplate.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DotnetAngularBoilerplate.Tests/DotnetAngularBoilerplate.Tests.csproj" />
+  </Folder>
+</Solution>

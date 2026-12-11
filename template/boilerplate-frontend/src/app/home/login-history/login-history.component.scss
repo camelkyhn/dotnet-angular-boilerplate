@@ -1,0 +1,13 @@
+.login-history-page {
+	max-width: 64rem;
+}
+
+.login-history-filter {
+	width: 100%;
+}
+
+@media (min-width: 576px) {
+	.login-history-filter {
+		width: 14rem;
+	}
+}

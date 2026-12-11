@@ -1,0 +1,247 @@
+Id	Code	Name
+1	AF	Afghanistan
+2	AX	Aland Islands
+3	AL	Albania
+4	DZ	Algeria
+5	AS	American Samoa
+6	AD	Andorra
+7	AO	Angola
+8	AI	Anguilla
+9	AG	Antigua and Barbuda
+10	AR	Argentina
+11	AM	Armenia
+12	AW	Aruba
+13	AU	Australia
+14	AT	Austria
+15	AZ	Azerbaijan
+16	BS	Bahamas
+17	BH	Bahrain
+18	BD	Bangladesh
+19	BB	Barbados
+20	BY	Belarus
+21	BE	Belgium
+22	BZ	Belize
+23	BJ	Benin
+24	BM	Bermuda
+25	BT	Bhutan
+26	BO	Bolivia
+27	BQ	Bonaire, Saint Eustatius and Saba 
+28	BA	Bosnia and Herzegovina
+29	BW	Botswana
+30	BR	Brazil
+31	IO	British Indian Ocean Territory
+32	VG	British Virgin Islands
+33	BN	Brunei
+34	BG	Bulgaria
+35	BF	Burkina Faso
+36	BI	Burundi
+37	CV	Cabo Verde
+38	KH	Cambodia
+39	CM	Cameroon
+40	CA	Canada
+41	KY	Cayman Islands
+42	CF	Central African Republic
+43	TD	Chad
+44	CL	Chile
+45	CN	China
+46	CX	Christmas Island
+47	CC	Cocos Islands
+48	CO	Colombia
+49	KM	Comoros
+50	CK	Cook Islands
+51	CR	Costa Rica
+52	HR	Croatia
+53	CU	Cuba
+54	CW	Curacao
+55	CY	Cyprus
+56	CZ	Czechia
+57	CD	Democratic Republic of the Congo
+58	DK	Denmark
+59	DJ	Djibouti
+60	DM	Dominica
+61	DO	Dominican Republic
+62	EC	Ecuador
+63	EG	Egypt
+64	SV	El Salvador
+65	GQ	Equatorial Guinea
+66	ER	Eritrea
+67	EE	Estonia
+68	SZ	Eswatini
+69	ET	Ethiopia
+70	FK	Falkland Islands
+71	FO	Faroe Islands
+72	FJ	Fiji
+73	FI	Finland
+74	FR	France
+75	GF	French Guiana
+76	PF	French Polynesia
+77	TF	French Southern Territories
+78	GA	Gabon
+79	GM	Gambia
+80	GE	Georgia
+81	DE	Germany
+82	GH	Ghana
+83	GI	Gibraltar
+84	GR	Greece
+85	GL	Greenland
+86	GD	Grenada
+87	GP	Guadeloupe
+88	GU	Guam
+89	GT	Guatemala
+90	GG	Guernsey
+91	GN	Guinea
+92	GW	Guinea-Bissau
+93	GY	Guyana
+94	HT	Haiti
+95	HN	Honduras
+96	HK	Hong Kong
+97	HU	Hungary
+98	IS	Iceland
+99	IN	India
+100	ID	Indonesia
+101	IR	Iran
+102	IQ	Iraq
+103	IE	Ireland
+104	IM	Isle of Man
+105	IL	Israel
+106	IT	Italy
+107	CI	Ivory Coast
+108	JM	Jamaica
+109	JP	Japan
+110	JE	Jersey
+111	JO	Jordan
+112	KZ	Kazakhstan
+113	KE	Kenya
+114	KI	Kiribati
+115	XK	Kosovo
+116	KW	Kuwait
+117	KG	Kyrgyzstan
+118	LA	Laos
+119	LV	Latvia
+120	LB	Lebanon
+121	LS	Lesotho
+122	LR	Liberia
+123	LY	Libya
+124	LI	Liechtenstein
+125	LT	Lithuania
+126	LU	Luxembourg
+127	MO	Macao
+128	MG	Madagascar
+129	MW	Malawi
+130	MY	Malaysia
+131	MV	Maldives
+132	ML	Mali
+133	MT	Malta
+134	MH	Marshall Islands
+135	MQ	Martinique
+136	MR	Mauritania
+137	MU	Mauritius
+138	YT	Mayotte
+139	MX	Mexico
+140	FM	Micronesia
+141	MD	Moldova
+142	MC	Monaco
+143	MN	Mongolia
+144	ME	Montenegro
+145	MS	Montserrat
+146	MA	Morocco
+147	MZ	Mozambique
+148	MM	Myanmar
+149	NA	Namibia
+150	NR	Nauru
+151	NP	Nepal
+152	NC	New Caledonia
+153	NZ	New Zealand
+154	NI	Nicaragua
+155	NE	Niger
+156	NG	Nigeria
+157	NU	Niue
+158	NF	Norfolk Island
+159	KP	North Korea
+160	MK	North Macedonia
+161	MP	Northern Mariana Islands
+162	NO	Norway
+163	OM	Oman
+164	PK	Pakistan
+165	PW	Palau
+166	PS	Palestinian Territory
+167	PA	Panama
+168	PG	Papua New Guinea
+169	PY	Paraguay
+170	PE	Peru
+171	PH	Philippines
+172	PN	Pitcairn
+173	PL	Poland
+174	PT	Portugal
+175	PR	Puerto Rico
+176	QA	Qatar
+177	CG	Republic of the Congo
+178	RE	Reunion
+179	RO	Romania
+180	RU	Russia
+181	RW	Rwanda
+182	BL	Saint Barthelemy
+183	SH	Saint Helena
+184	KN	Saint Kitts and Nevis
+185	LC	Saint Lucia
+186	MF	Saint Martin
+187	PM	Saint Pierre and Miquelon
+188	VC	Saint Vincent and the Grenadines
+189	WS	Samoa
+190	SM	San Marino
+191	ST	Sao Tome and Principe
+192	SA	Saudi Arabia
+193	SN	Senegal
+194	RS	Serbia
+195	SC	Seychelles
+196	SL	Sierra Leone
+197	SG	Singapore
+198	SX	Sint Maarten
+199	SK	Slovakia
+200	SI	Slovenia
+201	SB	Solomon Islands
+202	SO	Somalia
+203	ZA	South Africa
+204	GS	South Georgia and the South Sandwich Islands
+205	KR	South Korea
+206	SS	South Sudan
+207	ES	Spain
+208	LK	Sri Lanka
+209	SD	Sudan
+210	SR	Suriname
+211	SJ	Svalbard and Jan Mayen
+212	SE	Sweden
+213	CH	Switzerland
+214	SY	Syria
+215	TW	Taiwan
+216	TJ	Tajikistan
+217	TZ	Tanzania
+218	TH	Thailand
+219	NL	The Netherlands
+220	TL	Timor Leste
+221	TG	Togo
+222	TK	Tokelau
+223	TO	Tonga
+224	TT	Trinidad and Tobago
+225	TN	Tunisia
+226	TR	Turkey
+227	TM	Turkmenistan
+228	TC	Turks and Caicos Islands
+229	TV	Tuvalu
+230	VI	U.S. Virgin Islands
+231	UG	Uganda
+232	UA	Ukraine
+233	AE	United Arab Emirates
+234	GB	United Kingdom
+235	US	United States
+236	UY	Uruguay
+237	UZ	Uzbekistan
+238	VU	Vanuatu
+239	VA	Vatican
+240	VE	Venezuela
+241	VN	Vietnam
+242	WF	Wallis and Futuna
+243	EH	Western Sahara
+244	YE	Yemen
+245	ZM	Zambia
+246	ZW	Zimbabwe

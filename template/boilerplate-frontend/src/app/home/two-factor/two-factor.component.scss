@@ -1,0 +1,39 @@
+.two-factor-page {
+	max-width: 40rem;
+}
+
+.two-factor-steps {
+	padding-left: 1.25rem;
+
+	> li::marker {
+		font-weight: 600;
+	}
+}
+
+.two-factor-qr-code {
+	flex-shrink: 0;
+	max-width: 100%;
+	height: auto;
+}
+
+.two-factor-code {
+	max-width: 12rem;
+}
+
+.two-factor-device-details {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.75rem;
+
+	dt {
+		font-weight: 400;
+	}
+
+	dd {
+		margin-bottom: 0;
+	}
+}
+
+.min-w-0 {
+	min-width: 0;
+}

@@ -1,0 +1,8 @@
+.announcement-info-loading {
+	height: 12rem;
+}
+
+.announcement-info-users {
+	max-height: min(12rem, 30vh);
+	overflow-y: auto;
+}

@@ -1,0 +1,15 @@
+<ng-template #deviceTemplate let-columnValue="columnValue" let-rowData="rowData">
+	<div class="d-flex align-items-center gap-2">
+		<i class="ti fs-5 text-body-secondary" [class.ti-device-mobile]="isMobile(rowData)" [class.ti-device-desktop]="!isMobile(rowData)" aria-hidden="true"></i>
+		<span class="fs-7" data-testid="login-attempt-device">{{columnValue}}</span>
+	</div>
+</ng-template>
+
+<div class="login-history-page mx-auto">
+	<h3 class="mb-2">{{l("LoginHistory")}}</h3>
+	<p class="text-body-secondary mb-3">{{l("LoginHistoryHint")}}</p>
+	<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+		<app-select class="login-history-filter" [(ngModel)]="resultType" (onSelectionChange)="onResultTypeChange()" [items]="resultTypeItems" [isClearable]="true" [placeholder]="l('AllResults')" [ariaLabel]="l('Result')" inputId="loginHistoryResultType" data-testid="login-history-result-type"></app-select>
+	</div>
+	<app-data-table [dataTable]="dataTable" [isStackedOnSmallScreen]="true" (onPaginationChange)="getLoginAttempts()" data-testid="login-history"></app-data-table>
+</div>

@@ -1,0 +1,13 @@
+.user-impersonations-search {
+	min-width: 12rem;
+}
+
+.user-impersonations-filter {
+	width: 100%;
+}
+
+@media (min-width: 576px) {
+	.user-impersonations-filter {
+		width: 12rem;
+	}
+}

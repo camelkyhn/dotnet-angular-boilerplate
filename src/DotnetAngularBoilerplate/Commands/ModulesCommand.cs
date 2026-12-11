@@ -1,0 +1,33 @@
+using System.IO;
+using System.Linq;
+using DotnetAngularBoilerplate.Modules;
+
+namespace DotnetAngularBoilerplate.Commands
+{
+    public sealed class ModulesCommand
+    {
+        public const string Name = "modules";
+
+        private readonly string _templatePath;
+        private readonly TextWriter _output;
+
+        public ModulesCommand(string templatePath, TextWriter output)
+        {
+            _templatePath = templatePath;
+            _output = output;
+        }
+
+        public int Run()
+        {
+            var moduleCatalog = TemplateModuleCatalog.Load(_templatePath);
+            var width = moduleCatalog.ModuleList.Max(x => x.Name.Length) + 2;
+            _output.WriteLine("Modules that 'new --without' can leave out:");
+            foreach (var module in moduleCatalog.ModuleList)
+            {
+                _output.WriteLine($"  {module.Name.PadRight(width)}{module.Description}");
+            }
+
+            return 0;
+        }
+    }
+}

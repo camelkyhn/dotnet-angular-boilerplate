@@ -1,0 +1,75 @@
+<div class="text-start">
+	@if (isLoading) {
+		<div class="role-info-loading d-flex align-items-center justify-content-center">
+			<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+		</div>
+	} @else {
+		<div class="d-flex flex-column gap-3" animate.enter="ui-fade-enter">
+			<div class="d-flex align-items-center justify-content-between gap-2">
+				<h3 class="role-info-name fs-5 fw-bold mb-0 text-break">{{roleView.role.name}}</h3>
+				@if (roleView.isCreatedByCurrentUser) {
+					<span class="badge text-bg-primary">{{l("CreatedByYou")}}</span>
+				}
+			</div>
+
+			<dl class="role-info-details row g-2 mb-0">
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Id")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">{{roleView.role.id}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Creation")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					<ng-container [ngTemplateOutlet]="auditorTemplate" [ngTemplateOutletContext]="{auditor: roleView.creator}"></ng-container>
+				</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("LastModification")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					<ng-container [ngTemplateOutlet]="auditorTemplate" [ngTemplateOutletContext]="{auditor: roleView.lastModifier}"></ng-container>
+				</dd>
+			</dl>
+
+			@if (isUserListGranted) {
+				<section class="role-info-section" aria-labelledby="roleInfoUsersTitle">
+					<h4 id="roleInfoUsersTitle" class="role-info-section-title fs-6 fw-bold d-flex align-items-center gap-2 mb-2">
+						<i class="ti ti-users" aria-hidden="true"></i>
+						<span>{{l("Users")}}</span>
+						<span class="badge text-bg-secondary">{{userItems.length}}</span>
+					</h4>
+					<div class="role-info-list">
+						<app-list [items]="userItems" [itemTemplate]="userTemplate" [listLabel]="l('Users')"></app-list>
+					</div>
+				</section>
+			}
+
+			@if (isPermissionListGranted) {
+				<section class="role-info-section" aria-labelledby="roleInfoPermissionsTitle">
+					<h4 id="roleInfoPermissionsTitle" class="role-info-section-title fs-6 fw-bold d-flex align-items-center gap-2 mb-2">
+						<i class="ti ti-shield-check" aria-hidden="true"></i>
+						<span>{{l("Permissions")}}</span>
+						<span class="badge text-bg-secondary">{{permissionItems.length}}</span>
+					</h4>
+					<div class="role-info-list">
+						<app-list [items]="permissionItems" [listLabel]="l('Permissions')"></app-list>
+					</div>
+				</section>
+			}
+		</div>
+	}
+
+	<div class="d-flex justify-content-end mt-3">
+		<button type="button" class="btn btn-secondary" (click)="close()">{{l("Close")}}</button>
+	</div>
+</div>
+
+<ng-template #auditorTemplate let-auditor="auditor">
+	<span class="d-flex flex-column">
+		<span>{{auditor.auditedTime | date: "yyyy-MM-dd HH:mm"}}</span>
+		@if (auditor.fullName) {
+			<span class="fs-7 text-muted text-break">{{auditor.fullName}}</span>
+		}
+	</span>
+</ng-template>
+
+<ng-template #userTemplate let-item="item" let-data="data">
+	<span class="d-flex flex-column text-break">
+		<span>{{item.label}}</span>
+		<span class="fs-7 text-muted">{{data.userEmail}}</span>
+	</span>
+</ng-template>

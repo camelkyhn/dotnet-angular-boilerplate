@@ -1,0 +1,66 @@
+﻿@if (applicationVariableService.isRegistrationEnabled()) {
+	<form (ngSubmit)="save(registerForm)" #registerForm="ngForm" class="mx-auto" style="max-width: 520px;">
+		<h3 class="mb-4">{{l("Register")}}</h3>
+
+		<div class="row">
+			<div class="col-md-6 mb-3">
+				<label for="firstName" class="form-label">{{l("FirstName")}}</label>
+				<input [(ngModel)]="registerDto.firstName" type="text" class="form-control" id="firstName" name="firstName" #firstName="ngModel" [class.is-invalid]="FH.areErrorsVisible(firstName)" required [minlength]="MinLengths.TinyText" [maxlength]="MaxLengths.TinyText">
+				<app-validation-message [control]="firstName"></app-validation-message>
+			</div>
+			<div class="col-md-6 mb-3">
+				<label for="lastName" class="form-label">{{l("LastName")}}</label>
+				<input [(ngModel)]="registerDto.lastName" type="text" class="form-control" id="lastName" name="lastName" #lastName="ngModel" [class.is-invalid]="FH.areErrorsVisible(lastName)" required [minlength]="MinLengths.TinyText" [maxlength]="MaxLengths.TinyText">
+				<app-validation-message [control]="lastName"></app-validation-message>
+			</div>
+		</div>
+
+		<div class="mb-3">
+			<label for="userName" class="form-label">{{l("UserName")}}</label>
+			<input [(ngModel)]="registerDto.userName" type="text" class="form-control" id="userName" name="userName" #userName="ngModel" [class.is-invalid]="FH.areErrorsVisible(userName)" required [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText">
+			<app-validation-message [control]="userName"></app-validation-message>
+		</div>
+
+		<div class="mb-3">
+			<label for="email" class="form-label">{{l("Email")}}</label>
+			<input [(ngModel)]="registerDto.email" type="email" class="form-control" id="email" name="email" #email="ngModel" [class.is-invalid]="FH.areErrorsVisible(email)" required email [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText">
+			<app-validation-message [control]="email"></app-validation-message>
+		</div>
+
+		<div class="mb-3">
+			<label for="phoneNumber" class="form-label">{{l("PhoneNumber")}}</label>
+			<input [(ngModel)]="registerDto.phoneNumber" type="tel" class="form-control" id="phoneNumber" name="phoneNumber" #phoneNumber="ngModel" [class.is-invalid]="FH.areErrorsVisible(phoneNumber)" [maxlength]="MaxLengths.TinyText">
+			<app-validation-message [control]="phoneNumber"></app-validation-message>
+		</div>
+
+		<div class="row">
+			<div class="col-md-6 mb-3">
+				<label for="password" class="form-label">{{l("Password")}}</label>
+				<input [(ngModel)]="registerDto.password" type="password" class="form-control" id="password" name="password" #password="ngModel" [class.is-invalid]="FH.areErrorsVisible(password)" required appPasswordRule [minlength]="MinLengths.PasswordText" [maxlength]="MaxLengths.PasswordText">
+				<app-validation-message [control]="password"></app-validation-message>
+			</div>
+			<div class="col-md-6 mb-3">
+				<label for="confirmPassword" class="form-label">{{l("ConfirmPassword")}}</label>
+				<input [(ngModel)]="registerDto.confirmPassword" type="password" class="form-control" id="confirmPassword" name="confirmPassword" #confirmPassword="ngModel" [class.is-invalid]="FH.areErrorsVisible(confirmPassword)" required [minlength]="MinLengths.PasswordText" [maxlength]="MaxLengths.PasswordText">
+				<app-validation-message [control]="confirmPassword"></app-validation-message>
+			</div>
+		</div>
+
+		<app-bot-check class="d-block mb-3" (payloadChange)="registerDto.altcha = $event"></app-bot-check>
+
+		<button type="submit" class="btn btn-primary w-100" [disabled]="!registerForm.valid || !registerDto.altcha">{{l("Register")}}</button>
+
+		<div class="mt-3">
+			<a routerLink="/Home/Login">{{l("BackToLogin")}}</a>
+		</div>
+	</form>
+} @else {
+	<div class="mx-auto" style="max-width: 520px;" animate.enter="ui-fade-enter" data-testid="register-closed">
+		<h3 class="mb-4">{{l("Register")}}</h3>
+		<div class="alert alert-info d-flex align-items-center gap-2" role="status">
+			<i class="ti ti-user-off fs-5" aria-hidden="true"></i>
+			<span>{{l("RegistrationDisabled")}}</span>
+		</div>
+		<a routerLink="/Home/Login">{{l("BackToLogin")}}</a>
+	</div>
+}

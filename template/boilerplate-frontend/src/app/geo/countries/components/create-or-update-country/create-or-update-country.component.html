@@ -1,0 +1,24 @@
+<form (ngSubmit)="save(createOrUpdateForm)" #createOrUpdateForm="ngForm" class="text-start">
+	<fieldset [disabled]="isSaving">
+		<div class="mb-3">
+			<label for="name" class="form-label">{{l("Name")}}</label>
+			<input [(ngModel)]="dto.name" type="text" class="form-control" id="name" name="name" #name="ngModel" [class.is-invalid]="FH.areErrorsVisible(name)" required [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText">
+			<app-validation-message [control]="name"></app-validation-message>
+		</div>
+		<div class="mb-3">
+			<label for="code" class="form-label">{{l("Code")}}</label>
+			<input [(ngModel)]="dto.code" type="text" class="form-control" id="code" name="code" #code="ngModel" [class.is-invalid]="FH.areErrorsVisible(code)" required [minlength]="MinLengths.FineText" [maxlength]="MaxLengths.FineText">
+			<app-validation-message [control]="code"></app-validation-message>
+		</div>
+
+		<div class="d-flex justify-content-end align-items-center gap-2">
+			<button type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+			<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!createOrUpdateForm.valid">
+				@if (isSaving) {
+					<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+				}
+				{{l("Save")}}
+			</button>
+		</div>
+	</fieldset>
+</form>

@@ -1,0 +1,78 @@
+:host {
+	display: block;
+}
+
+.list-wrapper {
+	overflow: hidden;
+}
+
+.list-item-row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding-block: 0.5rem;
+	padding-inline: calc(0.75rem + var(--list-item-level, 0) * 1.5rem) 0.75rem;
+	border-top: 1px solid var(--bs-border-color);
+	transition: background-color 0.15s ease;
+}
+
+.list-items-root > .list-item:first-child > .list-item-row {
+	border-top: 0;
+}
+
+.list-item-row-selected {
+	background-color: rgba(var(--bs-primary-rgb), 0.15);
+}
+
+@media (hover: hover) {
+	.list-item-row-interactive:hover {
+		background-color: var(--bs-secondary-bg);
+	}
+
+	.list-item-row-selected:hover {
+		background-color: rgba(var(--bs-primary-rgb), 0.25);
+	}
+}
+
+.list-item-content {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.list-item-toggle,
+.list-item-toggle-placeholder {
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.list-item-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	border-radius: var(--bs-border-radius-sm);
+	background: transparent;
+	color: inherit;
+}
+
+.list-item-toggle-icon {
+	transition: transform 0.3s ease;
+}
+
+.list-item-toggle-icon-collapsed {
+	transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.list-item-row,
+	.list-item-toggle-icon {
+		transition: none;
+	}
+}

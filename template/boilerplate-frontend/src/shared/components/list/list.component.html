@@ -1,0 +1,61 @@
+<div class="list-wrapper border rounded">
+	@if (OH.isNilOrEmpty(items)) {
+		<div class="list-empty d-flex flex-column align-items-center justify-content-center gap-2 py-4">
+			<i class="ti ti-30px ti-database-off opacity-50" aria-hidden="true"></i>
+			<span class="fs-7 text-muted">{{ l("NoData") }}</span>
+		</div>
+	} @else {
+		<ng-container [ngTemplateOutlet]="itemsTemplate" [ngTemplateOutletContext]="{items: items, level: 0}"></ng-container>
+	}
+</div>
+
+<ng-template #itemsTemplate let-items="items" let-level="level">
+	<ul class="list-items list-unstyled mb-0" [class.list-items-root]="level === 0" [attr.aria-label]="level === 0 ? listLabel : undefined">
+		@for (item of items; track item.trackingKey) {
+			@let isSelectable = isItemSelectable(item);
+			@let isToggleable = isItemToggleable(item);
+			@let isExpanded = isItemExpanded(item);
+			<li class="list-item">
+				<div class="list-item-row" [class.list-item-row-interactive]="isSelectable || isToggleable" [class.list-item-row-selected]="isItemSelected(item)" [style.--list-item-level]="level">
+					@if (isToggleable) {
+						<button type="button" class="list-item-toggle" [attr.aria-label]="item.label" [attr.aria-expanded]="isExpanded" (click)="toggleExpansion(item)">
+							<i class="ti ti-chevron-down list-item-toggle-icon" [class.list-item-toggle-icon-collapsed]="!isExpanded" aria-hidden="true"></i>
+						</button>
+					} @else if (isTree && isCollapsible) {
+						<span class="list-item-toggle-placeholder"></span>
+					}
+					@if (isSelectable) {
+						<label class="list-item-content cursor-pointer">
+							<input class="form-check-input flex-shrink-0 mt-0" [type]="isMultipleSelection ? 'checkbox' : 'radio'" [attr.name]="selectionGroupName" [checked]="isItemSelected(item)" (change)="toggleSelection(item, $event)" />
+							<ng-container [ngTemplateOutlet]="itemContentTemplate" [ngTemplateOutletContext]="{item: item}"></ng-container>
+						</label>
+					} @else {
+						<div class="list-item-content" [class.cursor-pointer]="isToggleable" (click)="toggleExpansion(item)">
+							<ng-container [ngTemplateOutlet]="itemContentTemplate" [ngTemplateOutletContext]="{item: item}"></ng-container>
+						</div>
+					}
+				</div>
+				@if (hasChildren(item) && isExpanded) {
+					<div class="ui-expand-block" animate.enter="ui-expand-block-enter" animate.leave="ui-expand-block-leave">
+						<div>
+							<ng-container [ngTemplateOutlet]="itemsTemplate" [ngTemplateOutletContext]="{items: item.children, level: level + 1}"></ng-container>
+						</div>
+					</div>
+				}
+			</li>
+		}
+	</ul>
+</ng-template>
+
+<ng-template #itemContentTemplate let-item="item">
+	@if (OH.isNil(itemTemplate)) {
+		@if (!SH.isNilOrEmpty(item.avatarName) || !SH.isNilOrEmpty(item.avatarImageUrl)) {
+			<app-avatar [imageUrl]="item.avatarImageUrl" [name]="item.avatarName"></app-avatar>
+		} @else if (!SH.isNilOrEmpty(item.iconClassName)) {
+			<i [class]="'ti flex-shrink-0 ' + item.iconClassName" aria-hidden="true"></i>
+		}
+		<span class="fs-7">{{ item.label }}</span>
+	} @else {
+		<ng-container [ngTemplateOutlet]="itemTemplate" [ngTemplateOutletContext]="{item: item, data: item.data}"></ng-container>
+	}
+</ng-template>

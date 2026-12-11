@@ -1,0 +1,59 @@
+<div class="offcanvas offcanvas-start sidebar" tabindex="-1" id="offcanvas" aria-labelledby="offcanvas-label">
+	<div class="offcanvas-header border-bottom">
+		<h5 class="offcanvas-title d-flex align-items-center gap-2" id="offcanvas-label">
+			<i class="ti ti-menu-2"></i>{{l("Menu")}}
+		</h5>
+		<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+	</div>
+	<div class="offcanvas-body d-flex flex-column p-0">
+		@if (isAuthenticated) {
+			<div class="user-card d-flex align-items-center gap-3 p-3 border-bottom">
+				<app-avatar [imageUrl]="profileImageUrl" [name]="displayName" [size]="40"></app-avatar>
+				<div class="overflow-hidden">
+					<div class="fw-semibold text-truncate">{{displayName}}</div>
+					<div class="small text-muted text-truncate">{{currentUser?.userEmail}}</div>
+				</div>
+			</div>
+		}
+
+		<nav class="sidebar-nav flex-grow-1 d-flex flex-column gap-1 p-2">
+			<ng-container [ngTemplateOutlet]="menuItemsTemplate" [ngTemplateOutletContext]="{items: menuItems}"></ng-container>
+		</nav>
+		@if (isAuthenticated) {
+			<div class="p-2 border-top">
+				<button type="button" class="sidebar-link sidebar-link-danger w-100" data-bs-dismiss="offcanvas" (click)="logout()">
+					<i class="ti ti-logout-2"></i><span>{{l("Logout")}}</span>
+				</button>
+			</div>
+		}
+	</div>
+</div>
+<a class="floating-action-button btn btn-primary shadow h-50px w-50px" data-bs-toggle="offcanvas" href="#offcanvas" role="button" aria-controls="offcanvas">
+	<i class="ti ti-30px ti-menu-deep"></i>
+</a>
+
+<ng-template #menuItemsTemplate let-items="items">
+	@for (item of getVisibleItems(items); track item.name) {
+		@if (isSection(item)) {
+			@let isExpanded = isSectionExpanded(item, items);
+			<button type="button" class="sidebar-section" [class.sidebar-section-active]="isSectionActive(item)" [attr.aria-expanded]="isExpanded" [attr.aria-controls]="'sidebar-section-' + item.name" (click)="expandSection(item, items)">
+				<i [class]="item.iconClassName" aria-hidden="true"></i>
+				<span class="flex-grow-1">{{l(item.name)}}</span>
+				<i class="ti ti-chevron-down sidebar-section-chevron" [class.sidebar-section-chevron-collapsed]="!isExpanded" aria-hidden="true"></i>
+			</button>
+			@if (isExpanded) {
+				<div class="ui-expand-block" [id]="'sidebar-section-' + item.name" animate.enter="ui-expand-block-enter" animate.leave="ui-expand-block-leave">
+					<div>
+						<div class="sidebar-section-items">
+							<ng-container [ngTemplateOutlet]="menuItemsTemplate" [ngTemplateOutletContext]="{items: item.children}"></ng-container>
+						</div>
+					</div>
+				</div>
+			}
+		} @else {
+			<a [routerLink]="item.route" routerLinkActive="active" class="sidebar-link" data-bs-dismiss="offcanvas">
+				<i [class]="item.iconClassName" aria-hidden="true"></i><span>{{l(item.name)}}</span>
+			</a>
+		}
+	}
+</ng-template>

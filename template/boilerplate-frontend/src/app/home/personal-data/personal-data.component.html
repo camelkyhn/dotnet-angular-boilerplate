@@ -1,0 +1,38 @@
+<div class="personal-data-page mx-auto d-flex flex-column gap-4">
+	<h3 class="mb-0">{{l("PersonalData")}}</h3>
+
+	<section class="card" data-testid="personal-data-download">
+		<div class="card-body d-flex flex-column gap-3">
+			<h5 class="card-title d-flex align-items-center gap-2 mb-0">
+				<i class="ti ti-file-zip" aria-hidden="true"></i>{{l("DownloadPersonalData")}}
+			</h5>
+			<p class="text-body-secondary mb-0">{{l("DownloadPersonalDataHint")}}</p>
+			<div class="d-flex justify-content-end">
+				<button type="button" class="btn btn-primary d-flex align-items-center gap-2" (click)="download()" [disabled]="isDownloading">
+					@if (isDownloading) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					} @else {
+						<i class="ti ti-download" aria-hidden="true"></i>
+					}
+					{{l("Download")}}
+				</button>
+			</div>
+		</div>
+	</section>
+
+	@if (isGranted(PermissionConsts.IdentityAccountDeleteAccount)) {
+		<section class="card border-danger-subtle" data-testid="personal-data-delete">
+			<div class="card-body d-flex flex-column gap-3">
+				<h5 class="card-title d-flex align-items-center gap-2 text-danger-emphasis mb-0">
+					<i class="ti ti-user-x" aria-hidden="true"></i>{{l("DeleteAccount")}}
+				</h5>
+				<p class="text-body-secondary mb-0">{{l("DeleteAccountHint")}}</p>
+				<div class="d-flex justify-content-end">
+					<button type="button" class="btn btn-outline-danger d-flex align-items-center gap-1" (click)="deleteAccount()">
+						<i class="ti ti-trash" aria-hidden="true"></i>{{l("DeleteAccount")}}
+					</button>
+				</div>
+			</div>
+		</section>
+	}
+</div>

@@ -1,0 +1,29 @@
+.notifications-page {
+	max-width: 44rem;
+}
+
+// #if ANNOUNCEMENTS
+.notifications-category {
+	min-width: 12rem;
+}
+
+// #endif
+.notification-row {
+	overflow: hidden;
+}
+
+.notification-row-unread {
+	background-color: var(--bs-tertiary-bg);
+}
+
+.notification-row-main {
+	--bs-btn-hover-bg: var(--bs-secondary-bg);
+	--bs-btn-active-bg: var(--bs-secondary-bg);
+	--bs-btn-color: var(--bs-body-color);
+	--bs-btn-hover-color: var(--bs-body-color);
+	--bs-btn-active-color: var(--bs-body-color);
+}
+
+.min-w-0 {
+	min-width: 0;
+}

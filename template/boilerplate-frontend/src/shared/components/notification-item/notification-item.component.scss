@@ -1,0 +1,53 @@
+:host {
+	display: block;
+}
+
+.notification-item-icon {
+	width: 1.75rem;
+	height: 1.75rem;
+	font-size: 1rem;
+}
+
+.notification-item-unread {
+	width: 0.5rem;
+	height: 0.5rem;
+}
+
+.notification-item-clamp {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+.notification-item-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: "title" "summary" "time";
+	column-gap: 0.5rem;
+	align-items: baseline;
+}
+
+.notification-item-title {
+	grid-area: title;
+}
+
+.notification-item-summary {
+	grid-area: summary;
+}
+
+.notification-item-time {
+	grid-area: time;
+}
+
+@media (min-width: 576px) {
+	.notification-item-content-inline {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: "title time" "summary summary";
+	}
+}
+
+.min-w-0 {
+	min-width: 0;
+}

@@ -1,0 +1,32 @@
+<div class="d-flex flex-column gap-3 text-start">
+	<div class="d-flex flex-wrap align-items-center gap-2">
+		<span class="badge d-flex align-items-center gap-1" [class]="'text-bg-' + severityColor" data-testid="announcement-severity"><i class="ti" [class]="severityIconClassName" aria-hidden="true"></i>{{l(severityTextKey)}}</span>
+		@if (time) {
+			<time class="small text-body-secondary" [attr.datetime]="time.toISOString()">{{time | date: "yyyy-MM-dd HH:mm"}}</time>
+		}
+	</div>
+	<div class="rich-text" [innerHTML]="contentHtml" data-testid="announcement-content"></div>
+	@if (linkUrl) {
+		<div (click)="onLinkClick.emit()">
+			@if (isInternalLink) {
+				<a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" [routerLink]="linkUrl" data-testid="announcement-link">{{linkText || l("AnnouncementNotificationLink")}}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+			} @else {
+				<a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" [href]="linkUrl" target="_blank" rel="noopener noreferrer" data-testid="announcement-link">{{linkText || l("AnnouncementNotificationLink")}}<i class="ti ti-external-link" aria-hidden="true"></i></a>
+			}
+		</div>
+	}
+	@if (attachments?.length) {
+		<section>
+			<h4 class="fs-6 fw-semibold mb-2">{{l("Attachments")}}</h4>
+			<ul class="list-group">
+				@for (attachment of attachments; track attachment.announcementFileRecord.id) {
+					<li class="list-group-item d-flex align-items-center gap-2 py-2">
+						<i class="ti fs-4 text-body-secondary" [class]="getAttachmentIconClassName(attachment)" aria-hidden="true"></i>
+						<a class="flex-grow-1 min-w-0 text-break" [href]="getAttachmentUrl(attachment)" target="_blank" rel="noopener noreferrer" data-testid="announcement-attachment">{{attachment.fileRecordName}}</a>
+						<span class="small text-body-secondary text-nowrap">{{getAttachmentSize(attachment)}}</span>
+					</li>
+				}
+			</ul>
+		</section>
+	}
+</div>

@@ -1,0 +1,23 @@
+<form (ngSubmit)="save(changeEmailForm)" #changeEmailForm="ngForm" class="mx-auto" style="max-width: 420px;">
+	<h3 class="mb-2">{{l("ChangeEmail")}}</h3>
+	<p class="text-body-secondary mb-4">{{l("ChangeEmailHint")}}</p>
+
+	<div class="mb-3">
+		<label for="currentEmail" class="form-label">{{l("CurrentEmail")}}</label>
+		<input [value]="currentEmail" type="email" class="form-control" id="currentEmail" readonly data-testid="change-email-current">
+	</div>
+
+	<div class="mb-3">
+		<label for="newEmail" class="form-label">{{l("NewEmail")}}</label>
+		<input [(ngModel)]="changeEmailDto.newEmail" type="email" class="form-control" id="newEmail" name="newEmail" #newEmail="ngModel" [class.is-invalid]="FH.areErrorsVisible(newEmail)" required email [minlength]="MinLengths.LargeText" [maxlength]="MaxLengths.LargeText" autocomplete="email">
+		<app-validation-message [control]="newEmail"></app-validation-message>
+	</div>
+
+	<div class="mb-3">
+		<label for="password" class="form-label">{{l("CurrentPassword")}}</label>
+		<input [(ngModel)]="changeEmailDto.password" type="password" class="form-control" id="password" name="password" #password="ngModel" [class.is-invalid]="FH.areErrorsVisible(password)" required [minlength]="MinLengths.PasswordText" [maxlength]="MaxLengths.PasswordText" autocomplete="current-password">
+		<app-validation-message [control]="password"></app-validation-message>
+	</div>
+
+	<button type="submit" class="btn btn-primary w-100" [disabled]="!changeEmailForm.valid">{{l("ChangeEmail")}}</button>
+</form>

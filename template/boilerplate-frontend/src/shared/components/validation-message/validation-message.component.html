@@ -1,0 +1,12 @@
+@let messages = getMessages();
+@if (messages.length) {
+	<div class="ui-expand-block" animate.enter="ui-expand-block-enter" animate.leave="ui-expand-block-leave">
+		<div>
+			<div class="invalid-feedback d-block">
+				@for (message of messages; track $index) {
+					<div>{{ message }}</div>
+				}
+			</div>
+		</div>
+	</div>
+}

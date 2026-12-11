@@ -1,0 +1,18 @@
+.bot-check {
+	min-height: 3.75rem;
+
+	altcha-widget {
+		--altcha-max-width: 100%;
+		--altcha-border-radius: var(--bs-border-radius);
+		--altcha-border-color: var(--bs-border-color);
+		--altcha-color-base: var(--bs-body-bg);
+		--altcha-color-base-content: var(--bs-body-color);
+		--altcha-color-neutral: var(--bs-border-color);
+		--altcha-color-neutral-content: var(--bs-secondary-color);
+		--altcha-color-primary: var(--bs-primary);
+		--altcha-color-success: var(--bs-success);
+		--altcha-color-error: var(--bs-danger);
+		--altcha-input-background-color: var(--bs-body-bg);
+		display: block;
+	}
+}

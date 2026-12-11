@@ -1,0 +1,28 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+	<div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 flex-sm-grow-0">
+		@if (isGranted(PermissionConsts.GeoStateGetList)) {
+			<div class="position-relative flex-grow-1 geo-search">
+				<i class="ti ti-search position-absolute top-50 start-0 translate-middle-y ms-3 text-body-secondary pe-none" aria-hidden="true"></i>
+				<input [(ngModel)]="searchText" (ngModelChange)="stateList.requestSearch()" class="form-control ps-5" [placeholder]="l('Search')" type="search" id="searchText" name="searchText" [attr.aria-label]="l('Search')">
+			</div>
+			<div class="geo-filter">
+				<app-select [(ngModel)]="countryId" (onSelectionChange)="onCountryFilterChange()" [items]="countryItems" [isSearchable]="true" [isClearable]="true" [placeholder]="l('Country')" [ariaLabel]="l('Country')" inputId="countryFilter"></app-select>
+			</div>
+			@if (!isSearchClear()) {
+				<button (click)="clearSearch()" class="btn btn-danger d-flex align-items-center gap-1" type="button" animate.enter="ui-expand-inline-enter" animate.leave="ui-expand-inline-leave" [attr.aria-label]="l('Clear')">
+					<i class="ti ti-trash" aria-hidden="true"></i>
+					<span class="d-none d-sm-inline fw-bold fs-7">{{l("Clear")}}</span>
+				</button>
+			}
+		}
+	</div>
+	@if (isGranted(PermissionConsts.GeoStateCreateOrUpdate)) {
+		<button type="button" class="btn btn-success d-flex align-items-center gap-1" [attr.aria-label]="l('Create')" (click)="openCreateModal()">
+			<i class="ti ti-plus" aria-hidden="true"></i>
+			<span class="d-none d-sm-inline fw-bold fs-7">{{l("Create")}}</span>
+		</button>
+	}
+</div>
+@if (isGranted(PermissionConsts.GeoStateGetList)) {
+	<app-data-table [dataTable]="dataTable" (onSortingChange)="stateList.load()" (onPaginationChange)="stateList.load()"></app-data-table>
+}

@@ -1,0 +1,129 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using DotnetAngularBoilerplate.Modules;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace DotnetAngularBoilerplate.Tests.Commands
+{
+    [TestClass]
+    public sealed class NewCommandTests
+    {
+        private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, "template");
+        private static readonly Regex MarkerRegex = new(@"^\s*(//\s*|<!--\s*|#\s*)?#(if|else|endif)\b", RegexOptions.Multiline);
+        private static readonly Regex TemplateNameRegex = new("(?i)boilerplate");
+
+        private string _outputPath;
+
+        [TestInitialize]
+        public void Initialize()
+        {
+            _outputPath = Path.Combine(Path.GetTempPath(), "dab-new-" + Guid.NewGuid().ToString("N"));
+        }
+
+        [TestCleanup]
+        public void Cleanup()
+        {
+            if (Directory.Exists(_outputPath))
+            {
+                Directory.Delete(_outputPath, true);
+            }
+        }
+
+        private static (int ExitCode, string Output, string Error) Run(params string[] args)
+        {
+            using var output = new StringWriter();
+            using var error = new StringWriter();
+            var exitCode = Program.Run(args, TemplatePath, output, error);
+            return (exitCode, output.ToString(), error.ToString());
+        }
+
+        private string ProjectPath => Path.Combine(_outputPath, "qa-shop");
+
+        [TestMethod]
+        public void TheWholeTemplateIsRenamedWithoutMarkersOrTemplateFiles()
+        {
+            var result = Run("new", "QaShop", "-o", _outputPath, "--owner", "qa-owner", "--no-git");
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            var filePathList = Directory.EnumerateFiles(ProjectPath, "*", SearchOption.AllDirectories).ToList();
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, ".gitignore")));
+            Assert.IsFalse(File.Exists(Path.Combine(ProjectPath, TemplateModuleCatalog.FileName)));
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.sln")));
+            foreach (var filePath in filePathList)
+            {
+                StringAssert.DoesNotMatch(filePath, TemplateNameRegex);
+                var content = File.ReadAllText(filePath);
+                if (content.Contains('\0', StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                StringAssert.DoesNotMatch(content, TemplateNameRegex, filePath);
+                StringAssert.DoesNotMatch(content, MarkerRegex, filePath);
+            }
+        }
+
+        [TestMethod]
+        public void TheDevelopmentKeysAreNewForEveryProject()
+        {
+            Run("new", "QaShop", "-o", _outputPath, "--no-git");
+            var settingsPath = Path.Combine("qa-shop-backend", "QaShop.WebAPI", "appsettings.Development.json");
+            var key = ReadJwtKey(Path.Combine(ProjectPath, settingsPath));
+            var templateKey = ReadJwtKey(Path.Combine(TemplatePath, "boilerplate-backend", "Boilerplate.WebAPI", "appsettings.Development.json"));
+
+            Assert.AreNotEqual(templateKey, key);
+            Assert.AreEqual(128, key.Length);
+        }
+
+        [TestMethod]
+        public void TheFilesOfALeftOutModuleAreNotWritten()
+        {
+            var result = Run("new", "QaShop", "-o", _outputPath, "--without", "geo,announcements", "--no-git", "--no-migration");
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            StringAssert.Contains(result.Output, "Left out: geo, announcements.");
+            Assert.IsFalse(Directory.Exists(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.Middleware", "Entities", "Geo")));
+            Assert.IsFalse(File.Exists(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.Middleware", "Entities", "System", "Announcement.cs")));
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.WebAPI", "Controllers", "Geo", "LocalizationController.cs")));
+            var packageJson = File.ReadAllText(Path.Combine(ProjectPath, "qa-shop-frontend", "package.json"));
+            Assert.DoesNotContain("trix", packageJson);
+            var localization = JsonDocument.Parse(File.ReadAllText(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.WebAPI", "Localizations", "en.json")));
+            Assert.IsFalse(localization.RootElement.TryGetProperty("Countries", out _));
+            Assert.IsTrue(localization.RootElement.TryGetProperty("Login", out _));
+        }
+
+        [TestMethod]
+        public void AnUnknownModuleOrAnExistingFolderIsRefused()
+        {
+            var unknownModule = Run("new", "QaShop", "-o", _outputPath, "--without", "weather", "--no-git");
+            Directory.CreateDirectory(Path.Combine(ProjectPath, "existing"));
+            var existingFolder = Run("new", "QaShop", "-o", _outputPath, "--no-git");
+
+            Assert.AreEqual(1, unknownModule.ExitCode);
+            StringAssert.Contains(unknownModule.Error, "Unknown module 'weather'");
+            Assert.AreEqual(1, existingFolder.ExitCode);
+            StringAssert.Contains(existingFolder.Error, "already exists");
+        }
+
+        [TestMethod]
+        public void TheModulesAreListed()
+        {
+            var result = Run("modules");
+
+            Assert.AreEqual(0, result.ExitCode);
+            foreach (var name in new[] { "impersonation", "external-login", "announcements", "geo" })
+            {
+                StringAssert.Contains(result.Output, name);
+            }
+        }
+
+        private static string ReadJwtKey(string path)
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            return document.RootElement.GetProperty("Authorization").GetProperty("Jwt").GetProperty("Key").GetString();
+        }
+    }
+}

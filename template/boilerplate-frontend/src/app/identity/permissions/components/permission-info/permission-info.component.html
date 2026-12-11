@@ -1,0 +1,55 @@
+<div class="text-start">
+	@if (isLoading) {
+		<div class="permission-info-loading d-flex align-items-center justify-content-center">
+			<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+		</div>
+	} @else {
+		<div class="d-flex flex-column gap-3" animate.enter="ui-fade-enter">
+			<div class="d-flex align-items-center justify-content-between gap-2">
+				<h3 class="permission-info-name fs-5 fw-bold mb-0 text-break">{{permissionView.permission.name}}</h3>
+				@if (permissionView.isCreatedByCurrentUser) {
+					<span class="badge text-bg-primary">{{l("CreatedByYou")}}</span>
+				}
+			</div>
+
+			<dl class="permission-info-details row g-2 mb-0">
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Id")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">{{permissionView.permission.id}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Creation")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					<ng-container [ngTemplateOutlet]="auditorTemplate" [ngTemplateOutletContext]="{auditor: permissionView.creator}"></ng-container>
+				</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("LastModification")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					<ng-container [ngTemplateOutlet]="auditorTemplate" [ngTemplateOutletContext]="{auditor: permissionView.lastModifier}"></ng-container>
+				</dd>
+			</dl>
+
+			@if (isRoleListGranted) {
+				<section class="permission-info-section" aria-labelledby="permissionInfoRolesTitle">
+					<h4 id="permissionInfoRolesTitle" class="permission-info-section-title fs-6 fw-bold d-flex align-items-center gap-2 mb-2">
+						<i class="ti ti-shield-lock" aria-hidden="true"></i>
+						<span>{{l("Roles")}}</span>
+						<span class="badge text-bg-secondary">{{roleItems.length}}</span>
+					</h4>
+					<div class="permission-info-list">
+						<app-list [items]="roleItems" [listLabel]="l('Roles')"></app-list>
+					</div>
+				</section>
+			}
+		</div>
+	}
+
+	<div class="d-flex justify-content-end mt-3">
+		<button type="button" class="btn btn-secondary" (click)="close()">{{l("Close")}}</button>
+	</div>
+</div>
+
+<ng-template #auditorTemplate let-auditor="auditor">
+	<span class="d-flex flex-column">
+		<span>{{auditor.auditedTime | date: "yyyy-MM-dd HH:mm"}}</span>
+		@if (auditor.fullName) {
+			<span class="fs-7 text-muted text-break">{{auditor.fullName}}</span>
+		}
+	</span>
+</ng-template>

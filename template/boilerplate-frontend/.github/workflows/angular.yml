@@ -1,0 +1,93 @@
+name: Angular
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup Node.js
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: 24.22.3
+        cache: npm
+    - name: Install dependencies
+      run: npm ci
+    - name: Check vulnerable packages
+      run: npm audit
+    - name: Check the icon subset
+      run: node scripts/tabler-icons.mjs --check
+    - name: Run unit tests
+      run: npm test
+    - name: Build for development
+      shell: bash
+      run: |
+        npx ng build --configuration development 2>&1 | tee build-development.log
+        ! grep -q "\[WARNING\]" build-development.log
+    - name: Build for production
+      shell: bash
+      run: |
+        npx ng build 2>&1 | tee build-production.log
+        ! grep -q "\[WARNING\]" build-production.log
+
+  docker:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Build the client image
+      run: docker build .
+
+  e2e:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: boilerplate-frontend
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        path: boilerplate-frontend
+    - name: Checkout the localizations and settings of the backend
+      uses: actions/checkout@v7.0.1
+      with:
+        repository: ${{ github.repository_owner }}/boilerplate-backend
+        token: ${{ secrets.BACKEND_REPOSITORY_TOKEN }}
+        path: boilerplate-backend
+        sparse-checkout: Boilerplate.WebAPI
+    - name: Setup Node.js
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: 24.22.3
+        cache: npm
+        cache-dependency-path: boilerplate-frontend/package-lock.json
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 11.0.101
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Microsoft Edge
+      run: npx playwright install --with-deps msedge
+    - name: Run end-to-end tests
+      run: npx playwright test --grep-invert "with the real api"
+    - name: Upload test results
+      if: failure()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: test-results
+        path: boilerplate-frontend/test-results
+        retention-days: 7

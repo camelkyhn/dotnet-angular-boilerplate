@@ -1,0 +1,66 @@
+<section class="entity-history-record-section" aria-labelledby="entityHistoryRecordTitle">
+	<h4 id="entityHistoryRecordTitle" class="fs-6 fw-bold d-flex align-items-center gap-2 mb-2">
+		<i class="ti ti-history" aria-hidden="true"></i>
+		<span>{{l("History")}}</span>
+		@if (!isLoading) {
+			<span class="badge text-bg-secondary">{{totalCount}}</span>
+		}
+	</h4>
+	@if (isLoading) {
+		<div class="entity-history-record-loading d-flex align-items-center justify-content-center">
+			<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+		</div>
+	} @else if (historyItems.length === 0) {
+		<div class="entity-history-record-empty d-flex align-items-center justify-content-center text-body-secondary fs-7">
+			<span>{{l("NoData")}}</span>
+		</div>
+	} @else {
+		<div class="entity-history-record-timeline">
+			<ol class="list-unstyled mb-0">
+				@for (item of historyItems; track item.id) {
+					<li class="entity-history-record-item" animate.enter="ui-fade-enter">
+						<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+							<span class="badge" [class]="getActionColorClass(item.action)">{{l(getActionTextKey(item.action))}}</span>
+							<span class="d-flex flex-wrap align-items-center justify-content-end gap-2 fs-7 text-body-secondary">
+								@if (item.userFullName) {
+									<span class="entity-history-record-user d-flex align-items-center gap-1 text-break">
+										<app-avatar [imageUrl]="item.userImageUrl" [name]="item.userFullName"></app-avatar>
+										<span>{{item.userFullName}}</span>
+									</span>
+								}
+								<time [attr.datetime]="item.dateTime.toISOString()">{{item.dateTime | date: "yyyy-MM-dd HH:mm"}}</time>
+							</span>
+						</div>
+						@if (item.propertyChanges.length > 0) {
+							<ul class="entity-history-record-changes list-unstyled mb-0">
+								@for (change of item.propertyChanges; track change.propertyName) {
+									<li class="entity-history-record-change">
+										<span class="entity-history-record-property fw-semibold text-break">{{l(getPropertyTextKey(change.propertyName))}}</span>
+										@if (item.action !== EntityChangeAction.Created) {
+											<span class="entity-history-record-value entity-history-record-old-value text-body-secondary text-break">{{formatValue(change.propertyName, change.oldValue)}}</span>
+											<i class="ti ti-arrow-right entity-history-record-arrow text-body-secondary" aria-hidden="true"></i>
+										}
+										<span class="entity-history-record-value entity-history-record-new-value text-break">{{formatValue(change.propertyName, change.newValue)}}</span>
+									</li>
+								}
+							</ul>
+						}
+					</li>
+				}
+			</ol>
+			@if (hasMore) {
+				<button type="button" class="entity-history-record-load-more btn btn-outline-secondary btn-sm w-100 mt-2 d-flex align-items-center justify-content-center gap-2" [disabled]="isLoadingMore" (click)="loadMore()">
+					@if (isLoadingMore) {
+						<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+					} @else {
+						<i class="ti ti-chevron-down" aria-hidden="true"></i>
+					}
+					<span>{{l("LoadMore")}}</span>
+				</button>
+			}
+		</div>
+	}
+	<div class="d-flex justify-content-end mt-3">
+		<button type="button" class="btn btn-secondary" (click)="close()">{{l("Close")}}</button>
+	</div>
+</section>

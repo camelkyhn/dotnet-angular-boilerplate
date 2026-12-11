@@ -1,0 +1,14 @@
+<div class="mx-auto text-center" style="max-width: 420px;">
+	<h3 class="mb-4">{{l("ChangeEmail")}}</h3>
+
+	@if (isConfirming) {
+		<p class="d-flex align-items-center justify-content-center gap-2">
+			<span class="spinner-border spinner-border-sm text-secondary" aria-hidden="true"></span>{{l("ConfirmingEmailChange")}}
+		</p>
+	} @else {
+		<div animate.enter="ui-fade-enter" data-testid="confirm-email-change-result">
+			<div class="alert" [class.alert-success]="isConfirmed" [class.alert-danger]="!isConfirmed" role="status">{{message}}</div>
+			<a routerLink="/Home/Login" class="btn btn-primary">{{l("BackToLogin")}}</a>
+		</div>
+	}
+</div>

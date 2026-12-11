@@ -1,0 +1,26 @@
+<ng-template #deviceTemplate let-columnValue="columnValue" let-rowData="rowData">
+	<div class="d-flex flex-wrap align-items-center gap-2">
+		<i class="ti fs-5 text-body-secondary" [class.ti-device-mobile]="isMobile(rowData)" [class.ti-device-desktop]="!isMobile(rowData)" aria-hidden="true"></i>
+		<span class="fs-7" data-testid="session-device">{{columnValue}}</span>
+		@if (rowData.isCurrent) {
+			<span class="badge text-bg-success fs-8" data-testid="session-current">{{l("ThisDevice")}}</span>
+		}
+	</div>
+</ng-template>
+
+<div class="sessions-page mx-auto">
+	<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+		<div>
+			<h3 class="mb-2">{{l("Sessions")}}</h3>
+			<p class="text-body-secondary mb-0">{{l("SessionsHint")}}</p>
+		</div>
+		@if (hasOtherSessions) {
+			<button type="button" class="btn btn-outline-danger d-flex align-items-center gap-1" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave" (click)="logOutOthers()" data-testid="sessions-log-out-others">
+				<i class="ti ti-logout-2" aria-hidden="true"></i>{{l("LogOutOtherSessions")}}
+			</button>
+		} @else if (!dataTable.isLoading) {
+			<p class="text-body-secondary small align-self-end mb-0" animate.enter="ui-fade-enter" data-testid="sessions-none">{{l("NoOtherSessions")}}</p>
+		}
+	</div>
+	<app-data-table [dataTable]="dataTable" [isStackedOnSmallScreen]="true" data-testid="sessions"></app-data-table>
+</div>

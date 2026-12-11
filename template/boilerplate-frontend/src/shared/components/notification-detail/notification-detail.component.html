@@ -1,0 +1,7 @@
+@if (isLoading) {
+	<div class="notification-detail-loading d-flex align-items-center justify-content-center">
+		<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+	</div>
+} @else {
+	<app-announcement-view animate.enter="ui-fade-enter" [severity]="notification.announcementSeverity" [content]="notification.announcementContent" [linkUrl]="notification.announcementLinkUrl" [linkText]="notification.announcementLinkText" [attachments]="notification.announcementFileRecords" [time]="notification.notification.creationTime" (onLinkClick)="close()" data-testid="notification-detail"></app-announcement-view>
+}

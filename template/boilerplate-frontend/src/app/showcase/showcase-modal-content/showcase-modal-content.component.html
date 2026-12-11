@@ -1,0 +1,12 @@
+<div class="text-start" data-testid="modal-component-content">
+	<p class="mb-2">Pick a class for <strong data-testid="modal-character-name">{{ characterName }}</strong>.</p>
+	<div class="d-flex flex-wrap gap-2">
+		@for (className of classNames; track className) {
+			<button type="button" class="btn btn-sm d-flex align-items-center gap-1" [class.btn-primary]="className === selectedClassName" [class.btn-outline-primary]="className !== selectedClassName" [attr.aria-pressed]="className === selectedClassName" [attr.data-testid]="'modal-class-' + className" (click)="onClassClick(className)">
+				<img [src]="'assets/common/images/' + className.toLowerCase() + '-logo.webp'" alt="" width="20" height="20" class="rounded-circle">
+				{{ className }}
+			</button>
+		}
+	</div>
+	<button type="button" class="btn btn-link btn-sm px-0 mt-2" data-testid="modal-quick-pick" (click)="onQuickPickClick()">Quick pick a wizard</button>
+</div>

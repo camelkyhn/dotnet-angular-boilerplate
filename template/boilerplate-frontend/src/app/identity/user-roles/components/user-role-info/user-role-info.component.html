@@ -1,0 +1,48 @@
+<div class="text-start">
+	@if (isLoading) {
+		<div class="user-role-info-loading d-flex align-items-center justify-content-center">
+			<span class="spinner-border text-primary" role="status" [attr.aria-label]="l('Loading')"></span>
+		</div>
+	} @else {
+		<div class="d-flex flex-column gap-3" animate.enter="ui-fade-enter">
+			<div class="d-flex align-items-center justify-content-between gap-2">
+				<h3 class="fs-5 fw-bold mb-0 text-break">{{userRoleView.userFirstName}} {{userRoleView.userLastName}}</h3>
+				@if (userRoleView.isCreatedByCurrentUser) {
+					<span class="badge text-bg-primary">{{l("CreatedByYou")}}</span>
+				}
+			</div>
+
+			<dl class="user-role-info-details row g-2 mb-0">
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Id")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">{{userRoleView.userRole.id}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("UserName")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0 text-break">{{userRoleView.userName}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Email")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0 text-break">{{userRoleView.userEmail}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Role")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0 text-break">{{userRoleView.roleName}}</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("Creation")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					<ng-container [ngTemplateOutlet]="auditorTemplate" [ngTemplateOutletContext]="{auditor: userRoleView.creator}"></ng-container>
+				</dd>
+				<dt class="col-5 col-sm-4 text-muted fw-normal">{{l("LastModification")}}</dt>
+				<dd class="col-7 col-sm-8 mb-0">
+					<ng-container [ngTemplateOutlet]="auditorTemplate" [ngTemplateOutletContext]="{auditor: userRoleView.lastModifier}"></ng-container>
+				</dd>
+			</dl>
+		</div>
+	}
+
+	<div class="d-flex justify-content-end mt-3">
+		<button type="button" class="btn btn-secondary" (click)="close()">{{l("Close")}}</button>
+	</div>
+</div>
+
+<ng-template #auditorTemplate let-auditor="auditor">
+	<span class="d-flex flex-column">
+		<span>{{auditor.auditedTime | date: "yyyy-MM-dd HH:mm"}}</span>
+		@if (auditor.fullName) {
+			<span class="fs-7 text-muted text-break">{{auditor.fullName}}</span>
+		}
+	</span>
+</ng-template>

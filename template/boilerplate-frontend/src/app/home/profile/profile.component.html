@@ -1,0 +1,103 @@
+<div class="profile-page mx-auto">
+	<h3 class="mb-4">{{l("Profile")}}</h3>
+
+	@if (isLoading) {
+		<div class="d-flex justify-content-center py-5">
+			<span class="spinner-border text-secondary" aria-hidden="true"></span>
+			<span class="visually-hidden">{{l("Loading")}}</span>
+		</div>
+	} @else if (profile) {
+		<section class="profile-image d-flex flex-column flex-sm-row align-items-center gap-3 mb-4" data-testid="profile-image">
+			<app-avatar [imageUrl]="imageUrl" [name]="fullName" [size]="96"></app-avatar>
+			<div class="d-flex flex-column align-items-center align-items-sm-start gap-2 text-center text-sm-start min-w-0">
+				<div class="min-w-0">
+					<div class="fw-semibold fs-5 text-break">{{fullName}}</div>
+					<div class="text-body-secondary text-break">{{profile.email}}</div>
+					<div class="text-body-secondary text-break fs-7">{{profile.userName}}</div>
+				</div>
+				<div class="d-flex flex-wrap justify-content-center justify-content-sm-start gap-2">
+					<input #imageInput type="file" class="d-none" [accept]="acceptedImageTypes" (change)="onImageSelected($event)" data-testid="profile-image-input" />
+					<button type="button" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1" (click)="chooseImage()" [disabled]="isImageBusy">
+						<i class="ti ti-photo-up" aria-hidden="true"></i>{{profile.imageFileRecordId ? l("ChangeImage") : l("UploadImage")}}
+					</button>
+					@if (profile.imageFileRecordId) {
+						<button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1" (click)="removeImage()" [disabled]="isImageBusy"
+								animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">
+							<i class="ti ti-trash" aria-hidden="true"></i>{{l("RemoveImage")}}
+						</button>
+					}
+				</div>
+				<div class="form-text mt-0">{{l("ProfileImageHint")}}</div>
+			</div>
+		</section>
+
+		<form (ngSubmit)="save(profileForm)" #profileForm="ngForm" novalidate>
+			<fieldset [disabled]="isSaving">
+				<div class="row g-3 mb-4">
+					<div class="col-12 col-md-6">
+						<label for="firstName" class="form-label">{{l("FirstName")}}</label>
+						<input [(ngModel)]="firstName" type="text" class="form-control" id="firstName" name="firstName" #firstNameModel="ngModel" [class.is-invalid]="FH.areErrorsVisible(firstNameModel)" required [minlength]="MinLengths.TinyText" [maxlength]="MaxLengths.TinyText" autocomplete="given-name">
+						<app-validation-message [control]="firstNameModel"></app-validation-message>
+					</div>
+					<div class="col-12 col-md-6">
+						<label for="lastName" class="form-label">{{l("LastName")}}</label>
+						<input [(ngModel)]="lastName" type="text" class="form-control" id="lastName" name="lastName" #lastNameModel="ngModel" [class.is-invalid]="FH.areErrorsVisible(lastNameModel)" required [minlength]="MinLengths.TinyText" [maxlength]="MaxLengths.TinyText" autocomplete="family-name">
+						<app-validation-message [control]="lastNameModel"></app-validation-message>
+					</div>
+				</div>
+
+				<!-- #if GEO -->
+				<div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-1">
+					<h5 class="mb-0">{{l("Address")}}</h5>
+					@if (isAddressFilled) {
+						<button type="button" class="btn btn-link btn-sm p-0" (click)="clearAddress(profileForm)" animate.enter="ui-fade-enter" animate.leave="ui-fade-leave">{{l("ClearAddress")}}</button>
+					}
+				</div>
+				<p class="form-text mt-0 mb-3">{{l("AddressHint")}}</p>
+
+				<div class="row g-3 mb-4">
+					<div class="col-12 col-md-4">
+						<label for="countryId" class="form-label">{{l("Country")}}</label>
+						<app-select [(ngModel)]="countryId" name="countryId" #countryModel="ngModel" inputId="countryId" [items]="countryItems" [isSearchable]="true" [required]="isAddressFilled" [class.is-invalid]="FH.areErrorsVisible(countryModel)" (onSelectionChange)="onCountryChange()"></app-select>
+						<app-validation-message [control]="countryModel"></app-validation-message>
+					</div>
+					<div class="col-12 col-md-4">
+						<label for="stateId" class="form-label">{{l("State")}}</label>
+						<app-select [(ngModel)]="stateId" name="stateId" #stateModel="ngModel" inputId="stateId" [items]="stateItems" [isSearchable]="true" [placeholder]="statePlaceholder" [disabled]="isStateDisabled" [required]="isAddressFilled && hasStates" [isLoading]="isStateListLoading" [class.is-invalid]="FH.areErrorsVisible(stateModel)" (onSelectionChange)="onStateChange()"></app-select>
+						<app-validation-message [control]="stateModel"></app-validation-message>
+					</div>
+					<div class="col-12 col-md-4">
+						<label for="cityId" class="form-label">{{l("City")}}</label>
+						<app-select [(ngModel)]="cityId" name="cityId" #cityModel="ngModel" inputId="cityId" [items]="cityItems" [isSearchable]="true" [isRemoteSearch]="true" [isLoading]="isCityListLoading" [placeholder]="cityPlaceholder" [disabled]="isCityDisabled" [required]="isAddressFilled" [class.is-invalid]="FH.areErrorsVisible(cityModel)" (onSearch)="onCitySearch($event)" (onSelectionChange)="onCityChange()"></app-select>
+						<app-validation-message [control]="cityModel"></app-validation-message>
+					</div>
+					<div class="col-12">
+						<label for="firstLine" class="form-label">{{l("AddressFirstLine")}}</label>
+						<input [(ngModel)]="firstLine" type="text" class="form-control" id="firstLine" name="firstLine" #firstLineModel="ngModel" [class.is-invalid]="FH.areErrorsVisible(firstLineModel)" [required]="isAddressFilled" [maxlength]="MaxLengths.LargeText" autocomplete="address-line1">
+						<app-validation-message [control]="firstLineModel"></app-validation-message>
+					</div>
+					<div class="col-12 col-md-8">
+						<label for="secondLine" class="form-label">{{l("AddressSecondLine")}} <span class="text-body-secondary fw-normal">({{l("Optional")}})</span></label>
+						<input [(ngModel)]="secondLine" type="text" class="form-control" id="secondLine" name="secondLine" #secondLineModel="ngModel" [class.is-invalid]="FH.areErrorsVisible(secondLineModel)" [maxlength]="MaxLengths.LargeText" autocomplete="address-line2">
+						<app-validation-message [control]="secondLineModel"></app-validation-message>
+					</div>
+					<div class="col-12 col-md-4">
+						<label for="postalCode" class="form-label">{{l("PostalCode")}} <span class="text-body-secondary fw-normal">({{l("Optional")}})</span></label>
+						<input [(ngModel)]="postalCode" type="text" class="form-control" id="postalCode" name="postalCode" #postalCodeModel="ngModel" [class.is-invalid]="FH.areErrorsVisible(postalCodeModel)" [maxlength]="MaxLengths.DiminutiveText" autocomplete="postal-code">
+						<app-validation-message [control]="postalCodeModel"></app-validation-message>
+					</div>
+				</div>
+
+				<!-- #endif -->
+				<div class="d-flex justify-content-end">
+					<button type="submit" class="btn btn-primary d-flex align-items-center gap-2" [disabled]="!profileForm.valid || isSaving">
+						@if (isSaving) {
+							<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+						}
+						{{l("Save")}}
+					</button>
+				</div>
+			</fieldset>
+		</form>
+	}
+</div>
