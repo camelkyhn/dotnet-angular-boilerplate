@@ -1,7 +1,12 @@
 # .NET and Angular Boilerplate
 
 [![CI](https://github.com/camelkyhn/dotnet-angular-boilerplate/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/camelkyhn/dotnet-angular-boilerplate/actions/workflows/ci.yml?query=branch%3Amaster)
+[![Publish](https://github.com/camelkyhn/dotnet-angular-boilerplate/actions/workflows/publish.yml/badge.svg)](https://github.com/camelkyhn/dotnet-angular-boilerplate/actions/workflows/publish.yml)
 [![NuGet](https://img.shields.io/nuget/v/DotnetAngularBoilerplate)](https://www.nuget.org/packages/DotnetAngularBoilerplate)
+[![NuGet downloads](https://img.shields.io/nuget/dt/DotnetAngularBoilerplate)](https://www.nuget.org/packages/DotnetAngularBoilerplate)
+[![License](https://img.shields.io/github/license/camelkyhn/dotnet-angular-boilerplate)](https://github.com/camelkyhn/dotnet-angular-boilerplate/blob/master/LICENSE)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet)](https://dotnet.microsoft.com)
+[![Angular 22](https://img.shields.io/badge/Angular-22-DD0031?logo=angular)](https://angular.dev)
 
 A .NET tool that creates full-stack projects with an ASP.NET Core API, a background worker and an Angular client, and adds entities to them. The created project comes with accounts, two-factor authentication, roles and permissions, live updates through SignalR, light and dark themes, localization, telemetry and tests. `template/FEATURES.md` lists every feature.
 
