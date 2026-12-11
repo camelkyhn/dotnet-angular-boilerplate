@@ -130,7 +130,7 @@ dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ../qa-none --
 
 ## Publishing
 
-Pushing a tag such as `v1.2.0` runs the publish workflow, which tests the tool, packs it with the version of the tag and pushes it to nuget.org with trusted publishing. The workflow logs in with the OpenID Connect token of GitHub Actions and gets an API key that is valid for an hour, so the repository keeps no API key. It needs a trusted publishing policy on nuget.org for this repository and the `publish.yml` workflow, and the `NUGET_USER` secret with the nuget.org profile name, not the email address. Tag a commit of `master` whose workflow passed, and use a new version every time, because nuget.org does not accept a version twice.
+Pushing a tag such as `v1.2.0` runs the publish workflow, which tests the tool, packs it with the version of the tag and pushes it to nuget.org with trusted publishing. The workflow logs in with the OpenID Connect token of GitHub Actions and gets an API key that is valid for an hour, so the repository keeps no API key. It needs a trusted publishing policy on nuget.org for this repository and the `publish.yml` workflow, and the `NUGET_USER` secret with the nuget.org profile name, not the email address. Tag a commit of `master` whose workflow passed, and use a new version every time, because nuget.org does not accept a version twice. The workflow skips a version that is already on nuget.org, so pushing a tag again does not fail.
 
 ```powershell
 git tag v1.2.0
