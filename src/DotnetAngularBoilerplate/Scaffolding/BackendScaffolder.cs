@@ -8,12 +8,14 @@ namespace DotnetAngularBoilerplate.Scaffolding
     {
         private readonly EntityDefinition _entity;
         private readonly string _backendPath;
+        private readonly FileChangeSet _changeSet;
         private readonly string _newLine;
 
-        public BackendScaffolder(EntityDefinition entity, string backendPath)
+        public BackendScaffolder(EntityDefinition entity, string backendPath, FileChangeSet changeSet)
         {
             _entity = entity;
             _backendPath = backendPath;
+            _changeSet = changeSet;
             _newLine = SourceFile.DetectNewLine(ProjectPath("Storage", "DatabaseContext.cs"));
         }
 
@@ -27,13 +29,11 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         public string EntityPath => ProjectPath("Middleware", "Entities", A, E + ".cs");
 
-        public IReadOnlyList<string> Write()
+        public void Write()
         {
-            var writtenList = new List<string>();
             void WriteFile(string path, string content)
             {
-                SourceFile.WriteNew(path, content, _newLine);
-                writtenList.Add(path);
+                _changeSet.WriteNew(path, content, _newLine);
             }
 
             WriteFile(EntityPath, CreateEntity());
@@ -53,7 +53,6 @@ namespace DotnetAngularBoilerplate.Scaffolding
             AddDbSet();
             AddMappings(WriteFile);
             AddControllerMocks();
-            return writtenList;
         }
 
         private string ProjectPath(string project, params string[] pathList)
@@ -99,8 +98,6 @@ namespace DotnetAngularBoilerplate.Scaffolding
         {
             return $"        public {property.ClrType} {property.Name} {{ get; set; }}";
         }
-
-        private bool HasRequiredString => _entity.PropertyList.Any(x => x.IsString && x.IsRequired);
 
         private bool HasConstantLength => _entity.PropertyList.Any(x => x.IsString && x.MaxLength == null);
 
@@ -497,7 +494,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddArea()
         {
-            var file = SourceFile.Read(ProjectPath("Middleware", "Constants", "Areas.cs"));
+            var file = _changeSet.Read(ProjectPath("Middleware", "Constants", "Areas.cs"));
             if (file.Contains($"public const string {A} = "))
             {
                 return;
@@ -509,14 +506,14 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddController()
         {
-            var file = SourceFile.Read(ProjectPath("Middleware", "Constants", "Controllers.cs"));
+            var file = _changeSet.Read(ProjectPath("Middleware", "Constants", "Controllers.cs"));
             file.InsertBefore("\n    }\n}", $"\n        public const string {E} = \"{E}\";", true);
             file.Save();
         }
 
         private void AddPermissions()
         {
-            var file = SourceFile.Read(ProjectPath("Middleware", "Constants", "Permissions.cs"));
+            var file = _changeSet.Read(ProjectPath("Middleware", "Constants", "Permissions.cs"));
             var permission = _entity.PermissionName;
             var prefix = "{Areas." + A + "}.{Controllers." + E + "}";
             var lineList = new List<string>
@@ -540,7 +537,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddRealtimeGroup()
         {
-            var file = SourceFile.Read(ProjectPath("Middleware", "Constants", "Realtime.cs"));
+            var file = _changeSet.Read(ProjectPath("Middleware", "Constants", "Realtime.cs"));
             var start = file.Content.IndexOf("IReadOnlyDictionary<string, string> Permissions", System.StringComparison.Ordinal);
             var index = start < 0 ? -1 : file.Content.IndexOf("\n            };", start, System.StringComparison.Ordinal);
             if (index < 0)
@@ -557,7 +554,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddDbSet()
         {
-            var file = SourceFile.Read(ProjectPath("Storage", "DatabaseContext.cs"));
+            var file = _changeSet.Read(ProjectPath("Storage", "DatabaseContext.cs"));
             file.InsertAfterLastLineContaining("public DbSet<", $"        public DbSet<{E}> {_entity.Plural} {{ get; set; }}");
             file.AddUsing($"{P}.Middleware.Entities.{A}");
             file.Save();
@@ -573,7 +570,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
                                 .ForAuditors();
                 """;
             var profilePath = ProjectPath("Middleware", "Mapping", "Profiles", A + "MappingProfile.cs");
-            if (!File.Exists(profilePath))
+            if (!_changeSet.Exists(profilePath))
             {
                 writeFile(profilePath, $$"""
                     using {{P}}.Middleware.Dtos.{{A}}.{{_entity.Plural}};
@@ -593,7 +590,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
                 return;
             }
 
-            var file = SourceFile.Read(profilePath);
+            var file = _changeSet.Read(profilePath);
             file.InsertBefore("\n        }\n    }\n}", "\n\n" + maps, true);
             file.AddUsing($"{P}.Middleware.Dtos.{A}.{_entity.Plural}");
             file.AddUsing($"{P}.Middleware.Entities.{A}");
@@ -602,7 +599,7 @@ namespace DotnetAngularBoilerplate.Scaffolding
 
         private void AddControllerMocks()
         {
-            var file = SourceFile.Read(ProjectPath("Tests", "Mocks", "Components", "ControllerMocks.cs"));
+            var file = _changeSet.Read(ProjectPath("Tests", "Mocks", "Components", "ControllerMocks.cs"));
             file.InsertAfterLastLineContaining("Service { get; } = Substitute.For<I", $"        public I{E}Service {E}Service {{ get; }} = Substitute.For<I{E}Service>();");
             file.InsertBefore("\n    }\n}", $"\n\n        public {E}Controller Create{E}Controller() => new({E}Service);", true);
             file.AddUsing($"{P}.Business.Services.{A}");

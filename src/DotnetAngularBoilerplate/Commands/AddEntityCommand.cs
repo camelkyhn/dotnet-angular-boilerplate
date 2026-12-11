@@ -54,31 +54,44 @@ namespace DotnetAngularBoilerplate.Commands
             var propertyList = (propertyValueList.Count == 0 ? ["Name:string"] : propertyValueList).Select(EntityProperty.Parse).ToList();
             var entity = new EntityDefinition(project.PascalName, arguments.PositionalList[0], area, arguments.GetOption(PluralOption), arguments.GetOption(KeyOption) ?? "int", propertyList, arguments.GetOption(IconOption) ?? "ti-table");
 
-            var backend = new BackendScaffolder(entity, project.BackendPath);
-            if (File.Exists(backend.EntityPath))
+            var areasPath = Path.Combine(project.BackendPath, $"{project.PascalName}.Middleware", "Constants", "Areas.cs");
+            if (!File.Exists(areasPath))
             {
-                throw new CommandException($"The entity '{entity.Name}' already exists in '{backend.EntityPath}'.");
+                throw new CommandException($"'{areasPath}' was not found. Run the command in the root folder of a project created by the new command.");
             }
 
-            var areasContent = File.ReadAllText(Path.Combine(project.BackendPath, $"{project.PascalName}.Middleware", "Constants", "Areas.cs"));
+            var areasContent = File.ReadAllText(areasPath);
             var isNewArea = !areasContent.Contains($"public const string {entity.Area} = ", System.StringComparison.Ordinal);
-            var writtenList = backend.Write().ToList();
-            writtenList.AddRange(new FrontendScaffolder(entity, project.FrontendPath).Write());
-            var addedTextList = LocalizationScaffolder.Write(entity, Path.Combine(project.BackendPath, $"{project.PascalName}.WebAPI", "Localizations"), isNewArea);
+            ProjectSymbolIndex.Load(project.BackendPath, project.PascalName).EnsureAvailable(entity, isNewArea);
 
-            _output.WriteLine($"Added the {entity.Name} entity to the {entity.Area} area with {writtenList.Count} new files.");
-            foreach (var path in writtenList)
+            var changeSet = new FileChangeSet();
+            new BackendScaffolder(entity, project.BackendPath, changeSet).Write();
+            new FrontendScaffolder(entity, project.FrontendPath, changeSet).Write();
+            var addedTextList = LocalizationScaffolder.Write(entity, Path.Combine(project.BackendPath, $"{project.PascalName}.WebAPI", "Localizations"), isNewArea, changeSet);
+            changeSet.Commit();
+
+            _output.WriteLine($"Added the {entity.Name} entity to the {entity.Area} area with {changeSet.NewPathList.Count} new files.");
+            foreach (var path in changeSet.NewPathList)
             {
                 _output.WriteLine("  " + Path.GetRelativePath(project.RootPath, path));
             }
 
-            _output.WriteLine($"Added {addedTextList.Count} localization texts. Translate the new texts of the other languages than English.");
-            var iconResult = UpdateIcons(project.FrontendPath);
+            _output.WriteLine($"Added {addedTextList.Count} localization texts.");
+            foreach (var fileGroup in addedTextList.Where(x => x.NeedsTranslation).GroupBy(x => x.FileName))
+            {
+                _output.WriteLine($"  Translate in {fileGroup.Key}: {string.Join(", ", fileGroup.Select(x => x.Key))}");
+            }
+
+            var isIconAdded = UpdateIcons(project.FrontendPath);
+            var storageProject = $"{project.PascalName}.Storage";
+            var startupProject = $"{project.PascalName}.WebAPI";
             _output.WriteLine();
             _output.WriteLine("Next steps:");
-            _output.WriteLine($"  1. In {Path.GetFileName(project.BackendPath)}, run commands\\Windows\\AddMigration.bat and then commands\\Windows\\UpdateDatabase.bat.");
+            _output.WriteLine($"  1. In {Path.GetFileName(project.BackendPath)}, create and apply the migration:");
+            _output.WriteLine($"       dotnet ef migrations add Add{entity.Name} --project {storageProject} --startup-project {startupProject}");
+            _output.WriteLine($"       dotnet ef database update --project {storageProject} --startup-project {startupProject}");
             _output.WriteLine($"  2. Start the API and run 'npm run nswag' in {Path.GetFileName(project.FrontendPath)} to generate {entity.Name}ControllerProxy.");
-            if (!iconResult)
+            if (!isIconAdded)
             {
                 _output.WriteLine($"  3. Run 'npm run icons' in {Path.GetFileName(project.FrontendPath)} to add the {entity.IconClassName} icon to the icon subset.");
             }

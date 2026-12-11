@@ -76,17 +76,28 @@ namespace DotnetAngularBoilerplate.Commands
             }
 
             var tokens = new TemplateTokens(projectName, owner, domain);
-            var fileCount = new TemplateWriter(_templatePath, moduleCatalog, excludedModuleList, tokens).Write(outputPath);
-            _output.WriteLine($"Created {fileCount} files in '{outputPath}'.");
-
             var backendPath = Path.Combine(outputPath, $"{projectName.KebabName}-backend");
             var frontendPath = Path.Combine(outputPath, $"{projectName.KebabName}-frontend");
-            DevelopmentSecretWriter.Write(Path.Combine(backendPath, $"{projectName.PascalName}.WebAPI", "appsettings.Development.json"), $"{projectName.PascalName} Data Protection");
-            _output.WriteLine("Created new development keys and a new data protection certificate.");
+            var createdRootPath = FindFirstMissingDirectory(outputPath);
+            try
+            {
+                var fileCount = new TemplateWriter(_templatePath, moduleCatalog, excludedModuleList, tokens).Write(outputPath);
+                _output.WriteLine($"Created {fileCount} files in '{outputPath}'.");
+                DevelopmentSecretWriter.Write(Path.Combine(backendPath, $"{projectName.PascalName}.WebAPI", "appsettings.Development.json"), $"{projectName.PascalName} Data Protection");
+                _output.WriteLine("Created new development keys and a new data protection certificate.");
+                if (excludedModuleList.Count > 0)
+                {
+                    TablerIconSubsetWriter.Write(frontendPath);
+                }
+            }
+            catch
+            {
+                RemoveOutput(outputPath, createdRootPath);
+                throw;
+            }
 
             if (excludedModuleList.Count > 0)
             {
-                TablerIconSubsetWriter.Write(frontendPath);
                 _output.WriteLine($"Left out: {string.Join(", ", excludedModuleList.Select(x => x.Name))}.");
                 if (!arguments.HasFlag(NoMigrationFlag))
                 {
@@ -112,6 +123,40 @@ namespace DotnetAngularBoilerplate.Commands
             return 0;
         }
 
+        private static string FindFirstMissingDirectory(string path)
+        {
+            string missingPath = null;
+            for (var directory = path; !string.IsNullOrEmpty(directory) && !Directory.Exists(directory); directory = Path.GetDirectoryName(directory))
+            {
+                missingPath = directory;
+            }
+
+            return missingPath;
+        }
+
+        private static void RemoveOutput(string outputPath, string createdRootPath)
+        {
+            if (createdRootPath != null)
+            {
+                if (Directory.Exists(createdRootPath))
+                {
+                    Directory.Delete(createdRootPath, true);
+                }
+
+                return;
+            }
+
+            foreach (var directory in Directory.EnumerateDirectories(outputPath))
+            {
+                Directory.Delete(directory, true);
+            }
+
+            foreach (var file in Directory.EnumerateFiles(outputPath))
+            {
+                File.Delete(file);
+            }
+        }
+
         private void CreateInitialMigration(string backendPath, ProjectName projectName)
         {
             var migrationPath = Path.Combine(backendPath, $"{projectName.PascalName}.Storage", "Migrations");
@@ -134,7 +179,7 @@ namespace DotnetAngularBoilerplate.Commands
             }
 
             _output.WriteLine(result.Output.Trim());
-            _output.WriteLine("Could not create the initial migration. Install the Entity Framework Core tools with 'dotnet tool install --global dotnet-ef' if they are missing, then run commands\\Windows\\AddMigration.bat in the backend folder with the name Initial_Migration.");
+            _output.WriteLine($"Could not create the initial migration. Install the Entity Framework Core tools with 'dotnet tool install --global dotnet-ef' if they are missing, then run 'dotnet ef migrations add Initial_Migration --project {projectName.PascalName}.Storage --startup-project {projectName.PascalName}.WebAPI' in the backend folder.");
         }
 
         private static List<TemplateModule> ResolveExcludedModules(TemplateModuleCatalog moduleCatalog, IEnumerable<string> valueList)
