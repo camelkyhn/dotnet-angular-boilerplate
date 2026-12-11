@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.RegularExpressions;
 
 namespace DotnetAngularBoilerplate.Generation
@@ -8,7 +7,7 @@ namespace DotnetAngularBoilerplate.Generation
         private ProjectName(string pascalName)
         {
             PascalName = pascalName;
-            KebabName = ToKebabCase(pascalName);
+            KebabName = NameCasing.ToKebab(pascalName);
         }
 
         public string PascalName { get; }
@@ -33,28 +32,6 @@ namespace DotnetAngularBoilerplate.Generation
             projectName = new ProjectName(value);
             error = null;
             return true;
-        }
-
-        private static string ToKebabCase(string value)
-        {
-            var builder = new StringBuilder();
-            for (var index = 0; index < value.Length; index++)
-            {
-                var character = value[index];
-                if (index > 0 && char.IsUpper(character))
-                {
-                    var previous = value[index - 1];
-                    var isNextLower = index + 1 < value.Length && char.IsLower(value[index + 1]);
-                    if (char.IsLower(previous) || char.IsDigit(previous) || (char.IsUpper(previous) && isNextLower))
-                    {
-                        builder.Append('-');
-                    }
-                }
-
-                builder.Append(char.ToLowerInvariant(character));
-            }
-
-            return builder.ToString();
         }
 
         [GeneratedRegex("^[A-Z][A-Za-z0-9]*$")]

@@ -37,9 +37,21 @@ namespace DotnetAngularBoilerplate.Generation
                 {
                     var directive = match.Groups["directive"].Value;
                     var expression = match.Groups["expression"].Value.Trim();
-                    if (directive == "if")
+                    if (directive == "elif")
+                    {
+                        if ((frameStack.Count > 0 && frameStack.Peek().IsOwn) || HasKnownSymbol(expression))
+                        {
+                            throw new InvalidOperationException($"'{filePath}' has a #elif of a module on line {lineNumber}. Use #if, #else and #endif for modules.");
+                        }
+                    }
+                    else if (directive == "if")
                     {
                         var isOwn = IsOwnExpression(expression);
+                        if (!isOwn && HasKnownSymbol(expression))
+                        {
+                            throw new InvalidOperationException($"'{filePath}' has the unsupported module expression '{expression}' on line {lineNumber}. Combine module symbols only with || and !.");
+                        }
+
                         var isActive = !isOwn || Evaluate(expression);
                         frameStack.Push(new MarkerFrame(isOwn, isActive));
                         if (isOwn)
@@ -145,6 +157,11 @@ namespace DotnetAngularBoilerplate.Generation
             return symbols.Count > 0 && symbols.All(_knownSymbols.Contains);
         }
 
+        private bool HasKnownSymbol(string expression)
+        {
+            return SymbolRegex().Matches(expression).Any(x => _knownSymbols.Contains(x.Value));
+        }
+
         private bool Evaluate(string expression)
         {
             return expression.Split("||").Select(x => x.Trim()).Any(term => term.StartsWith('!') ? !_enabledSymbols.Contains(term[1..].Trim()) : _enabledSymbols.Contains(term));
@@ -167,8 +184,11 @@ namespace DotnetAngularBoilerplate.Generation
             }
         }
 
-        [GeneratedRegex(@"^\s*(?:(?://|#|<!--|/\*)\s*)?#(?<directive>if|else|endif)\b(?<expression>[^-*]*?)\s*(?:-->|\*/)?\s*$")]
+        [GeneratedRegex(@"^\s*(?:(?://|#|<!--|/\*)\s*)?#(?<directive>if|elif|else|endif)\b(?<expression>[^-*]*?)\s*(?:-->|\*/)?\s*$")]
         private static partial Regex MarkerRegex();
+
+        [GeneratedRegex("[A-Za-z_][A-Za-z0-9_]*")]
+        private static partial Regex SymbolRegex();
 
         private readonly record struct MarkerFrame(bool IsOwn, bool IsActive);
     }

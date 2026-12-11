@@ -27,7 +27,7 @@ namespace DotnetAngularBoilerplate
                     _ => throw new CommandException($"Unknown command '{command}'.")
                 };
             }
-            catch (CommandException exception)
+            catch (Exception exception) when (exception is CommandException or IOException or UnauthorizedAccessException)
             {
                 error.WriteLine(exception.Message);
                 return 1;

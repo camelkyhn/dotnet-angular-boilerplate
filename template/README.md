@@ -54,6 +54,8 @@ cd boilerplate-backend
 commands\Windows\UpdateDatabase.bat
 ```
 
+On Linux and macOS, run `sh commands/Unix/UpdateDatabase.sh` instead of the last command.
+
 ## Running
 
 Run everything in Docker:
@@ -110,7 +112,7 @@ docker compose --env-file .env.Development exec postgresql-backup sh /scripts/da
 
 ## Changing the API
 
-- The scripts in `boilerplate-backend/commands/Windows` add, apply, unapply and remove the database migrations.
+- The scripts in `boilerplate-backend/commands/Windows`, or with `sh` the scripts in `boilerplate-backend/commands/Unix`, add, apply, unapply and remove the database migrations. Run them in `boilerplate-backend`.
 - After an API change, start the API and run `npm run nswag` in `boilerplate-frontend` to regenerate the controller proxies in `src/shared/controller-proxies`. Do not edit them by hand.
 
 ## Dependency updates

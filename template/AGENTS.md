@@ -93,7 +93,7 @@
 
 ## Database migrations
 
-- Add, apply, unapply, and remove migrations with the scripts in `boilerplate-backend/commands/Windows`.
+- Add, apply, unapply, and remove migrations with the scripts in `boilerplate-backend/commands/Windows`, or with `sh` and the scripts in `boilerplate-backend/commands/Unix` on Linux and macOS.
 
 ## Generated code
 

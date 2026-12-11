@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="..\..\build\Template.targets" />
+
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>disable</Nullable>

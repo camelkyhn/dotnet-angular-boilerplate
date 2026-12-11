@@ -89,5 +89,25 @@ namespace DotnetAngularBoilerplate.Tests.Generation
             Assert.ThrowsExactly<InvalidOperationException>(() => Process("#if GEO\na\n"));
             Assert.ThrowsExactly<InvalidOperationException>(() => Process("#if GEO\na\n#endif\n#endif\n"));
         }
+
+        [TestMethod]
+        [DataRow("#if GEO && ANNOUNCEMENTS\na\n#endif\n")]
+        [DataRow("#if (GEO)\na\n#endif\n")]
+        [DataRow("#if GEO || DEBUG\na\n#endif\n")]
+        [DataRow("// #if GEO ||\na\n// #endif\n")]
+        [DataRow("#if GEO\na\n#elif ANNOUNCEMENTS\nb\n#endif\n")]
+        [DataRow("#if DEBUG\na\n#elif GEO\nb\n#endif\n")]
+        public void AnUnsupportedModuleExpressionFails(string content)
+        {
+            Assert.ThrowsExactly<InvalidOperationException>(() => Process(content, "GEO"));
+        }
+
+        [TestMethod]
+        public void AnElifOfUnknownSymbolsIsLeftForTheCompiler()
+        {
+            const string content = "#if DEBUG\na\n#elif TRACE\nb\n#else\nc\n#endif\n";
+
+            Assert.AreEqual(content, Process(content));
+        }
     }
 }

@@ -6,3 +6,6 @@ obj/
 artifacts/
 TestResults/
 *.nupkg
+template/.env
+template/.containers/
+template/.claude/settings.local.json
