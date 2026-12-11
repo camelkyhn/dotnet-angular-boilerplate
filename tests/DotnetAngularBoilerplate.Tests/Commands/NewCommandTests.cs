@@ -17,6 +17,7 @@ namespace DotnetAngularBoilerplate.Tests.Commands
         private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName);
         private static readonly Regex MarkerRegex = new(@"^\s*(//\s*|<!--\s*|#\s*)?#(if|else|endif)\b", RegexOptions.Multiline);
         private static readonly Regex TemplateNameRegex = new("(?i)boilerplate");
+        private static readonly string[] UserSecretsProjectNameList = ["QaShop.WebAPI", "QaShop.Worker"];
 
         private string _outputPath;
 
@@ -79,6 +80,23 @@ namespace DotnetAngularBoilerplate.Tests.Commands
 
             Assert.AreNotEqual(templateKey, key);
             Assert.AreEqual(128, key.Length);
+        }
+
+        [TestMethod]
+        public void EveryProjectGetsItsOwnUserSecrets()
+        {
+            Run("new", "QaShop", "-o", _outputPath, "--no-git");
+            Run("new", "QaShop", "-o", Path.Combine(_outputPath, "second"), "--no-git");
+
+            var idList = new[] { ProjectPath, Path.Combine(_outputPath, "second", "qa-shop") }
+                .SelectMany(projectPath => UserSecretsProjectNameList.Select(name => ReadUserSecretsId(Path.Combine(projectPath, "qa-shop-backend", name, $"{name}.csproj"))))
+                .ToList();
+
+            Assert.AreEqual(idList[0], idList[1]);
+            Assert.AreEqual(idList[2], idList[3]);
+            Assert.AreNotEqual(idList[0], idList[2]);
+            Assert.DoesNotContain(TemplateTokens.UserSecretsId, idList);
+            Assert.IsTrue(Guid.TryParse(idList[0], out _));
         }
 
         [TestMethod]
@@ -185,6 +203,11 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             {
                 StringAssert.Contains(result.Output, name);
             }
+        }
+
+        private static string ReadUserSecretsId(string projectFilePath)
+        {
+            return Regex.Match(File.ReadAllText(projectFilePath), "<UserSecretsId>([^<]+)</UserSecretsId>").Groups[1].Value;
         }
 
         private static string ReadJwtKey(string settings)

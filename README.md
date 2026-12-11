@@ -86,6 +86,7 @@ The `template` folder is a working copy of the boilerplate with `Boilerplate` as
 | `BOILERPLATE` | The upper case kebab-case name, for mixed-case test data |
 | `boilerplate.com` | The domain |
 | `boilerplate-owner` | The GitHub account |
+| `5cc020d9-d2d4-4570-b818-9c37729178bd` | A new user secrets id, so that the projects do not share their user secrets |
 
 The code of a module is marked with its symbol from `template/modules.json`, and the tool removes the markers, keeping or dropping the code between them:
 
