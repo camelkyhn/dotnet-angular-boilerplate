@@ -86,7 +86,7 @@
 
 ## Processes and development data
 
-- Before starting test servers, check ports 4200, 5000, 5001, and 5003. If a port is occupied, ask or use another port.
+- Before starting test servers, check ports 4200, 5001, 5002, and 5003. If a port is occupied, ask or use another port.
 - Stop only processes started by the agent, using their PIDs. Never kill a process merely because it listens on a port.
 - Real create, update, and delete operations are allowed through the local Development API and its PostgreSQL database for end-to-end testing. Prefer clearly named `qa-` test records and clean them up when practical.
 - Never write test data to production. Treat any environment that is not clearly Development as off limits.

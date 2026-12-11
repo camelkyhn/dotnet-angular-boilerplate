@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using DotnetAngularBoilerplate.Generation;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace DotnetAngularBoilerplate.Tests.Commands
@@ -9,7 +10,7 @@ namespace DotnetAngularBoilerplate.Tests.Commands
     [TestClass]
     public sealed class AddEntityCommandTests
     {
-        private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, "template");
+        private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName);
 
         private string _outputPath;
 

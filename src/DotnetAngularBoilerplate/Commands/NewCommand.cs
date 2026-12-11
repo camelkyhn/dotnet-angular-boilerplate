@@ -67,7 +67,8 @@ namespace DotnetAngularBoilerplate.Commands
                 throw new CommandException($"'{domain}' is not a valid domain.");
             }
 
-            var moduleCatalog = TemplateModuleCatalog.Load(_templatePath);
+            var templateSource = TemplateSource.Load(_templatePath);
+            var moduleCatalog = TemplateModuleCatalog.Load(templateSource);
             var excludedModuleList = ResolveExcludedModules(moduleCatalog, arguments.GetOptionList(WithoutOption));
             var outputPath = Path.GetFullPath(Path.Combine(arguments.GetOption(OutputOption) ?? Directory.GetCurrentDirectory(), projectName.KebabName));
             if (Directory.Exists(outputPath) && Directory.EnumerateFileSystemEntries(outputPath).Any())
@@ -81,7 +82,7 @@ namespace DotnetAngularBoilerplate.Commands
             var createdRootPath = FindFirstMissingDirectory(outputPath);
             try
             {
-                var fileCount = new TemplateWriter(_templatePath, moduleCatalog, excludedModuleList, tokens).Write(outputPath);
+                var fileCount = new TemplateWriter(templateSource, moduleCatalog, excludedModuleList, tokens).Write(outputPath);
                 _output.WriteLine($"Created {fileCount} files in '{outputPath}'.");
                 DevelopmentSecretWriter.Write(Path.Combine(backendPath, $"{projectName.PascalName}.WebAPI", "appsettings.Development.json"), $"{projectName.PascalName} Data Protection");
                 _output.WriteLine("Created new development keys and a new data protection certificate.");

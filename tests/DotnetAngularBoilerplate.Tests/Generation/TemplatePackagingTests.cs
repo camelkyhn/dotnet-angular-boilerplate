@@ -12,7 +12,7 @@ namespace DotnetAngularBoilerplate.Tests.Generation
         private const string TemplateFolderName = "template";
 
         [TestMethod]
-        public void TheCopiedTemplateHoldsExactlyTheFilesThatGitKeeps()
+        public void TheTemplateArchiveHoldsExactlyTheFilesThatGitKeeps()
         {
             var repositoryPath = FindRepositoryPath();
             var result = ProcessRunner.Run("git", repositoryPath, "-c", "core.quotepath=false", "ls-files", "--cached", "--others", "--exclude-standard", "--", TemplateFolderName);
@@ -26,16 +26,12 @@ namespace DotnetAngularBoilerplate.Tests.Generation
                 .Select(x => x[(TemplateFolderName.Length + 1)..])
                 .Order(StringComparer.Ordinal)
                 .ToList();
-            var templatePath = Path.Combine(AppContext.BaseDirectory, TemplateFolderName);
-            var actualList = Directory.EnumerateFiles(templatePath, "*", SearchOption.AllDirectories)
-                .Select(x => Path.GetRelativePath(templatePath, x).Replace('\\', '/'))
-                .Order(StringComparer.Ordinal)
-                .ToList();
+            var actualList = TemplateSource.Load(Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName)).RelativePathList.ToList();
 
             var extraList = actualList.Except(expectedList, StringComparer.Ordinal).ToList();
             var missingList = expectedList.Except(actualList, StringComparer.Ordinal).ToList();
-            Assert.IsEmpty(extraList, "Copied but ignored by Git: " + string.Join(", ", extraList));
-            Assert.IsEmpty(missingList, "Kept by Git but not copied: " + string.Join(", ", missingList));
+            Assert.IsEmpty(extraList, "Archived but ignored by Git: " + string.Join(", ", extraList));
+            Assert.IsEmpty(missingList, "Kept by Git but not archived: " + string.Join(", ", missingList));
         }
 
         private static string FindRepositoryPath()

@@ -10,7 +10,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=${ENVIRONMENT}
       - ASPNETCORE_HTTPS_PORTS=5001
-      - ASPNETCORE_HTTP_PORTS=5000
+      - ASPNETCORE_HTTP_PORTS=5002
       - ConnectionStrings__DatabaseConnection=User ID=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Host=postgresql;Port=5432;Database=Boilerplate.${ENVIRONMENT};Pooling=true;Maximum Pool Size=30
       - ConnectionStrings__CacheConnection=redis:6379
       - FileStorage__RootPath=/app/files
@@ -20,15 +20,15 @@ services:
       - path: .env
         required: false
     ports:
-      - "5000:5000"
+      - "5002:5002"
       - "5001:5001"
     deploy:
       resources:
         limits:
           memory: 512M
     volumes:
-      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
-      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      - ${DOTNET_USER_SECRETS_PATH:-${APPDATA}/Microsoft/UserSecrets}:/home/app/.microsoft/usersecrets:ro
+      - ${ASPNET_HTTPS_PATH:-${APPDATA}/ASP.NET/Https}:/home/app/.aspnet/https:ro
       - ./.containers/files:/app/files
     depends_on:
       postgresql:
@@ -58,7 +58,7 @@ services:
       - path: .env
         required: false
     volumes:
-      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${DOTNET_USER_SECRETS_PATH:-${APPDATA}/Microsoft/UserSecrets}:/home/app/.microsoft/usersecrets:ro
       - ./.containers/files:/app/files
     deploy:
       resources:

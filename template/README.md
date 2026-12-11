@@ -36,6 +36,13 @@ dotnet dev-certs https -ep "$env:APPDATA\ASP.NET\Https\Boilerplate.WebAPI.pfx" -
 dotnet user-secrets set "Kestrel:Certificates:Development:Password" "<certificate-password>" --project boilerplate-backend/Boilerplate.WebAPI
 ```
 
+On Linux and macOS, export the certificate to `~/.aspnet/https/Boilerplate.WebAPI.pfx` instead, and tell Docker Compose where the user secrets and the certificate are, for example in `~/.zprofile` or `~/.profile`:
+
+```sh
+export DOTNET_USER_SECRETS_PATH="$HOME/.microsoft/usersecrets"
+export ASPNET_HTTPS_PATH="$HOME/.aspnet/https"
+```
+
 The frontend exports its own copy of the certificate when it starts.
 
 The Development settings live in one place, the `appsettings.Development.json` files of the API and the worker, so the API and the worker behave the same whether they are started from the IDE or in Docker. The containers read the same files and only replace the host names of PostgreSQL, Redis, Mailpit and the Aspire Dashboard with the names of their containers. `.env.Development` only gives the environment name and the database user and password of the PostgreSQL container, which are the same as in the connection string of the settings. `admin@boilerplate.com` logs in with the `AdminPassword` of the settings. These values are only for local development.
@@ -45,6 +52,8 @@ Outside the Development environment the containers take their secrets from a `.e
 ```powershell
 [Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 ```
+
+On Linux and macOS, `openssl rand -hex 32` does the same.
 
 Start the database and apply the migrations:
 
@@ -73,7 +82,7 @@ npm ci
 npm run start-dev
 ```
 
-The Docker client and `npm run start-dev` both use port 4200, so stop the `boilerplate.web.client` container before starting the client locally. The API from the IDE and the API container also share ports 5000 and 5001.
+The Docker client and `npm run start-dev` both use port 4200, so stop the `boilerplate.web.client` container before starting the client locally. The API from the IDE and the API container also share ports 5001 and 5002.
 
 | Address | Service |
 |---|---|
