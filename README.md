@@ -12,11 +12,17 @@ A .NET tool that creates full-stack projects with an ASP.NET Core API, a backgro
 ## Installing
 
 ```powershell
+dotnet tool install --global DotnetAngularBoilerplate
+```
+
+The tool is then available as `dotnet-angular-boilerplate`, and `dotnet tool update --global DotnetAngularBoilerplate` updates it. To install the tool from the repository instead:
+
+```powershell
 dotnet pack src/DotnetAngularBoilerplate -c Release -o artifacts
 dotnet tool install --global DotnetAngularBoilerplate --add-source artifacts
 ```
 
-The tool is then available as `dotnet-angular-boilerplate`. Without installing it, `dotnet run --project src/DotnetAngularBoilerplate -- <command>` runs it from the repository.
+Without installing it, `dotnet run --project src/DotnetAngularBoilerplate -- <command>` runs it from the repository.
 
 ## Creating a project
 
@@ -113,3 +119,12 @@ dotnet run --project src/DotnetAngularBoilerplate -- new QaShop -o ../qa-none --
 ## Tests
 
 `dotnet test` runs the tests of the tool, which also create projects from the template and add entities to them. The workflow of the repository additionally creates both projects above and builds and tests their backends and frontends. It also adds an entity to a project with every module, creates its migration, builds and tests the backend, starts the API with PostgreSQL and Redis to generate the controller proxies, and builds and tests the frontend. On macOS it tests the tool, installs it from its package, creates a project with every module, builds the backend, and tests and builds the frontend. The backend tests need Docker, which the macOS runners do not have.
+
+## Publishing
+
+Pushing a tag such as `v1.2.0` runs the publish workflow, which tests the tool, packs it with the version of the tag and pushes it to nuget.org with the `NUGET_API_KEY` secret of the repository. Tag a commit of `master` whose workflow passed, and use a new version every time, because nuget.org does not accept a version twice.
+
+```powershell
+git tag v1.2.0
+git push origin v1.2.0
+```
