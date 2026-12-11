@@ -1,5 +1,6 @@
 # .NET and Angular Boilerplate
 
+[![CI](https://github.com/camelkyhn/dotnet-angular-boilerplate/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/camelkyhn/dotnet-angular-boilerplate/actions/workflows/ci.yml?query=branch%3Amaster)
 [![NuGet](https://img.shields.io/nuget/v/DotnetAngularBoilerplate)](https://www.nuget.org/packages/DotnetAngularBoilerplate)
 
 A .NET tool that creates full-stack projects with an ASP.NET Core API, a background worker and an Angular client, and adds entities to them. The created project comes with accounts, two-factor authentication, roles and permissions, live updates through SignalR, light and dark themes, localization, telemetry and tests. `template/FEATURES.md` lists every feature.
