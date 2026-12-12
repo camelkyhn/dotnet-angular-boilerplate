@@ -17,6 +17,7 @@ namespace DotnetAngularBoilerplate.Tests.Commands
         private static readonly string TemplatePath = Path.Combine(AppContext.BaseDirectory, TemplateSource.ArchiveFileName);
         private static readonly Regex MarkerRegex = new(@"^\s*(//\s*|<!--\s*|#\s*)?#(if|else|endif)\b", RegexOptions.Multiline);
         private static readonly Regex TemplateNameRegex = new("(?i)boilerplate");
+        private static readonly Regex DefaultRepositoryNameRegex = new("qa-shop-(backend|frontend)");
         private static readonly string[] UserSecretsProjectNameList = ["QaShop.WebAPI", "QaShop.Worker"];
 
         private string _outputPath;
@@ -144,6 +145,44 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             StringAssert.Contains(unknownModule.Error, "Unknown module 'weather'");
             Assert.AreEqual(1, existingFolder.ExitCode);
             StringAssert.Contains(existingFolder.Error, "already holds 'existing'");
+        }
+
+        [TestMethod]
+        public void TheBackendAndFrontendCanHaveTheirOwnNames()
+        {
+            var result = Run("new", "QaShop", "-o", _outputPath, "--backend-name", "qa-shop-api", "--frontend-name", "qa-shop-client", "--no-git");
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, "qa-shop-api", "QaShop.sln")));
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, "qa-shop-client", "angular.json")));
+            Assert.IsFalse(Directory.Exists(BackendPath));
+            Assert.IsFalse(Directory.Exists(FrontendPath));
+            StringAssert.Contains(File.ReadAllText(Path.Combine(ProjectPath, "compose.yaml")), "context: ./qa-shop-api");
+            StringAssert.Contains(File.ReadAllText(Path.Combine(ProjectPath, "qa-shop-client", "e2e", "support.spec.ts")), "\"qa-shop-api\"");
+            foreach (var filePath in Directory.EnumerateFiles(ProjectPath, "*", SearchOption.AllDirectories))
+            {
+                StringAssert.DoesNotMatch(File.ReadAllText(filePath), DefaultRepositoryNameRegex, filePath);
+            }
+
+            var entity = Run("add-entity", "Product", "--area", "Catalog", "-p", "Name:string", "--path", ProjectPath);
+
+            Assert.AreEqual(0, entity.ExitCode, entity.Error);
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, "qa-shop-api", "QaShop.Middleware", "Entities", "Catalog", "Product.cs")));
+            Assert.IsTrue(File.Exists(Path.Combine(ProjectPath, "qa-shop-client", "src", "app", "catalog", "products", "products.component.ts")));
+        }
+
+        [TestMethod]
+        [DataRow("--backend-name", "QaShop_Api", "is not a valid name for --backend-name")]
+        [DataRow("--frontend-name", "qa-shop-", "is not a valid name for --frontend-name")]
+        [DataRow("--backend-name", "qa-shop", "need different names")]
+        [DataRow("--frontend-name", "qa-shop-backend", "need different names")]
+        public void AnInvalidOrRepeatedRepositoryNameIsRefused(string option, string name, string message)
+        {
+            var result = Run("new", "QaShop", "-o", _outputPath, option, name, "--no-git");
+
+            Assert.AreEqual(1, result.ExitCode);
+            StringAssert.Contains(result.Error, message);
+            Assert.IsFalse(Directory.Exists(ProjectPath));
         }
 
         [TestMethod]

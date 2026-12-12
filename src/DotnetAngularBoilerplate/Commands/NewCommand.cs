@@ -15,6 +15,8 @@ namespace DotnetAngularBoilerplate.Commands
         private const string OutputOption = "--output";
         private const string OwnerOption = "--owner";
         private const string DomainOption = "--domain";
+        private const string BackendNameOption = "--backend-name";
+        private const string FrontendNameOption = "--frontend-name";
         private const string WithoutOption = "--without";
         private const string NoGitFlag = "--no-git";
         private const string NoMigrationFlag = "--no-migration";
@@ -37,6 +39,8 @@ namespace DotnetAngularBoilerplate.Commands
             output.WriteLine("  -o, --output <path>    The folder to create the project folder in. The current folder by default.");
             output.WriteLine("  --owner <owner>        The GitHub account of the repositories. The kebab-case project name by default.");
             output.WriteLine("  --domain <domain>      The domain of the application. <kebab-case name>.com by default.");
+            output.WriteLine("  --backend-name <name>  The folder and repository name of the backend. <kebab-case name>-backend by default.");
+            output.WriteLine("  --frontend-name <name> The folder and repository name of the frontend. <kebab-case name>-frontend by default.");
             output.WriteLine("  --without <modules>    Leaves out the given modules, separated by commas. See the modules command.");
             output.WriteLine("  --no-git               Does not initialize the Git repositories.");
             output.WriteLine("  --no-migration         Does not create the initial migration again after leaving out modules.");
@@ -45,7 +49,7 @@ namespace DotnetAngularBoilerplate.Commands
         public int Run(IReadOnlyList<string> argumentList)
         {
             var arguments = CommandArguments.Parse(argumentList, new HashSet<string> { NoGitFlag, NoMigrationFlag }, new Dictionary<string, string> { ["-o"] = OutputOption });
-            arguments.EnsureOnly([OutputOption, OwnerOption, DomainOption, WithoutOption]);
+            arguments.EnsureOnly([OutputOption, OwnerOption, DomainOption, BackendNameOption, FrontendNameOption, WithoutOption]);
             if (arguments.PositionalList.Count != 1)
             {
                 throw new CommandException("Give exactly one project name, for example 'dotnet-angular-boilerplate new MyApp'.");
@@ -68,13 +72,20 @@ namespace DotnetAngularBoilerplate.Commands
                 throw new CommandException($"'{domain}' is not a valid domain.");
             }
 
+            var backendName = GetRepositoryName(arguments, BackendNameOption, $"{projectName.KebabName}-backend");
+            var frontendName = GetRepositoryName(arguments, FrontendNameOption, $"{projectName.KebabName}-frontend");
+            if (backendName == frontendName || backendName == projectName.KebabName || frontendName == projectName.KebabName)
+            {
+                throw new CommandException($"The project folder '{projectName.KebabName}', the backend '{backendName}' and the frontend '{frontendName}' need different names.");
+            }
+
             var templateSource = TemplateSource.Load(_templatePath);
             var moduleCatalog = TemplateModuleCatalog.Load(templateSource);
             var excludedModuleList = ResolveExcludedModules(moduleCatalog, arguments.GetOptionList(WithoutOption));
             var outputPath = Path.GetFullPath(Path.Combine(arguments.GetOption(OutputOption) ?? Directory.GetCurrentDirectory(), projectName.KebabName));
-            var tokens = new TemplateTokens(projectName, owner, domain);
-            var backendPath = Path.Combine(outputPath, $"{projectName.KebabName}-backend");
-            var frontendPath = Path.Combine(outputPath, $"{projectName.KebabName}-frontend");
+            var tokens = new TemplateTokens(projectName, owner, domain, backendName, frontendName);
+            var backendPath = Path.Combine(outputPath, backendName);
+            var frontendPath = Path.Combine(outputPath, frontendName);
             var existingDirectorySet = new[] { outputPath, backendPath, frontendPath }.Where(Directory.Exists).ToHashSet(StringComparer.Ordinal);
             EnsureOnlyRepositories(outputPath, existingDirectorySet);
             var createdRootPath = FindFirstMissingDirectory(outputPath);
@@ -120,6 +131,17 @@ namespace DotnetAngularBoilerplate.Commands
             _output.WriteLine();
             _output.WriteLine($"Next steps are in '{Path.Combine(outputPath, "README.md")}'.");
             return 0;
+        }
+
+        private static string GetRepositoryName(CommandArguments arguments, string option, string defaultName)
+        {
+            var name = arguments.GetOption(option) ?? defaultName;
+            if (!RepositoryNameRegex().IsMatch(name))
+            {
+                throw new CommandException($"'{name}' is not a valid name for {option}. Use lower case letters, digits and single hyphens, for example my-app-api.");
+            }
+
+            return name;
         }
 
         private static string FindFirstMissingDirectory(string path)
@@ -221,6 +243,9 @@ namespace DotnetAngularBoilerplate.Commands
 
         [GeneratedRegex("^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")]
         private static partial Regex OwnerRegex();
+
+        [GeneratedRegex("^(?=.{1,100}$)[a-z0-9]+(?:-[a-z0-9]+)*$")]
+        private static partial Regex RepositoryNameRegex();
 
         [GeneratedRegex("^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$")]
         private static partial Regex DomainRegex();

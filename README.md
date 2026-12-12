@@ -47,9 +47,13 @@ The project folder must be missing, empty, or hold only the Git repositories of 
 | `-o`, `--output <path>` | The folder to create the project folder in. The current folder by default. |
 | `--owner <owner>` | The GitHub account of the repositories, used in the clone commands and the footer. The kebab-case project name by default. |
 | `--domain <domain>` | The domain of the application, used in the mail addresses and the production settings. `<kebab-case name>.com` by default. |
+| `--backend-name <name>` | The folder and repository name of the backend, for example `my-app-api`. `<kebab-case name>-backend` by default. |
+| `--frontend-name <name>` | The folder and repository name of the frontend, for example `my-app-client`. `<kebab-case name>-frontend` by default. |
 | `--without <modules>` | Leaves out the given modules, separated by commas. |
 | `--no-git` | Does not initialize the Git repositories. |
 | `--no-migration` | Does not create the initial migration again after leaving out modules. |
+
+The backend and frontend names may hold lower case letters, digits and single hyphens, and must differ from each other and from the project folder. Give them the names of the GitHub repositories, because the clone commands use them and the end-to-end workflow of the frontend checks out the backend repository by its name. `add-entity` finds the backend by its solution file and the frontend by its `angular.json`, so it works with any names.
 
 Every project gets its own development keys and data protection certificate, so the keys of the template are never shared.
 
@@ -104,6 +108,8 @@ The `template` folder is a working copy of the boilerplate with `Boilerplate` as
 | `BOILERPLATE` | The upper case kebab-case name, for mixed-case test data |
 | `boilerplate.com` | The domain |
 | `boilerplate-owner` | The GitHub account |
+| `boilerplate-backend` | The backend name, `<kebab-case name>-backend` by default |
+| `boilerplate-frontend` | The frontend name, `<kebab-case name>-frontend` by default |
 | `5cc020d9-d2d4-4570-b818-9c37729178bd` | A new user secrets id, so that the projects do not share their user secrets |
 
 The code of a module is marked with its symbol from `template/modules.json`, and the tool removes the markers, keeping or dropping the code between them:
