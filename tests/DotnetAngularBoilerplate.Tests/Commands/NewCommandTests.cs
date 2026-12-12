@@ -46,6 +46,10 @@ namespace DotnetAngularBoilerplate.Tests.Commands
 
         private string ProjectPath => Path.Combine(_outputPath, "qa-shop");
 
+        private string BackendPath => Path.Combine(ProjectPath, "qa-shop-backend");
+
+        private string FrontendPath => Path.Combine(ProjectPath, "qa-shop-frontend");
+
         [TestMethod]
         public void TheWholeTemplateIsRenamedWithoutMarkersOrTemplateFiles()
         {
@@ -139,7 +143,7 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             Assert.AreEqual(1, unknownModule.ExitCode);
             StringAssert.Contains(unknownModule.Error, "Unknown module 'weather'");
             Assert.AreEqual(1, existingFolder.ExitCode);
-            StringAssert.Contains(existingFolder.Error, "already exists");
+            StringAssert.Contains(existingFolder.Error, "already holds 'existing'");
         }
 
         [TestMethod]
@@ -175,6 +179,82 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             Assert.AreEqual(1, exitCode);
             Assert.IsTrue(Directory.Exists(ProjectPath));
             Assert.IsEmpty(Directory.EnumerateFileSystemEntries(ProjectPath));
+        }
+
+        [TestMethod]
+        public void EmptyClonesOfTheThreeRepositoriesKeepTheirRemotes()
+        {
+            var repositoryPathList = new[] { ProjectPath, BackendPath, FrontendPath };
+            foreach (var repositoryPath in repositoryPathList)
+            {
+                InitializeRepository(repositoryPath, $"https://example.com/{Path.GetFileName(repositoryPath)}.git");
+            }
+
+            var result = Run("new", "QaShop", "-o", _outputPath);
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            Assert.IsTrue(File.Exists(Path.Combine(BackendPath, "QaShop.sln")));
+            Assert.IsTrue(File.Exists(Path.Combine(FrontendPath, "package.json")));
+            foreach (var repositoryPath in repositoryPathList)
+            {
+                StringAssert.Contains(ProcessRunner.Run("git", repositoryPath, "remote", "get-url", "origin").Output, $"https://example.com/{Path.GetFileName(repositoryPath)}.git");
+            }
+        }
+
+        [TestMethod]
+        public void AnEmptyCloneOfOnlyTheBackendIsEnough()
+        {
+            InitializeRepository(BackendPath, "https://example.com/qa-shop-backend.git");
+
+            var result = Run("new", "QaShop", "-o", _outputPath, "--no-git");
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            Assert.IsTrue(File.Exists(Path.Combine(BackendPath, "QaShop.sln")));
+            Assert.IsTrue(Directory.Exists(Path.Combine(BackendPath, ".git")));
+            Assert.IsFalse(Directory.Exists(Path.Combine(ProjectPath, ".git")));
+            Assert.IsFalse(Directory.Exists(Path.Combine(FrontendPath, ".git")));
+        }
+
+        [TestMethod]
+        public void AFileNextToARepositoryIsRefused()
+        {
+            Directory.CreateDirectory(Path.Combine(BackendPath, ".git"));
+            File.WriteAllText(Path.Combine(BackendPath, "notes.txt"), "keep");
+
+            var result = Run("new", "QaShop", "-o", _outputPath, "--no-git");
+
+            Assert.AreEqual(1, result.ExitCode);
+            StringAssert.Contains(result.Error, Path.Combine("qa-shop-backend", "notes.txt"));
+            Assert.AreEqual("keep", File.ReadAllText(Path.Combine(BackendPath, "notes.txt")));
+            Assert.HasCount(2, Directory.EnumerateFileSystemEntries(BackendPath));
+        }
+
+        [TestMethod]
+        public void AFailureKeepsTheRepositoriesThatWereThere()
+        {
+            var templatePath = Path.Combine(_outputPath, "template");
+            Directory.CreateDirectory(templatePath);
+            File.WriteAllText(Path.Combine(templatePath, TemplateModuleCatalog.FileName), "[]");
+            File.WriteAllText(Path.Combine(templatePath, "a.txt"), "a");
+            Directory.CreateDirectory(Path.Combine(templatePath, "boilerplate-backend"));
+            File.WriteAllText(Path.Combine(templatePath, "boilerplate-backend", "b.txt"), "b");
+            var gitPathList = new[] { ProjectPath, BackendPath, FrontendPath }.Select(x => Path.Combine(x, ".git")).ToList();
+            foreach (var gitPath in gitPathList)
+            {
+                Directory.CreateDirectory(gitPath);
+                File.WriteAllText(Path.Combine(gitPath, "HEAD"), "ref: refs/heads/master");
+            }
+
+            using var output = new StringWriter();
+            using var error = new StringWriter();
+
+            var exitCode = Program.Run(["new", "QaShop", "-o", _outputPath, "--no-git"], templatePath, output, error);
+
+            Assert.AreEqual(1, exitCode);
+            CollectionAssert.AreEquivalent(new[] { gitPathList[0], BackendPath, FrontendPath }, Directory.EnumerateFileSystemEntries(ProjectPath).ToList());
+            CollectionAssert.AreEqual(new[] { gitPathList[1] }, Directory.EnumerateFileSystemEntries(BackendPath).ToList());
+            CollectionAssert.AreEqual(new[] { gitPathList[2] }, Directory.EnumerateFileSystemEntries(FrontendPath).ToList());
+            Assert.IsTrue(gitPathList.All(x => File.ReadAllText(Path.Combine(x, "HEAD")) == "ref: refs/heads/master"));
         }
 
         [TestMethod]
@@ -217,6 +297,18 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             {
                 StringAssert.Contains(result.Output, name);
             }
+        }
+
+        private static void InitializeRepository(string path, string remoteUrl)
+        {
+            Directory.CreateDirectory(path);
+            var result = ProcessRunner.Run("git", path, "init", "--quiet");
+            if (!result.IsSuccessful)
+            {
+                Assert.Inconclusive($"Git could not initialize a repository: {result.Output}");
+            }
+
+            ProcessRunner.Run("git", path, "remote", "add", "origin", remoteUrl);
         }
 
         private static string ReadUserSecretsId(string projectFilePath)

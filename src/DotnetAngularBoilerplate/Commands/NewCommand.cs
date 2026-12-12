@@ -18,6 +18,7 @@ namespace DotnetAngularBoilerplate.Commands
         private const string WithoutOption = "--without";
         private const string NoGitFlag = "--no-git";
         private const string NoMigrationFlag = "--no-migration";
+        private const string GitEntryName = ".git";
 
         private readonly string _templatePath;
         private readonly TextWriter _output;
@@ -71,14 +72,11 @@ namespace DotnetAngularBoilerplate.Commands
             var moduleCatalog = TemplateModuleCatalog.Load(templateSource);
             var excludedModuleList = ResolveExcludedModules(moduleCatalog, arguments.GetOptionList(WithoutOption));
             var outputPath = Path.GetFullPath(Path.Combine(arguments.GetOption(OutputOption) ?? Directory.GetCurrentDirectory(), projectName.KebabName));
-            if (Directory.Exists(outputPath) && Directory.EnumerateFileSystemEntries(outputPath).Any())
-            {
-                throw new CommandException($"'{outputPath}' already exists and is not empty.");
-            }
-
             var tokens = new TemplateTokens(projectName, owner, domain);
             var backendPath = Path.Combine(outputPath, $"{projectName.KebabName}-backend");
             var frontendPath = Path.Combine(outputPath, $"{projectName.KebabName}-frontend");
+            var existingDirectorySet = new[] { outputPath, backendPath, frontendPath }.Where(Directory.Exists).ToHashSet(StringComparer.Ordinal);
+            EnsureOnlyRepositories(outputPath, existingDirectorySet);
             var createdRootPath = FindFirstMissingDirectory(outputPath);
             try
             {
@@ -93,7 +91,7 @@ namespace DotnetAngularBoilerplate.Commands
             }
             catch
             {
-                RemoveOutput(outputPath, createdRootPath);
+                RemoveOutput(outputPath, createdRootPath, existingDirectorySet);
                 throw;
             }
 
@@ -135,7 +133,19 @@ namespace DotnetAngularBoilerplate.Commands
             return missingPath;
         }
 
-        private static void RemoveOutput(string outputPath, string createdRootPath)
+        private static void EnsureOnlyRepositories(string outputPath, HashSet<string> existingDirectorySet)
+        {
+            foreach (var directory in existingDirectorySet)
+            {
+                var entry = Directory.EnumerateFileSystemEntries(directory).FirstOrDefault(x => Path.GetFileName(x) != GitEntryName && !existingDirectorySet.Contains(x));
+                if (entry != null)
+                {
+                    throw new CommandException($"'{outputPath}' already holds '{Path.GetRelativePath(outputPath, entry)}'. The project folder may hold only the Git repositories of the project, such as empty clones.");
+                }
+            }
+        }
+
+        private static void RemoveOutput(string outputPath, string createdRootPath, HashSet<string> existingDirectorySet)
         {
             if (createdRootPath != null)
             {
@@ -147,14 +157,25 @@ namespace DotnetAngularBoilerplate.Commands
                 return;
             }
 
-            foreach (var directory in Directory.EnumerateDirectories(outputPath))
-            {
-                Directory.Delete(directory, true);
-            }
+            RemoveCreatedEntries(outputPath, existingDirectorySet);
+        }
 
-            foreach (var file in Directory.EnumerateFiles(outputPath))
+        private static void RemoveCreatedEntries(string directory, HashSet<string> existingDirectorySet)
+        {
+            foreach (var entry in Directory.EnumerateFileSystemEntries(directory).Where(x => Path.GetFileName(x) != GitEntryName).ToList())
             {
-                File.Delete(file);
+                if (existingDirectorySet.Contains(entry))
+                {
+                    RemoveCreatedEntries(entry, existingDirectorySet);
+                }
+                else if (Directory.Exists(entry))
+                {
+                    Directory.Delete(entry, true);
+                }
+                else
+                {
+                    File.Delete(entry);
+                }
             }
         }
 
