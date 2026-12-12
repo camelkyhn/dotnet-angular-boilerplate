@@ -13,11 +13,14 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
+      actions: read
       contents: read
       id-token: write
 
     steps:
     - uses: actions/checkout@v7.0.1
+      with:
+        fetch-depth: 0
     - name: Setup .NET
       uses: actions/setup-dotnet@v6.1.0
       with:
@@ -31,6 +34,26 @@ jobs:
           exit 1
         fi
         echo "value=$version" >> "$GITHUB_OUTPUT"
+    - name: Check that the tag is on master and passed CI
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+          echo "The tag '$GITHUB_REF_NAME' is not on master." >&2
+          exit 1
+        fi
+        for attempt in $(seq 1 80); do
+          run=$(gh run list --workflow ci.yml --branch master --event push --commit "$GITHUB_SHA" --limit 1 --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"')
+          case "$run" in
+            "completed success") exit 0 ;;
+            "null null") echo "The CI workflow did not run for $GITHUB_SHA on master. Tag the commit that a pull request merged into master." >&2; exit 1 ;;
+            completed*) echo "The CI workflow of $GITHUB_SHA on master ended with '${run#completed }'." >&2; exit 1 ;;
+          esac
+          sleep 30
+        done
+        echo "The CI workflow of $GITHUB_SHA on master did not pass within 40 minutes." >&2
+        exit 1
     - name: Build
       run: dotnet build -warnaserror
     - name: Test
@@ -39,7 +62,7 @@ jobs:
       run: dotnet pack src/DotnetAngularBoilerplate --configuration Release --output "${{ runner.temp }}/packages" -p:Version=${{ steps.version.outputs.value }}
     - name: Log in to nuget.org
       id: login
-      uses: NuGet/login@v1
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
       with:
         user: ${{ secrets.NUGET_USER }}
     - name: Push
