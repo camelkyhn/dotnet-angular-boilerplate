@@ -40,6 +40,8 @@ dotnet-angular-boilerplate new MyApp --owner my-github-account --domain my-app.c
 
 This creates the `my-app` folder with three Git repositories: `my-app` with the Docker Compose file and the shared documents, `my-app-backend` and `my-app-frontend`. The `README.md` of `my-app` describes the first setup.
 
+The project folder must be missing, empty, or hold only the Git repositories of the project, such as empty clones of new GitHub repositories: a repository in `my-app`, and `my-app-backend` and `my-app-frontend` folders that hold only their repositories. Any of the three can be left out. The tool never overwrites or deletes other files and names the first one it finds. The repositories that are already there keep their history and remotes, and when the creation fails, the tool removes only the files it wrote.
+
 | Option | Meaning |
 |---|---|
 | `-o`, `--output <path>` | The folder to create the project folder in. The current folder by default. |
