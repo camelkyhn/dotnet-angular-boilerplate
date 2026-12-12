@@ -9,3 +9,5 @@ TestResults/
 template/.env
 template/.containers/
 template/.claude/settings.local.json
+.DS_Store
+Thumbs.db

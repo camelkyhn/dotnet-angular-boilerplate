@@ -194,6 +194,20 @@ namespace DotnetAngularBoilerplate.Tests.Commands
         }
 
         [TestMethod]
+        [DataRow("new", "--help", "Usage: dotnet-angular-boilerplate new <Name>")]
+        [DataRow("new", "-h", "Usage: dotnet-angular-boilerplate new <Name>")]
+        [DataRow("add-entity", "--help", "Usage: dotnet-angular-boilerplate add-entity <Name>")]
+        [DataRow("modules", "--help", "Usage: dotnet-angular-boilerplate modules")]
+        public void EveryCommandShowsItsHelp(string command, string option, string usage)
+        {
+            var result = Run(command, option);
+
+            Assert.AreEqual(0, result.ExitCode, result.Error);
+            StringAssert.StartsWith(result.Output, usage);
+            Assert.IsFalse(Directory.Exists(_outputPath));
+        }
+
+        [TestMethod]
         public void TheModulesAreListed()
         {
             var result = Run("modules");

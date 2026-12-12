@@ -18,6 +18,13 @@ namespace DotnetAngularBoilerplate.Commands
             _output = output;
         }
 
+        public static void WriteUsage(TextWriter output)
+        {
+            output.WriteLine("Usage: dotnet-angular-boilerplate modules");
+            output.WriteLine();
+            output.WriteLine("  Lists the modules that 'new --without' can leave out.");
+        }
+
         public int Run()
         {
             var moduleCatalog = TemplateModuleCatalog.Load(TemplateSource.Load(_templatePath));
