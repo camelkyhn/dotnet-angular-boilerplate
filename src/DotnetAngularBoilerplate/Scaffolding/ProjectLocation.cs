@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Linq;
 using DotnetAngularBoilerplate.Commands;
@@ -6,6 +7,8 @@ namespace DotnetAngularBoilerplate.Scaffolding
 {
     public sealed class ProjectLocation
     {
+        private const string AngularWorkspaceFileName = "angular.json";
+
         private ProjectLocation(string rootPath, string backendPath, string frontendPath, string pascalName)
         {
             RootPath = rootPath;
@@ -25,21 +28,20 @@ namespace DotnetAngularBoilerplate.Scaffolding
         public static ProjectLocation Find(string path)
         {
             var rootPath = Path.GetFullPath(path);
-            var backendPath = Directory.Exists(rootPath) ? Directory.EnumerateDirectories(rootPath, "*-backend").FirstOrDefault() : null;
-            var solutionPath = backendPath == null ? null : Directory.EnumerateFiles(backendPath, "*.sln").Concat(Directory.EnumerateFiles(backendPath, "*.slnx")).FirstOrDefault();
+            var directoryList = Directory.Exists(rootPath) ? Directory.EnumerateDirectories(rootPath).Order(StringComparer.Ordinal).ToList() : [];
+            var solutionPath = directoryList.Select(x => Directory.EnumerateFiles(x, "*.sln").Concat(Directory.EnumerateFiles(x, "*.slnx")).FirstOrDefault()).FirstOrDefault(x => x != null);
             if (solutionPath == null)
             {
                 throw new CommandException($"'{rootPath}' is not the root folder of a project created by the new command. Run the command there or give it with --path.");
             }
 
-            var kebabName = Path.GetFileName(backendPath)[..^"-backend".Length];
-            var frontendPath = Path.Combine(rootPath, kebabName + "-frontend");
-            if (!Directory.Exists(frontendPath))
+            var frontendPath = directoryList.FirstOrDefault(x => File.Exists(Path.Combine(x, AngularWorkspaceFileName)));
+            if (frontendPath == null)
             {
-                throw new CommandException($"The frontend folder '{frontendPath}' was not found.");
+                throw new CommandException($"No frontend folder with an {AngularWorkspaceFileName} file was found in '{rootPath}'.");
             }
 
-            return new ProjectLocation(rootPath, backendPath, frontendPath, Path.GetFileNameWithoutExtension(solutionPath));
+            return new ProjectLocation(rootPath, Path.GetDirectoryName(solutionPath), frontendPath, Path.GetFileNameWithoutExtension(solutionPath));
         }
     }
 }
