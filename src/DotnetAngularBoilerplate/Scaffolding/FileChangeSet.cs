@@ -82,10 +82,15 @@ namespace DotnetAngularBoilerplate.Scaffolding
                     File.WriteAllBytes(path, _contentDictionary[path]);
                 }
             }
-            catch
+            catch (Exception exception)
             {
-                Restore(writtenPathList, originalDictionary, createdDirectoryList);
-                throw;
+                var unrestoredPathList = Restore(writtenPathList, originalDictionary, createdDirectoryList);
+                if (unrestoredPathList.Count == 0)
+                {
+                    throw;
+                }
+
+                throw new IOException($"{exception.Message} These files could not be restored: {string.Join(", ", unrestoredPathList)}", exception);
             }
         }
 
@@ -105,28 +110,48 @@ namespace DotnetAngularBoilerplate.Scaffolding
             }
         }
 
-        private static void Restore(List<string> writtenPathList, Dictionary<string, byte[]> originalDictionary, List<string> createdDirectoryList)
+        private static List<string> Restore(List<string> writtenPathList, Dictionary<string, byte[]> originalDictionary, List<string> createdDirectoryList)
         {
+            var unrestoredPathList = new List<string>();
             foreach (var path in writtenPathList)
             {
-                if (originalDictionary.TryGetValue(path, out var bytes))
+                try
                 {
-                    File.WriteAllBytes(path, bytes);
+                    if (originalDictionary.TryGetValue(path, out var bytes))
+                    {
+                        if (!File.Exists(path) || !File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes))
+                        {
+                            File.WriteAllBytes(path, bytes);
+                        }
+                    }
+                    else if (File.Exists(path))
+                    {
+                        File.Delete(path);
+                    }
                 }
-                else if (File.Exists(path))
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
                 {
-                    File.Delete(path);
+                    unrestoredPathList.Add(path);
                 }
             }
 
             for (var index = createdDirectoryList.Count - 1; index >= 0; index--)
             {
                 var directory = createdDirectoryList[index];
-                if (Directory.Exists(directory) && !Directory.EnumerateFileSystemEntries(directory).Any())
+                try
                 {
-                    Directory.Delete(directory);
+                    if (Directory.Exists(directory) && !Directory.EnumerateFileSystemEntries(directory).Any())
+                    {
+                        Directory.Delete(directory);
+                    }
+                }
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                {
+                    unrestoredPathList.Add(directory);
                 }
             }
+
+            return unrestoredPathList;
         }
     }
 }

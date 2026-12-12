@@ -78,5 +78,28 @@ namespace DotnetAngularBoilerplate.Tests.Scaffolding
             Assert.AreEqual("b", File.ReadAllText(blockingPath));
             Assert.IsFalse(Directory.Exists(Path.Combine(_path, "new")));
         }
+
+        [TestMethod]
+        public void AnExistingFileThatCanNotBeWrittenStillLetsTheNewFoldersBeRemoved()
+        {
+            var readOnlyPath = Path.Combine(_path, "read-only.txt");
+            File.WriteAllText(readOnlyPath, "a");
+            File.SetAttributes(readOnlyPath, FileAttributes.ReadOnly);
+            var changeSet = new FileChangeSet();
+            changeSet.WriteNew(Path.Combine(_path, "new", "deep", "file.txt"), "x", "\n");
+            changeSet.Stage(readOnlyPath, Encoding.UTF8.GetBytes("changed"));
+
+            try
+            {
+                Assert.Throws<UnauthorizedAccessException>(changeSet.Commit);
+
+                Assert.AreEqual("a", File.ReadAllText(readOnlyPath));
+                Assert.IsFalse(Directory.Exists(Path.Combine(_path, "new")));
+            }
+            finally
+            {
+                File.SetAttributes(readOnlyPath, FileAttributes.Normal);
+            }
+        }
     }
 }

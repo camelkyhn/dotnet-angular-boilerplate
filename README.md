@@ -69,8 +69,10 @@ A left out module takes its entities, pages, tests, permissions, localization te
 Run in the root folder of a created project:
 
 ```powershell
-dotnet-angular-boilerplate add-entity Product --area Catalog -p Name:string -p Description:string?:max=2048 -p Price:decimal -p IsActive:bool
+dotnet-angular-boilerplate add-entity Product --area Catalog -p Name:string -p "Description:string?:max=2048" -p Price:decimal -p IsActive:bool
 ```
+
+Quote a property with `?`, because zsh and other shells read it as a file pattern.
 
 | Option | Meaning |
 |---|---|
@@ -113,7 +115,7 @@ The code of a module is marked with its symbol from `template/modules.json`, and
 
 A module symbol can only be combined with `||` and `!`. The tool refuses `&&`, parentheses and `#elif` with a module symbol, so an expression it can not evaluate never reaches the created project.
 
-`template/boilerplate-backend/Directory.Build.props` defines the symbols of every module inside a `TEMPLATE` block that the tool always removes, so the template builds with every module in an IDE. `template/modules.json` lists the files of each module and the JSON properties and lines that leave with it, because JSON files can not hold markers. `template/root.gitignore` becomes the `.gitignore` of the root repository. The tests check that every file pattern, JSON property and line of `template/modules.json` still exists in the template.
+`template/boilerplate-backend/Directory.Build.props` defines the symbols of every module inside a `TEMPLATE` block that the tool always removes, so the template builds with every module in an IDE. `template/modules.json` lists the files of each module and the JSON properties and lines that leave with it, because JSON files can not hold markers. `template/root.gitignore` becomes the `.gitignore` of the root repository. The tests check that every file pattern, JSON property and line of `template/modules.json` still exists in the template, and that the frontend `package-lock.json` keeps every package that is still needed and none that is not when modules are left out.
 
 `build/Template.targets` packs the template into `template.zip` in the output of the tool without the build output, dependencies and local files such as `bin`, `obj`, `node_modules`, `.angular` and `.env`, so building or running the template in place never leaks into the package or the created projects. The archive keeps the long paths of the template out of the tool folder, which Windows could not install without long path support. A test compares the archived files with the files that Git keeps in `template`.
 
