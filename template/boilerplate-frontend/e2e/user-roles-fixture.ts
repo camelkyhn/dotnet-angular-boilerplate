@@ -1,4 +1,4 @@
-import {Page, WebSocketRoute} from "@playwright/test";
+import {expect, Page, WebSocketRoute} from "@playwright/test";
 import {serveLocalizationDictionary} from "./localization-fixture";
 import {ApiResponse, empty, json} from "./api-fixture";
 
@@ -169,6 +169,6 @@ export function userRoleRow(page: Page, text: string) {
 }
 
 async function expectModalForm(page: Page): Promise<void> {
-	await page.locator(".modal.show #userId").waitFor({state: "visible"});
-	await page.locator(".modal.show #roleId").waitFor({state: "visible"});
+	await expect(page.locator(".modal.show #userId")).toBeEnabled();
+	await expect(page.locator(".modal.show #roleId")).toBeEnabled();
 }

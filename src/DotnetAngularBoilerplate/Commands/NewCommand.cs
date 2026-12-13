@@ -98,6 +98,7 @@ namespace DotnetAngularBoilerplate.Commands
                 if (excludedModuleList.Count > 0)
                 {
                     TablerIconSubsetWriter.Write(frontendPath);
+                    ControllerProxyPruner.Prune(templateSource, tokens, outputPath, frontendPath);
                 }
             }
             catch

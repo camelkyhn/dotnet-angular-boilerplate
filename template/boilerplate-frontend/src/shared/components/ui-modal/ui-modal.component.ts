@@ -258,28 +258,13 @@ export class UiModalComponent extends LocalizationBase implements OnInit, OnDest
 
 	protected onModalLeave(event: AnimationCallbackEvent): void {
 		let element = event.target as HTMLElement;
-		let complete = () => {
-			event.animationComplete();
-			queueMicrotask(() => this.closed.emit());
-		};
 		element.classList.remove("show");
 		element.classList.add("ui-drop-leave");
-		if (getComputedStyle(element).animationName === "none") {
-			complete();
-			return;
-		}
-
-		let onAnimationEnd = (animationEvent: AnimationEvent) => {
-			if (animationEvent.target !== element) {
-				return;
-			}
-
-			element.removeEventListener("animationend", onAnimationEnd);
-			element.removeEventListener("animationcancel", onAnimationEnd);
-			complete();
-		};
-		element.addEventListener("animationend", onAnimationEnd);
-		element.addEventListener("animationcancel", onAnimationEnd);
+		let animations = typeof element.getAnimations === "function" ? element.getAnimations() : [];
+		void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+			event.animationComplete();
+			queueMicrotask(() => this.closed.emit());
+		});
 	}
 
 	private renderContent(): void {
