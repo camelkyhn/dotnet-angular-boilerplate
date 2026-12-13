@@ -17,28 +17,28 @@ namespace Boilerplate.Tests.Middleware.Mapping
         [TestMethod]
         public void MapCopiesThePropertiesWithTheSameNameAndConvertsNullableValues()
         {
-            var target = _mapper.Map<FlatTarget>(new FlatSource { Id = 3, Name = "Turkey", CountryId = 226, StateId = 34 });
+            var target = _mapper.Map<FlatTarget>(new FlatSource { Id = 3, Name = "Admins", GroupId = 226, ParentId = 34 });
 
             Assert.AreEqual(3, target.Id);
-            Assert.AreEqual("Turkey", target.Name);
-            Assert.AreEqual((short)226, target.CountryId);
-            Assert.AreEqual(34, target.StateId);
+            Assert.AreEqual("Admins", target.Name);
+            Assert.AreEqual((short)226, target.GroupId);
+            Assert.AreEqual(34, target.ParentId);
         }
 
         [TestMethod]
         public void MapUsesTheDefaultOfAnEmptyNullableValueForANewObject()
         {
-            Assert.AreEqual((short)0, _mapper.Map<FlatTarget>(new FlatSource { CountryId = null }).CountryId);
+            Assert.AreEqual((short)0, _mapper.Map<FlatTarget>(new FlatSource { GroupId = null }).GroupId);
         }
 
         [TestMethod]
         public void MapIntoAnExistingObjectKeepsTheValueOfAnEmptyNullableSource()
         {
-            var target = _mapper.Map(new FlatSource { Id = 3, Name = "Narnia", CountryId = null, StateId = null }, new FlatTarget { CountryId = 80, StateId = 5, Untouched = "kept" });
+            var target = _mapper.Map(new FlatSource { Id = 3, Name = "Editors", GroupId = null, ParentId = null }, new FlatTarget { GroupId = 80, ParentId = 5, Untouched = "kept" });
 
-            Assert.AreEqual("Narnia", target.Name);
-            Assert.AreEqual((short)80, target.CountryId);
-            Assert.IsNull(target.StateId);
+            Assert.AreEqual("Editors", target.Name);
+            Assert.AreEqual((short)80, target.GroupId);
+            Assert.IsNull(target.ParentId);
             Assert.AreEqual("kept", target.Untouched);
         }
 
@@ -182,8 +182,8 @@ namespace Boilerplate.Tests.Middleware.Mapping
         {
             public int Id { get; set; }
             public string Name { get; set; }
-            public short? CountryId { get; set; }
-            public int? StateId { get; set; }
+            public short? GroupId { get; set; }
+            public int? ParentId { get; set; }
         }
 
         private sealed class ExtraSource
@@ -196,8 +196,8 @@ namespace Boilerplate.Tests.Middleware.Mapping
         {
             public int Id { get; set; }
             public string Name { get; set; }
-            public short CountryId { get; set; }
-            public int? StateId { get; set; }
+            public short GroupId { get; set; }
+            public int? ParentId { get; set; }
             public string Untouched { get; set; }
         }
 

@@ -82,6 +82,29 @@ jobs:
 
     name: project (${{ matrix.name }})
 
+    services:
+      postgresql:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: mysecretpassword
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8.12.0
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Setup .NET
@@ -114,6 +137,30 @@ jobs:
     - name: Build the frontend
       working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
       run: npm run build
+    - name: Apply the migrations
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      run: sh commands/Unix/UpdateDatabase.sh
+    - name: Start the API
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-backend
+      env:
+        ASPNETCORE_ENVIRONMENT: Development
+        ASPNETCORE_URLS: http://localhost:5000
+      run: |
+        nohup dotnet run --project QaShop.WebAPI --no-build --no-launch-profile > "${{ runner.temp }}/api.log" 2>&1 &
+        for attempt in $(seq 1 60); do
+          if curl --silent --fail --output /dev/null http://localhost:5000/swagger/v1/swagger.json; then
+            exit 0
+          fi
+          sleep 2
+        done
+        cat "${{ runner.temp }}/api.log"
+        exit 1
+    - name: Check that the controller proxies match the API
+      working-directory: ${{ runner.temp }}/qa-shop/qa-shop-frontend
+      run: |
+        cp src/shared/controller-proxies/controller-proxies.ts "${{ runner.temp }}/controller-proxies.ts"
+        npm run nswag -- /variables:ApiUrl=http://localhost:5000
+        diff -u --strip-trailing-cr "${{ runner.temp }}/controller-proxies.ts" src/shared/controller-proxies/controller-proxies.ts
 
   entity:
 

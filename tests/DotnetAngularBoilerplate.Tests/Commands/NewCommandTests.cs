@@ -132,6 +132,14 @@ namespace DotnetAngularBoilerplate.Tests.Commands
             var localization = JsonDocument.Parse(File.ReadAllText(Path.Combine(ProjectPath, "qa-shop-backend", "QaShop.WebAPI", "Localizations", "en.json")));
             Assert.IsFalse(localization.RootElement.TryGetProperty("Countries", out _));
             Assert.IsTrue(localization.RootElement.TryGetProperty("Login", out _));
+            var proxies = File.ReadAllText(Path.Combine(ProjectPath, "qa-shop-frontend", "src", "shared", "controller-proxies", "controller-proxies.ts"));
+            foreach (var removed in new[] { "CityControllerProxy", "CountryDto", "AnnouncementControllerProxy", "announcementTitle", "NotificationFilterCategory", "GetAddressForViewDto" })
+            {
+                Assert.DoesNotContain(removed, proxies);
+            }
+
+            StringAssert.Contains(proxies, "export class LocalizationControllerProxy");
+            StringAssert.Contains(proxies, "export class NotificationDto");
         }
 
         [TestMethod]

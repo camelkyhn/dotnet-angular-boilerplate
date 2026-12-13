@@ -68,7 +68,7 @@ Every project gets its own development keys and data protection certificate, so 
 | `announcements` | Announcements with the rich text editor, scheduling and delivery by the worker. |
 | `geo` | Countries, states and cities with the GeoNames data, their pages and the address of the profile. |
 
-A left out module takes its entities, pages, tests, permissions, localization texts, packages and settings with it. When a module is left out, the tool creates the initial migration again with `dotnet ef`, and shrinks the Tabler icon subset to the icons still in use. The NSwag controller proxies keep the endpoints of the left out modules until `npm run nswag` regenerates them from the running API.
+A left out module takes its entities, pages, tests, permissions, localization texts, packages and settings with it. When a module is left out, the tool creates the initial migration again with `dotnet ef`, and shrinks the Tabler icon subset to the icons still in use. It also removes the controllers, actions, properties, query parameters, enum values and types of the left out modules from the NSwag controller proxies, by comparing the backend files with their template versions, so the proxies match what `npm run nswag` creates from the running API. CI regenerates the proxies of a project with every module and one without any module and fails on any difference.
 
 ## Adding an entity
 

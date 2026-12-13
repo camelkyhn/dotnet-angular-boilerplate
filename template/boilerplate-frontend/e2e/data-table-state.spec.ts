@@ -28,6 +28,16 @@ function lastListParam(api: IUsersApiMock, name: string): string {
 	return api.listUrls.at(-1).searchParams.get(name);
 }
 
+async function holdNextListResponse(page: Page): Promise<() => void> {
+	let release: () => void;
+	const released = new Promise<void>(resolve => release = resolve);
+	await page.route("**/Identity/User/GetList*", async route => {
+		await released;
+		await route.fallback();
+	}, {times: 1});
+	return () => release();
+}
+
 async function storedState(page: Page): Promise<object> {
 	return page.evaluate(storageKey => JSON.parse(localStorage.getItem(storageKey)), USER_TABLE_STORAGE_KEY);
 }
@@ -111,7 +121,11 @@ test.describe("data-table stored sorting and page size", () => {
 		await page.locator(".data-table-column-menu-button").click();
 		await columnOption(page, "Failed logins").check();
 		await page.keyboard.press("Escape");
+		const releaseSortedList = await holdNextListResponse(page);
 		await sortButton(page, "Failed logins").click();
+		await expect(page.locator("table.data-table")).toHaveAttribute("aria-busy", "true");
+		await expect(pageSizeSelect(page)).toBeDisabled();
+		releaseSortedList();
 		await expect.poll(() => lastListParam(api, "SortBy")).toBe("AccessFailedCount desc");
 		await expect(page.locator("table.data-table")).not.toHaveAttribute("aria-busy", "true");
 		await pageSizeSelect(page).selectOption("50");
@@ -124,6 +138,26 @@ test.describe("data-table stored sorting and page size", () => {
 		await expect(header(page, "Failed logins")).toHaveAttribute("aria-sort", "descending");
 		await expect(selectedPageSize(page)).toHaveText("50");
 		expect(lastListParam(api, "SortBy")).toBe("AccessFailedCount desc");
+	});
+
+	test("a page size chosen while the list is loading is applied when the loading ends", async ({page}) => {
+		const api = await openUsersPage(page);
+		await expect(page.locator(".data-table-tbody-row")).toHaveCount(4);
+		const releaseSortedList = await holdNextListResponse(page);
+		await sortButton(page, "Email").click();
+		await expect(pageSizeSelect(page)).toBeDisabled();
+
+		await pageSizeSelect(page).evaluate((select: HTMLSelectElement) => {
+			select.selectedIndex = Array.from(select.options).findIndex(option => option.text.trim() === "50");
+			select.dispatchEvent(new Event("change"));
+		});
+		releaseSortedList();
+
+		await expect.poll(() => lastListParam(api, "PageSize")).toBe("50");
+		expect(lastListParam(api, "SortBy")).toBe("Email desc");
+		await expect(selectedPageSize(page)).toHaveText("50");
+		await expect(pageSizeSelect(page)).toBeEnabled();
+		expect(await storedState(page)).toEqual({sorting: {propertyName: "Email", order: "desc"}, pageSize: 50});
 	});
 
 	test("a hidden sorted column keeps the sorting after a reload", async ({page}) => {

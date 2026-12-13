@@ -24,6 +24,7 @@ export class DataTableComponent extends AppComponentBase implements OnInit, OnCh
 	private _lastVisibleRowCount: number = null;
 	private _wasLoading: boolean = false;
 	private _loadingRowHeight: number = null;
+	private _pendingPageSize: number = null;
 	private _resizeObserver: ResizeObserver;
 	private _filteredRows: IDataTableRow<any>[];
 	private _visibleRows: IDataTableRow<any>[];
@@ -84,6 +85,12 @@ export class DataTableComponent extends AppComponentBase implements OnInit, OnCh
 			}
 			this._wasLoading = true;
 		} else {
+			if (this._pendingPageSize !== null) {
+				let pendingPageSize = this._pendingPageSize;
+				this._pendingPageSize = null;
+				queueMicrotask(() => this.changePageSize(pendingPageSize));
+			}
+
 			let visibleRowCount = this.getVisibleRows().length;
 			if (visibleRowCount > 0 || this._wasLoading) {
 				this._lastVisibleRowCount = visibleRowCount;
@@ -567,12 +574,17 @@ export class DataTableComponent extends AppComponentBase implements OnInit, OnCh
 
 	changePageSize(pageSize: number): void {
 		let pagination = this.dataTable?.pagination;
-		if (this.isLoading() || this.OH.isNil(pagination)) {
+		let newPageSize = Number(pageSize);
+		if (this.OH.isNil(pagination) || !Number.isFinite(newPageSize) || newPageSize < 1) {
 			return;
 		}
 
-		let newPageSize = Number(pageSize);
-		if (!Number.isFinite(newPageSize) || newPageSize < 1) {
+		if (this.isLoading()) {
+			this._pendingPageSize = newPageSize;
+			return;
+		}
+
+		if (newPageSize === pagination.pageSize) {
 			return;
 		}
 

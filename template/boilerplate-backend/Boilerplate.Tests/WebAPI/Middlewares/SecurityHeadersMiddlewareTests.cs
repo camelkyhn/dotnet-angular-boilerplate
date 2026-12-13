@@ -14,7 +14,7 @@ namespace Boilerplate.Tests.WebAPI.Middlewares
         [TestMethod]
         public async Task AnApiResponseGetsTheSecurityHeaders()
         {
-            var (context, responseFeature) = CreateContext("/Geo/Country/GetList");
+            var (context, responseFeature) = CreateContext("/Identity/Role/GetList");
 
             await new SecurityHeadersMiddleware(_ => Task.CompletedTask).InvokeAsync(context);
             await responseFeature.StartAsync();
@@ -27,7 +27,7 @@ namespace Boilerplate.Tests.WebAPI.Middlewares
         [TestMethod]
         public async Task TheHeadersSurviveAResponseClearedByTheExceptionHandler()
         {
-            var (context, responseFeature) = CreateContext("/Geo/Country/GetList");
+            var (context, responseFeature) = CreateContext("/Identity/Role/GetList");
 
             await new SecurityHeadersMiddleware(next =>
             {

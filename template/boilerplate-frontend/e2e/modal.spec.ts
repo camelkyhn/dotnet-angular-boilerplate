@@ -437,6 +437,32 @@ test.describe("modal", () => {
 		await expect(page.locator("app-ui-modal")).toHaveCount(0);
 	});
 
+	test("a modal whose closing animation is removed before it starts is removed and lets the next one open", async ({page}) => {
+		await openShowcase(page);
+		await page.getByTestId("modal-info").click();
+		const modal = page.locator(MODAL);
+		await expect(modal).toBeVisible();
+		await expect(modal).not.toHaveClass(/ui-drop-enter/);
+		await modal.evaluate(element => {
+			const observer = new MutationObserver(() => {
+				if (element.classList.contains("ui-drop-leave")) {
+					observer.disconnect();
+					const style = document.createElement("style");
+					style.textContent = ".ui-drop-leave { animation: none !important; }";
+					document.head.appendChild(style);
+				}
+			});
+			observer.observe(element, {attributes: true, attributeFilter: ["class"]});
+		});
+
+		await modal.locator(".ui-modal-confirm").click();
+		await expectModalsRemoved(page);
+		await expect(page.locator("app-ui-modal")).toHaveCount(0);
+
+		await page.getByTestId("modal-info").click();
+		await expect(page.locator(`${MODAL}.show`)).toBeVisible();
+	});
+
 	test("the page scroll is locked while a modal is open and released after it closes", async ({page}) => {
 		await openShowcase(page);
 		await page.getByTestId("modal-info").click();
